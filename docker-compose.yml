@@ -1,0 +1,72 @@
+version: "3.9"
+
+# Lot 0 — Socle technique reproductible
+# Nginx 1.24 / PHP 8.2-FPM / MySQL 8 (utf8mb4, InnoDB) / Moodle 4.5 LTS
+# Conforme au Cahier des charges MOOC Biomédical ENABEL (mai 2026)
+
+services:
+
+  nginx:
+    image: nginx:1.24
+    container_name: mooc_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./moodle:/var/www/moodle:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    networks:
+      - moodle_net
+    restart: unless-stopped
+
+  php:
+    build:
+      context: ./docker/php
+    container_name: mooc_php
+    volumes:
+      - ./moodle:/var/www/moodle
+      - ./moodledata:/var/www/moodledata
+    depends_on:
+      - mysql
+    networks:
+      - moodle_net
+    restart: unless-stopped
+
+  # Cron Moodle — sans lui : aucun e-mail, aucun badge, aucune sauvegarde planifiée.
+  # Tourne dans le même environnement PHP, en boucle, toutes les 60 secondes.
+  cron:
+    build:
+      context: ./docker/php
+    container_name: mooc_cron
+    volumes:
+      - ./moodle:/var/www/moodle
+      - ./moodledata:/var/www/moodledata
+    entrypoint: ["sh", "-c", "while true; do php /var/www/moodle/admin/cli/cron.php; sleep 60; done"]
+    depends_on:
+      - mysql
+    networks:
+      - moodle_net
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    container_name: mooc_mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - moodle_net
+    restart: unless-stopped
+
+volumes:
+  db_data:
+
+networks:
+  moodle_net:
+    driver: bridge

@@ -1,0 +1,11 @@
+# Secrets — jamais versionnés
+.env
+
+# Code source Moodle (cloné séparément, pas notre code)
+/moodle/
+
+# Données Moodle (fichiers uploadés, cache, sessions)
+/moodledata/
+
+# Fichiers système
+.DS_Store
