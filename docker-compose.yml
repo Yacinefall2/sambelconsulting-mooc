@@ -49,6 +49,15 @@ services:
       - moodle_net
     restart: unless-stopped
 
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mooc_mailpit
+    ports:
+      - "8025:8025"
+    networks:
+      - moodle_net
+    restart: unless-stopped
   mysql:
     image: mysql:8.0
     container_name: mooc_mysql
@@ -63,6 +72,8 @@ services:
     networks:
       - moodle_net
     restart: unless-stopped
+
+    
 
 volumes:
   db_data:
