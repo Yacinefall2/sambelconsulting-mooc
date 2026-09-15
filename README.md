@@ -1,98 +1,169 @@
-# Lot 0 — Installation du socle technique
+# Plateforme MOOC Biomédicale — ENABEL / Sambel Consulting
 
-Suis ces étapes dans l'ordre, sur ta machine (pas dans le chat). Dis-moi le résultat de
-chaque étape avant de passer à la suivante.
+Moodle 4.5 LTS conteneurisé : Nginx 1.24, PHP 8.2-FPM, MySQL 8, cron Moodle et SMTP de
+test Mailpit. Environnement de développement local, identique à la future production.
 
-## Étape 1 — Vérifier Docker
+- Suivi détaillé des installations et réglages : [JOURNAL-INSTALLATION.md](JOURNAL-INSTALLATION.md)
+- Référence : plan d'action v5 (8 septembre 2026) et Cahier des charges MOOC Biomédical ENABEL (mai 2026)
+
+## État d'avancement
+
+| Lot | Contenu | État |
+|---|---|---|
+| 0 | Socle Docker / Moodle | ✅ Terminé |
+| 1 | Architecture pédagogique — gabarit ADDIE 7 sections | ✅ Terminé |
+| 2 | Utilisateurs, rôles et permissions, cohortes, inscriptions, e-mails | ✅ Terminé |
+| 3A | Contenus de base : fichiers, vidéo, SCORM, achèvement | ⏳ À faire |
+| 4A | Évaluation native : questions, quiz, notes, devoirs | ⏳ À faire |
+
+## Services
+
+| Service | Conteneur | Rôle | Accès depuis le poste |
+|---|---|---|---|
+| `nginx` | `mooc_nginx` | Serveur web | http://localhost:8080 |
+| `php` | `mooc_php` | PHP 8.2-FPM, exécute Moodle | — |
+| `cron` | `mooc_cron` | Cron Moodle toutes les 60 s | — |
+| `mysql` | `mooc_mysql` | MySQL 8.0, utf8mb4 | — (hôte `mysql` dans le réseau Docker) |
+| `mailpit` | `mooc_mailpit` | SMTP de test (v1.31.1) : capte tous les e-mails, n'envoie rien sur Internet, messages conservés dans le volume `mailpit_data` | http://localhost:8025 |
+
+## Arborescence
+
+```
+docker-compose.yml       pile Docker
+docker/php/              Dockerfile et php.ini
+docker/nginx/            configuration Nginx
+scripts/                 scripts CLI de configuration Moodle (montés dans mooc_php)
+gabarits/                sauvegardes .mbz des gabarits de cours (versionnées)
+.env.example             modèle des secrets → copier en .env (jamais versionné)
+moodle/                  code Moodle 4.5 (cloné, non versionné)
+moodledata/              données Moodle (non versionnées)
+```
+
+## Installation sur un poste vierge
+
+Prérequis : Docker Desktop démarré (Windows 11 Pro avec WSL2, ou Linux) et Git.
+
+### 1. Vérifier Docker
 
 ```bash
 docker --version
 docker compose version
 ```
 
-Les deux commandes doivent répondre avec un numéro de version. Si l'une échoue,
-Docker Desktop n'est pas démarré.
+Les deux commandes doivent répondre avec un numéro de version.
 
-## Étape 2 — Placer les fichiers
-
-Décompresse l'archive fournie dans un dossier de travail, par exemple :
+### 2. Récupérer le dépôt
 
 ```bash
-mkdir -p ~/projets/mooc-pftmh
-cd ~/projets/mooc-pftmh
-# décompresse ici le contenu de l'archive reçue
-git init
+git clone <url-du-depot> mooc-pftmh-docker
+cd mooc-pftmh-docker
 ```
 
-## Étape 3 — Configurer les secrets
+### 3. Configurer les secrets
 
 ```bash
 cp .env.example .env
 ```
 
-Ouvre `.env` et remplace les deux mots de passe par des valeurs réelles (pas besoin de
-les retenir par cœur, ils resteront dans ce fichier local, jamais versionné).
+Remplacer les deux mots de passe dans `.env` par des valeurs réelles. Ce fichier reste
+local et n'est jamais versionné.
 
-## Étape 4 — Récupérer le code source de Moodle 4.5 LTS
+### 4. Récupérer le code source de Moodle 4.5 LTS
 
-C'est la branche exacte citée dans le plan d'action : `MOODLE_405_STABLE`.
+Branche imposée par le plan d'action : `MOODLE_405_STABLE`.
 
 ```bash
 git clone --branch MOODLE_405_STABLE --depth 1 https://github.com/moodle/moodle.git moodle
 ```
 
-*(Le dépôt GitHub officiel de Moodle est un miroir exact de git.moodle.org — même code,
-même branche.)*
+Le dépôt GitHub officiel de Moodle est un miroir exact de git.moodle.org.
 
-## Étape 5 — Créer le dossier de données Moodle
+### 5. Créer le dossier de données Moodle
 
-Ce dossier doit être **en dehors** du dossier `moodle/` servi par le web, pour des
-raisons de sécurité (c'est déjà le cas ici, au même niveau).
+Il doit rester **en dehors** du dossier `moodle/` servi par le web.
 
 ```bash
 mkdir moodledata
 ```
 
-## Étape 6 — Construire les images
+### 6. Construire et démarrer la pile
 
 ```bash
 docker compose build
-```
-
-Ça peut prendre quelques minutes la première fois (installation des extensions PHP).
-
-## Étape 7 — Démarrer la pile
-
-```bash
 docker compose up -d
-```
-
-## Étape 8 — Vérifier que tout tourne
-
-```bash
 docker compose ps
 ```
 
-Tu dois voir 4 conteneurs à l'état `Up` : `mooc_nginx`, `mooc_php`, `mooc_cron`,
-`mooc_mysql`.
+La première construction prend quelques minutes (extensions PHP). Les 5 conteneurs
+doivent être à l'état `Up` : `mooc_nginx`, `mooc_php`, `mooc_cron`, `mooc_mysql`,
+`mooc_mailpit`.
 
-## Étape 9 — Lancer l'installation Moodle
+### 7. Installer Moodle
 
-Ouvre ton navigateur sur :
-
-```
-http://localhost:8080
-```
-
-L'assistant d'installation Moodle doit se lancer. Aux étapes de configuration de la
-base de données, utilise :
+Ouvrir http://localhost:8080 et suivre l'assistant. Paramètres de base de données :
 
 - **Hôte** : `mysql` *(le nom du service Docker, pas `localhost`)*
-- **Nom de la base** : la valeur de `MYSQL_DATABASE` dans ton `.env`
-- **Utilisateur** : la valeur de `MYSQL_USER`
-- **Mot de passe** : la valeur de `MYSQL_PASSWORD`
+- **Nom de la base** : valeur de `MYSQL_DATABASE` dans `.env`
+- **Utilisateur** : valeur de `MYSQL_USER`
+- **Mot de passe** : valeur de `MYSQL_PASSWORD`
 - **Préfixe des tables** : `mdl_`
 
-Dis-moi ce que tu obtiens à cette étape — en particulier la page de vérification du
-serveur (elle doit être quasiment toute verte, vu que les extensions et réglages ont été
-préparés à l'avance).
+La page de vérification du serveur doit être entièrement verte : extensions et réglages
+PHP sont déjà préparés.
+
+### 8. Configurer l'envoi d'e-mails vers Mailpit
+
+Administration du site › Serveur › Courriel › Configuration du courriel sortant :
+
+- **Serveur SMTP** : `mailpit:1025`
+- Sécurité SMTP et authentification : aucune
+
+Les e-mails envoyés par Moodle apparaissent sur http://localhost:8025.
+
+### 9. Restaurer le gabarit de module
+
+Administration du site › Cours › Restaurer un cours, puis importer
+`gabarits/gabarit-addie-v1-final-2026-09-15.mbz`.
+
+### 10. Appliquer les réglages du lot 2 par script
+
+```bash
+docker exec mooc_php php /var/www/scripts/lot2-permissions-roles.php --dry-run   # prévisualiser
+docker exec mooc_php php /var/www/scripts/lot2-permissions-roles.php             # permissions des rôles
+docker exec mooc_php php /var/www/scripts/lot2-auto-inscription.php              # création de compte avec activation par e-mail
+docker exec mooc_php php /var/www/scripts/lot2-nom-support.php                   # signature des e-mails : « L'équipe Sambel Consulting »
+```
+
+Les autres réglages de l'interface (site, noms des rôles, cohortes, champ de profil,
+méthodes d'inscription) sont décrits dans [JOURNAL-INSTALLATION.md](JOURNAL-INSTALLATION.md).
+
+## Scripts de configuration
+
+| Script | Rôle |
+|---|---|
+| `scripts/lot2-permissions-roles.php` | Retire gestion des comptes, inscriptions et droits d'accès aux rôles autres qu'Administrateur (cahier des charges §8.1) |
+| `scripts/lot2-verifier-permissions.php` | Affiche la matrice des permissions par rôle |
+| `scripts/lot2-auto-inscription.php` | Active la création de compte par l'apprenant, avec activation par e-mail |
+| `scripts/lot2-nom-support.php` | Nom affiché en signature et comme expéditeur des e-mails (`--name=...`) |
+| `scripts/lot2-comptes-test-roles.php` | Crée un compte de test par rôle : `apprenant.test`, `tuteur.test`, `formateur.test`, `gestionnaire.test` (`--password=...`) |
+| `scripts/sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un cours gabarit, sans utilisateurs (`--course=... --output=...`) |
+
+Exemple — refaire la sauvegarde du gabarit après modification :
+
+```bash
+docker exec mooc_php php /var/www/scripts/sauvegarder-gabarit.php --course=GABARIT-ADDIE-01 --output=/var/www/moodledata/gabarit.mbz
+docker cp mooc_php:/var/www/moodledata/gabarit.mbz gabarits/gabarit-addie-v1-final-AAAA-MM-JJ.mbz
+```
+
+## Commandes utiles
+
+```bash
+docker compose up -d              # démarrer
+docker compose stop               # arrêter sans rien supprimer
+docker compose ps                 # état des conteneurs
+docker compose logs -f php        # journaux d'un service
+docker exec -it mooc_php php admin/cli/purge_caches.php   # vider les caches Moodle
+```
+
+`docker compose down -v` supprime aussi le volume de la base : toutes les données Moodle
+sont alors perdues.

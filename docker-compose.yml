@@ -1,5 +1,3 @@
-version: "3.9"
-
 # Lot 0 — Socle technique reproductible
 # Nginx 1.24 / PHP 8.2-FPM / MySQL 8 (utf8mb4, InnoDB) / Moodle 4.5 LTS
 # Conforme au Cahier des charges MOOC Biomédical ENABEL (mai 2026)
@@ -27,6 +25,8 @@ services:
     volumes:
       - ./moodle:/var/www/moodle
       - ./moodledata:/var/www/moodledata
+      # Scripts CLI de configuration versionnés (docker exec mooc_php php /var/www/scripts/...)
+      - ./scripts:/var/www/scripts:ro
     depends_on:
       - mysql
     networks:
@@ -49,15 +49,21 @@ services:
       - moodle_net
     restart: unless-stopped
 
-
+  # SMTP de test (lot 2) — capte tous les e-mails de Moodle, n'envoie rien sur Internet.
+  # Moodle : smtphosts = mailpit:1025. Interface : http://localhost:8025
   mailpit:
-    image: axllent/mailpit:latest
+    image: axllent/mailpit:v1.31.1
     container_name: mooc_mailpit
+    environment:
+      MP_DATABASE: /data/mailpit.db
     ports:
       - "8025:8025"
+    volumes:
+      - mailpit_data:/data
     networks:
       - moodle_net
     restart: unless-stopped
+
   mysql:
     image: mysql:8.0
     container_name: mooc_mysql
@@ -73,10 +79,9 @@ services:
       - moodle_net
     restart: unless-stopped
 
-    
-
 volumes:
   db_data:
+  mailpit_data:
 
 networks:
   moodle_net:
