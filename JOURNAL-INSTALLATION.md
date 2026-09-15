@@ -19,6 +19,23 @@ base Moodle (`mdl_config_log`, `mdl_logstore_standard_log` et tables concernées
 | 3A | Contenus de base (fichiers, vidéo, SCORM, achèvement) | ⏳ À faire |
 | 4A | Évaluation native (questions, quiz, notes, devoirs) | ⏳ À faire |
 
+## Décisions de cadrage
+
+| Date | Décision | Conséquences |
+|---|---|---|
+| 15/09/2026 | **Document de référence en cas de désaccord** : le **catalogue de formation PFTMH** (corrigé 20/07/2026) fait foi pour tout ce qui est pédagogique (modules, durées, évaluation, seuils, certification) ; les **caractéristiques MOOC** et le **plan d'action** font foi pour la technique. Le cahier des charges (mai 2026) ne s'applique que là où ces documents sont muets. | **Seuil** : un module est validé à **12/20 (60 %)** de note globale, condition de délivrance de l'attestation de réussite du module (remplace les 70 % / 80 % du cahier des charges et de la décision D2 du plan d'action, et les 50 % des caractéristiques MOOC). **Certification** : attestation de réussite par module validé (capitalisable) et certificat global en fin de programme, avec reconnaissance du MS/HP du Niger (remplace le modèle à trois niveaux du cahier des charges). **Public** : celui du catalogue (déjà appliqué au champ « Catégorie professionnelle »). |
+| 15/09/2026 | **Structure des cours** : catégorie « Programme PFTMH » > une sous-catégorie par **bloc** ; un **cours par module** (M01…M27, MFF1…MFF4) ; une **section par thème** du catalogue (code, durée, lieu théorique / atelier de Dosso). Section 0 : présentation du module et **pré-test** diagnostique ; **quiz formatif non noté à la fin de chaque thème** ; section d'**évaluation sommative** (modalités de la fiche, validation à 12/20) ; section **Ressources** (bibliographie, webographie). | Conforme aux deux documents : les 4 niveaux du cahier des charges (§4.1 : parcours = bloc, module = cours, séquence = thème, activité) et son quiz après chaque séquence (§4.3) ; l'organisation par thèmes et le pré-test / formatif / sommatif du catalogue. Les tutoriels (7 étapes Accueil → Synthèse des caractéristiques MOOC §7.1) sont intégrés comme activités dans le thème concerné. Le gabarit ADDIE 7 sections (`gabarits/`) n'est pas utilisé pour les modules ; son usage (modèle de tutoriel) sera décidé plus tard. Écart de durée accepté : modules de 12 à 30 h (catalogue) au lieu de 3 à 6 h (cahier des charges). |
+| 15/09/2026 | **Tutoriels non encore fournis** : leur emplacement est **réservé tel quel** dans le thème concerné, sans contenu de remplacement, jusqu'à la livraison des fichiers (vidéo, livret, quiz). | Un emplacement par tutoriel de la liste du catalogue (§11 : 8 T-P MINDRAY, 3 T-N districts), placé dans le thème correspondant (rattachement proposé, à confirmer par Sambel pour les cas sans thème évident). Emplacements visibles des formateurs et administrateurs, non affichés aux apprenants tant qu'ils sont vides. |
+| 15/09/2026 | **Nom des cours** : intitulé de la **fiche du module** dans le catalogue (ex. M24 « Maintenance des Équipements de Laboratoire »), et non celui du tableau des crédits ni le nom abrégé de la vue d'ensemble. | Les intitulés divergents des autres parties du catalogue sont signalés à Sambel. |
+| 15/09/2026 | **Codes des thèmes de M17** : les 6 thèmes sont renumérotés **`PFTMH-M17-001` à `PFTMH-M17-006`** dans l'ordre de la fiche (le catalogue attribue `M17-001` à deux thèmes). | Correction à signaler à Sambel pour mettre le catalogue à jour. |
+| 15/09/2026 | **Format unique des codes** : `PFTMH-Mxx-nnn` pour les modules et `PFTMH-MFFx-nnn` pour la formation de formateurs. M19 : `PFTMH-5S-00n` → **`PFTMH-M19-00n`** ; MFF1 à MFF4 : `PFTMH-FF0x-00n` → **`PFTMH-MFFx-00n`**. | Tri et recherche cohérents dans les cours et les rapports (plateforme prévue jusqu'à 5 000 utilisateurs). Correction à signaler à Sambel. |
+| 15/09/2026 | **Fautes de frappe du catalogue corrigées dans Moodle** (ex. « Référenciel » → « Référentiel technique », « MM10 » → « M10 »). | Liste des fautes transmise à Sambel pour correction du PDF. |
+| 15/09/2026 | **Durée de M17 (provisoire)** : **30 h**, somme des 6 thèmes de la fiche (le tableau des crédits et le Gantt indiquent 12 h). | Valeur provisoire en attendant la réponse de Sambel. |
+| 15/09/2026 | **Durée de M04 (provisoire)** : **16 h**, somme des 4 thèmes de la fiche (le tableau des crédits et le Gantt indiquent 20 h). | Valeur provisoire en attendant la réponse de Sambel. |
+| 15/09/2026 | **Crédits** : **aucun crédit affiché** dans les cours ni sur les attestations tant que le système n'est pas validé (le catalogue donne « 17 à 20 crédits ECTS » pour le programme au §2 et « 1 crédit par module », équivalence CNFMH de Diourbel indiquée comme indicative et à valider, au §14). | Question posée à Sambel ; affichage à ajouter une fois le système validé. |
+| 15/09/2026 | **Langue** : contenus des cours en **français** (catalogue) ; interface Moodle disponible en **français et en haoussa** (caractéristiques MOOC), au choix de l'utilisateur. | Pack de langue `ha` (Moodle 4.5) à installer ; les contenus pédagogiques ne sont pas traduits. |
+| 15/09/2026 | **Volume et évolution** : formation organisée en **sessions de 20 participants** (catalogue), **une cohorte par session** ; plateforme conçue pour **500 comptes actifs et 100 connexions simultanées** au démarrage (caractéristiques MOOC) et **devant pouvoir atteindre 5 000 utilisateurs** (cahier des charges §3.3, caractéristiques MOOC « extensible à 5 000 »). | Toute organisation doit tenir à 5 000 comptes et plusieurs centaines de sessions : nommage des cohortes par session et par district, inscriptions par cohorte ou import CSV (jamais manuelles une à une), rapports filtrables par cohorte. Côté technique, dimensionnement à revoir aux lots 4-bis, 8 et 9 (workers PHP-FPM, cache applicatif, taille du VPS, envoi d'e-mails déjà budgété pour 5 000 apprenants dans le plan d'action). |
+
 ---
 
 ## Lot 0 — Socle technique reproductible (10–11/09/2026)
@@ -43,7 +60,7 @@ base Moodle (`mdl_config_log`, `mdl_logstore_standard_log` et tables concernées
 | `opcache.enable` | 1 | Recommandé par la vérification serveur Moodle |
 | `zend.exception_ignore_args` | On | Recommandé (sécurité) par la vérification serveur Moodle |
 | `max_input_vars` | 5000 | Requis par la vérification serveur Moodle |
-| `date.timezone` | Africa/Dakar | Fuseau des apprenants |
+| `date.timezone` | Africa/Niamey (Africa/Dakar jusqu'au 15/09/2026) | Plateforme destinée au Niger (UTC+1) |
 
 ### Extensions PHP installées
 
@@ -76,11 +93,36 @@ Vérifié le 15/09 : les tâches planifiées tournent chaque minute, aucune en �
 | — | Langue par défaut | Français (`fr`) |
 | 10:03 | Filtres activés | Liens automatiques vers les activités, H5P, émoticônes, MathJax, multimédia, conversion des URL en liens |
 | 10:23 | Éditeur TinyMCE | Extension `tiny_noautolink` désactivée |
-| 11:03 | Fuseau horaire | Africa/Dakar |
+| 11:03 | Fuseau horaire | Africa/Dakar — **remplacé le 15/09 par Africa/Niamey**, voir « Réglages régionaux » ci-dessous |
+| 15/09 | Pays par défaut (`country`) | Non défini → **Niger (NE)** |
 | 11:03 | Auto-création de compte (`registerauth`) | Désactivée — **réactivée le 15/09**, voir lot 2 |
 | 11:03 | Adresse de support | yacinefall@esp.sn |
 | 15/09 | Nom de support (`supportname`) | « Admin Utilisateur » → **« L'équipe Sambel Consulting »** (`scripts/lot2-nom-support.php`) — signature et nom d'expéditeur des e-mails |
 | 11:03 | Adresse d'expédition (`noreplyaddress`) | noreply@sambelconsulting-mooc.com |
+
+### Réglages régionaux : Niger (15/09/2026)
+
+La plateforme est destinée au Niger (catalogue de formation PFTMH, caractéristiques MOOC).
+Réglages appliqués par `scripts/reglages-niger.php`, chaque changement étant tracé dans le
+journal de configuration Moodle.
+
+**Fuseau horaire** : passage de `Africa/Dakar` (UTC+0) à **`Africa/Niamey` (UTC+1)**. Sans
+ce changement, toutes les dates et échéances (quiz, devoirs, calendrier) auraient été
+décalées d'une heure pour les apprenants.
+
+| Niveau | Avant | Après | Moyen |
+|---|---|---|---|
+| Moodle — fuseau du site | Africa/Dakar | Africa/Niamey | `scripts/reglages-niger.php` |
+| Moodle — comptes | 30 comptes importés en `Africa/Dakar` en dur | Les 37 comptes suivent le fuseau du site (`99`) | Même script |
+| PHP (`mooc_php`, `mooc_cron`) | Africa/Dakar | Africa/Niamey | `docker/php/php.ini`, images reconstruites |
+| MySQL | UTC | Inchangé | Moodle enregistre les dates en horodatage universel |
+
+Le choix du fuseau par l'utilisateur (`forcetimezone`) reste celui de Moodle par défaut.
+Vérifié : heure affichée par Moodle = UTC + 1 pour l'administrateur, un apprenant importé
+et un compte de test.
+
+**Pays par défaut** (`country`) : non défini → **Niger (`NE`)**. Vérifié : le Niger est
+présélectionné dans le formulaire de création de compte.
 
 Réglages par défaut conservés et utiles pour la suite : achèvement des cours activé (et
 affichage des conditions), badges activés, outils d'accessibilité activés, services web et
@@ -241,9 +283,17 @@ apprenants sont inscrits au cours gabarit.
 
 | Nom abrégé | Nom | Type | Options |
 |---|---|---|---|
-| `categorieprofessionnelle` | Catégorie professionnelle | Menu déroulant | Techniciens de laboratoire · Ingénieurs biomédicaux · Gestionnaires d'équipements · Personnels en reconversion |
+| `categorieprofessionnelle` | Catégorie professionnelle | Menu déroulant | Techniciens de maintenance hospitalière · Techniciens supérieurs biomédicaux · Ingénieurs biomédicaux · Électrotechniciens hospitaliers · Électromécaniciens en milieu de santé · Techniciens polyvalents de maintenance (TPM) |
 
 Non obligatoire, non verrouillé, non affiché à l'inscription.
+
+Le 15/09/2026, les options ont été alignées sur le **public cible du catalogue de formation
+PFTMH** (§2), dans l'ordre du catalogue, par `scripts/lot2-champ-categorie-professionnelle.php`.
+Les options initiales venaient du cahier des charges (§3.1 : techniciens de laboratoire,
+ingénieurs biomédicaux, gestionnaires d'équipements, personnels en reconversion) et ne
+correspondaient pas au public nigérien du programme. Aucun compte n'avait de valeur
+enregistrée : changement sans perte de données. Seule adaptation de forme : « Technicien
+Polyvalent de Maintenance » mis au pluriel comme les autres options, avec son sigle (TPM).
 
 ### E-mails
 
@@ -295,6 +345,8 @@ rendent rejouables, sur un poste vierge ou sur le serveur, les réglages faits p
 | `lot2-comptes-test-roles.php` | Crée les 4 comptes de test par rôle (`--password=...`) |
 | `lot2-auto-inscription.php` | Active la création de compte par l'apprenant avec activation par e-mail |
 | `lot2-nom-support.php` | Nom de support utilisé en signature des e-mails (`--name=...`) |
+| `reglages-niger.php` | Fuseau du site Africa/Niamey, comptes alignés sur le fuseau du site, pays par défaut Niger |
+| `lot2-champ-categorie-professionnelle.php` | Options du champ « Catégorie professionnelle » = public cible du catalogue PFTMH |
 | `sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un gabarit, sans utilisateurs |
 
 ## Notes

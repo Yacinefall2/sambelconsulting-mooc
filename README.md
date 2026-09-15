@@ -132,6 +132,8 @@ docker exec mooc_php php /var/www/scripts/lot2-permissions-roles.php --dry-run  
 docker exec mooc_php php /var/www/scripts/lot2-permissions-roles.php             # permissions des rôles
 docker exec mooc_php php /var/www/scripts/lot2-auto-inscription.php              # création de compte avec activation par e-mail
 docker exec mooc_php php /var/www/scripts/lot2-nom-support.php                   # signature des e-mails : « L'équipe Sambel Consulting »
+docker exec mooc_php php /var/www/scripts/reglages-niger.php                     # fuseau Africa/Niamey et pays par défaut Niger
+docker exec mooc_php php /var/www/scripts/lot2-champ-categorie-professionnelle.php  # options = public cible du catalogue PFTMH
 ```
 
 Les autres réglages de l'interface (site, noms des rôles, cohortes, champ de profil,
@@ -145,6 +147,8 @@ méthodes d'inscription) sont décrits dans [JOURNAL-INSTALLATION.md](JOURNAL-IN
 | `scripts/lot2-verifier-permissions.php` | Affiche la matrice des permissions par rôle |
 | `scripts/lot2-auto-inscription.php` | Active la création de compte par l'apprenant, avec activation par e-mail |
 | `scripts/lot2-nom-support.php` | Nom affiché en signature et comme expéditeur des e-mails (`--name=...`) |
+| `scripts/reglages-niger.php` | Réglages régionaux : fuseau Africa/Niamey (comptes alignés dessus) et pays par défaut Niger |
+| `scripts/lot2-champ-categorie-professionnelle.php` | Options du champ « Catégorie professionnelle » reprises du public cible du catalogue PFTMH |
 | `scripts/lot2-comptes-test-roles.php` | Crée un compte de test par rôle : `apprenant.test`, `tuteur.test`, `formateur.test`, `gestionnaire.test` (`--password=...`) |
 | `scripts/sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un cours gabarit, sans utilisateurs (`--course=... --output=...`) |
 
