@@ -2,8 +2,8 @@
 
 Ce journal trace, composant par composant et lot par lot, ce qui est installé et
 configuré, et sa correspondance avec les exigences du Cahier des charges MOOC Biomédical
-ENABEL (mai 2026), des caractéristiques MOOC (juillet 2026) et du plan d'action (v5,
-8 septembre 2026).
+ENABEL (mai 2026), des caractéristiques MOOC (juillet 2026), du catalogue de formation PFTMH
+(édition 2027) et du plan d'action (v6, 16 septembre 2026).
 
 Les réglages faits dans l'interface Moodle ne sont pas dans Git (ils vivent dans la base
 de données) : ce journal est leur seule trace écrite. Chaque entrée a été vérifiée dans la
@@ -11,13 +11,22 @@ base Moodle (`mdl_config_log`, `mdl_logstore_standard_log` et tables concernées
 
 ## Avancement
 
-| Lot | Contenu | État au 15/09/2026 |
-|---|---|---|
-| 0 | Socle technique reproductible | ✅ Terminé |
-| 1 | Architecture pédagogique | ✅ Terminé |
-| 2 | Utilisateurs, rôles, inscriptions | ✅ Terminé — voir « Points reportés du lot 2 » |
-| 3A | Contenus de base (fichiers, vidéo, SCORM, achèvement) | ⏳ À faire |
-| 4A | Évaluation native (questions, quiz, notes, devoirs) | ⏳ À faire |
+Plan d'action v6 : **phase 1** configuration du site (lots 0 à 6), **phase 2** modules
+(lots 7 et 8), **phase 3** déploiement et production (lots 9 à 12). Aucun déploiement avant
+l'intégration de tous les modules.
+
+| Phase | Lot | Contenu | État au 16/09/2026 |
+|---|---|---|---|
+| 1 | 0 | Socle technique reproductible | ✅ Terminé |
+| 1 | 1 | Architecture pédagogique | ✅ Terminé |
+| 1 | 2 | Utilisateurs, rôles, inscriptions, réglages Niger | ✅ Terminé — voir « Points reportés du lot 2 » |
+| 1 | 3 | Réglages des activités et de l'évaluation | ✅ Terminé |
+| 1 | 4 | Certification et outils de session | ⏳ À faire |
+| 1 | 5 | Identité visuelle, tableaux de bord, accessibilité | ⏳ À faire |
+| 1 | 6 | Préparation de la production | ⏳ À faire |
+| 2 | 7 | Création des cours | En attente des réponses de Sambel |
+| 2 | 8 | Intégration des contenus | En attente des contenus |
+| 3 | 9–12 | Déploiement, classes virtuelles, audit, production | Après la phase 2 |
 
 ## Décisions de cadrage
 
@@ -328,6 +337,61 @@ l'inscription manuelle (ou l'import CSV avec colonne `course1`) en envoie un.
 
 ---
 
+## Lot 3 — Réglages des activités et de l'évaluation (16/09/2026)
+
+Réglages du **site** (valeurs par défaut reprises par tous les cours créés ensuite). Les
+règles propres à chaque cours (seuil du module, pondérations, critère d'achèvement) sont
+définies et testées ici, puis appliquées par le script de création des cours (lot 7).
+Appliqué par `scripts/lot3-reglages-activites-evaluation.php` (tracé dans le journal de
+configuration Moodle) et `scripts/lot3-modeles-questionnaires.php`.
+
+### État initial conservé (conforme)
+
+Activités disponibles (devoir, quiz, SCORM, H5P, page, fichier, dossier, URL, livre, leçon,
+forum, feedback…) ; taille des fichiers limitée par PHP à 512 Mo ; types de questions (QCM,
+QCU, vrai/faux, texte à trous, appariement…) ; grilles et guides d'évaluation ; valeurs par
+défaut SCORM (meilleure note, tentatives illimitées) ; formats MP4 et VTT reconnus.
+
+### Décisions et réglages
+
+| # | Décision | Réglage appliqué | Source |
+|---|---|---|---|
+| P1 | Lecteur Vimeo en plus de YouTube | `media_vimeo` activé (ordre : Video.js, Vimeo, YouTube) | Cahier des charges §6.2, plan §10.5 |
+| P2 | Sous-titres au format **VTT** ; fichiers SRT convertis en VTT à l'intégration | Aucun (VTT reconnu nativement ; les navigateurs ne lisent pas le SRT) | Caractéristiques MOOC (« VTT/SRT »), WCAG |
+| P3 | Types de contenu H5P installés sans attendre la tâche mensuelle | Tâche `h5p_get_content_types_task` exécutée : **33 types de contenu** (145 bibliothèques) | Caractéristiques MOOC (H5P) |
+| P4 | **Achèvement par défaut** des activités | Page, fichier, URL, livre : consultation · quiz, H5P : obtention d'une note · SCORM : statut « terminé » ou « réussi » · devoir : remise · feedback : envoi | Catalogue (suivi de progression) |
+| P5 | Notes sur 20 ; note du cours en **moyenne pondérée** ; quiz formatifs sans effet sur la note | `gradepointdefault` 100 → 20 ; `grade_aggregation` somme des points → moyenne pondérée (ajoutée aux modes proposés) ; formatifs en poids 0 (script du lot 7) | Catalogue (note sur 20, pondérations par fiche) |
+| P6 | Quiz : **correction immédiate** et note sur 20 par défaut ; sommatifs en correction différée | `quiz/preferredbehaviour` → `immediatefeedback` ; `quiz/maximumgrade` 10 → 20 ; sommatifs réglés par le script du lot 7 | Caractéristiques MOOC (« feedback immédiat ») |
+| P7 | Devoirs : correcteurs prévenus, fichier de retour, nouvelle remise jusqu'à validation | `assign/sendnotifications` → 1 ; `assignfeedback_file/default` → 1 ; `assign/maxattempts` → illimité ; réouverture « jusqu'à réussite » | Catalogue §13.2 (« Validé / Non validé / À représenter ») |
+| P8 | Questionnaires du catalogue en **modèles réutilisables** | Catégorie cachée « Administration de la plateforme » (`PFTMH-ADMIN`) et cours caché « Modèles de la plateforme » (`PFTMH-MODELES`) ; modèles publics « PFTMH — Satisfaction à chaud (apprenant) » (7 critères notés 1 à 5 + commentaire) et « PFTMH — Évaluation du formateur (anonyme) » (8 critères + commentaire) | Catalogue §13.2 et §13.3 |
+
+### Règles par cours définies pour le lot 7
+
+- Total du cours sur **20**, seuil de passage **12** ; critère d'achèvement du cours : note du
+  cours ≥ 12 (module validé).
+- Évaluations sommatives : poids selon la fiche du module ; quiz sommatif en correction
+  différée ; seuil de réussite 12 sur l'étude de cas (réouverture tant qu'il n'est pas atteint).
+- Quiz formatifs, H5P et SCORM de thème : poids 0.
+- Questionnaire « Évaluation du formateur » ajouté en mode anonyme.
+
+### Tests (cours de test `TEST-LOT3`)
+
+| Vérification | Résultat |
+|---|---|
+| Apprenant A : QCM sommatif 12/20, étude de cas 12/20 | Total **12/20 → module validé**, cours achevé, e-mail « Cours terminé » |
+| Apprenant B : QCM sommatif 12/20, étude de cas 10/20 | Total **11/20 → non validé**, étude de cas **rouverte** (tentative 2) |
+| Quiz formatif, H5P, SCORM (poids 0) | Notes remontées au carnet (20/20, 16/20, 80/100) sans effet sur le total |
+| Quiz formatif / sommatif | Correction immédiate / différée |
+| Achèvement des activités | Déclenché selon les règles par défaut |
+| Notifications | Formateur et tuteur prévenus de chaque remise ; apprenants informés de la remise et de la correction |
+| Interfaces formateur et tuteur | Vérifiées par l'utilisatrice |
+
+Le cours de test `TEST-LOT3` (catégorie de test) est **conservé** pour les lots suivants, avec
+ses inscrits (`apprenant.test`, `adiallo`, `formateur.test`, `tuteur.test`) ; il fait partie
+des données de test à supprimer avant la mise en ligne.
+
+---
+
 ## Modules — ce qui manque pour les mettre en ligne (état au 16/09/2026)
 
 Le catalogue de formation PFTMH fournit le **cadre** des modules (titres, thèmes, durées,
@@ -397,6 +461,8 @@ rendent rejouables, sur un poste vierge ou sur le serveur, les réglages faits p
 | `lot2-nom-support.php` | Nom de support utilisé en signature des e-mails (`--name=...`) |
 | `reglages-niger.php` | Fuseau du site Africa/Niamey, comptes alignés sur le fuseau du site, pays par défaut Niger |
 | `lot2-champ-categorie-professionnelle.php` | Options du champ « Catégorie professionnelle » = public cible du catalogue PFTMH |
+| `lot3-reglages-activites-evaluation.php` | Lecteur Vimeo, achèvement par défaut, notes sur 20 en moyenne pondérée, quiz et devoirs par défaut |
+| `lot3-modeles-questionnaires.php` | Cours caché « Modèles de la plateforme » et modèles de questionnaires du catalogue (§13.2, §13.3) |
 | `sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un gabarit, sans utilisateurs |
 
 ## Notes

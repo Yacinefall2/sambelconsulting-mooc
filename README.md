@@ -11,10 +11,14 @@ test Mailpit. Environnement de développement local, identique à la future prod
 | Lot | Contenu | État |
 |---|---|---|
 | 0 | Socle Docker / Moodle | ✅ Terminé |
-| 1 | Architecture pédagogique — gabarit ADDIE 7 sections | ✅ Terminé |
-| 2 | Utilisateurs, rôles et permissions, cohortes, inscriptions, e-mails | ✅ Terminé |
-| 3A | Contenus de base : fichiers, vidéo, SCORM, achèvement | ⏳ À faire |
-| 4A | Évaluation native : questions, quiz, notes, devoirs | ⏳ À faire |
+| 1 | Architecture pédagogique | ✅ Terminé |
+| 2 | Utilisateurs, rôles et permissions, cohortes, inscriptions, e-mails, réglages Niger | ✅ Terminé |
+| 3 | Réglages des activités et de l'évaluation : vidéo, H5P, achèvement, notes sur 20, quiz, devoirs, modèles de questionnaires | ✅ Terminé |
+| 4 | Certification et outils de session | ⏳ À faire |
+| 5 | Identité visuelle, tableaux de bord, accessibilité | ⏳ À faire |
+| 6 | Préparation de la production | ⏳ À faire |
+| 7–8 | Création des cours et intégration des contenus (phase 2) | En attente des contenus |
+| 9–12 | Déploiement et production (phase 3) | Après l'intégration des modules |
 
 ## Services
 
@@ -125,7 +129,7 @@ Les e-mails envoyés par Moodle apparaissent sur http://localhost:8025.
 Administration du site › Cours › Restaurer un cours, puis importer
 `gabarits/gabarit-addie-v1-final-2026-09-15.mbz`.
 
-### 10. Appliquer les réglages du lot 2 par script
+### 10. Appliquer les réglages des lots 2 et 3 par script
 
 ```bash
 docker exec mooc_php php /var/www/scripts/lot2-permissions-roles.php --dry-run   # prévisualiser
@@ -134,6 +138,9 @@ docker exec mooc_php php /var/www/scripts/lot2-auto-inscription.php             
 docker exec mooc_php php /var/www/scripts/lot2-nom-support.php                   # signature des e-mails : « L'équipe Sambel Consulting »
 docker exec mooc_php php /var/www/scripts/reglages-niger.php                     # fuseau Africa/Niamey et pays par défaut Niger
 docker exec mooc_php php /var/www/scripts/lot2-champ-categorie-professionnelle.php  # options = public cible du catalogue PFTMH
+docker exec mooc_php php /var/www/scripts/lot3-reglages-activites-evaluation.php    # vidéo, achèvement, notes, quiz, devoirs
+docker exec mooc_php php admin/cli/scheduled_task.php --execute='\core\task\h5p_get_content_types_task'  # types de contenu H5P (≈ 10 min)
+docker exec mooc_php php /var/www/scripts/lot3-modeles-questionnaires.php           # modèles de questionnaires du catalogue
 ```
 
 Les autres réglages de l'interface (site, noms des rôles, cohortes, champ de profil,
@@ -149,6 +156,8 @@ méthodes d'inscription) sont décrits dans [JOURNAL-INSTALLATION.md](JOURNAL-IN
 | `scripts/lot2-nom-support.php` | Nom affiché en signature et comme expéditeur des e-mails (`--name=...`) |
 | `scripts/reglages-niger.php` | Réglages régionaux : fuseau Africa/Niamey (comptes alignés dessus) et pays par défaut Niger |
 | `scripts/lot2-champ-categorie-professionnelle.php` | Options du champ « Catégorie professionnelle » reprises du public cible du catalogue PFTMH |
+| `scripts/lot3-reglages-activites-evaluation.php` | Lecteur Vimeo, achèvement par défaut, notes sur 20 en moyenne pondérée, quiz et devoirs par défaut |
+| `scripts/lot3-modeles-questionnaires.php` | Cours caché « Modèles de la plateforme » et modèles de questionnaires du catalogue |
 | `scripts/lot2-comptes-test-roles.php` | Crée un compte de test par rôle : `apprenant.test`, `tuteur.test`, `formateur.test`, `gestionnaire.test` (`--password=...`) |
 | `scripts/sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un cours gabarit, sans utilisateurs (`--course=... --output=...`) |
 
