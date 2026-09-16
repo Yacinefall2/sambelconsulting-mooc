@@ -33,6 +33,7 @@ base Moodle (`mdl_config_log`, `mdl_logstore_standard_log` et tables concernées
 | 15/09/2026 | **Durée de M17 (provisoire)** : **30 h**, somme des 6 thèmes de la fiche (le tableau des crédits et le Gantt indiquent 12 h). | Valeur provisoire en attendant la réponse de Sambel. |
 | 15/09/2026 | **Durée de M04 (provisoire)** : **16 h**, somme des 4 thèmes de la fiche (le tableau des crédits et le Gantt indiquent 20 h). | Valeur provisoire en attendant la réponse de Sambel. |
 | 15/09/2026 | **Crédits** : **aucun crédit affiché** dans les cours ni sur les attestations tant que le système n'est pas validé (le catalogue donne « 17 à 20 crédits ECTS » pour le programme au §2 et « 1 crédit par module », équivalence CNFMH de Diourbel indiquée comme indicative et à valider, au §14). | Question posée à Sambel ; affichage à ajouter une fois le système validé. |
+| 15/09/2026 | **Liens web des ressources — langue** : quand la ressource citée par le catalogue n'existe plus qu'en anglais et qu'un équivalent en français existe chez le même éditeur, le cours donne **l'équivalent en français** ; le lien anglais n'est utilisé que faute d'équivalent français. | Public de techniciens francophones. S'applique au remplacement des liens cassés du catalogue (ex. M06, M19, M26 : aide-mémoire et publications OMS en français). |
 | 15/09/2026 | **Langue** : contenus des cours en **français** (catalogue) ; interface Moodle disponible en **français et en haoussa** (caractéristiques MOOC), au choix de l'utilisateur. | Pack de langue `ha` (Moodle 4.5) à installer ; les contenus pédagogiques ne sont pas traduits. |
 | 15/09/2026 | **Volume et évolution** : formation organisée en **sessions de 20 participants** (catalogue), **une cohorte par session** ; plateforme conçue pour **500 comptes actifs et 100 connexions simultanées** au démarrage (caractéristiques MOOC) et **devant pouvoir atteindre 5 000 utilisateurs** (cahier des charges §3.3, caractéristiques MOOC « extensible à 5 000 »). | Toute organisation doit tenir à 5 000 comptes et plusieurs centaines de sessions : nommage des cohortes par session et par district, inscriptions par cohorte ou import CSV (jamais manuelles une à une), rapports filtrables par cohorte. Côté technique, dimensionnement à revoir aux lots 4-bis, 8 et 9 (workers PHP-FPM, cache applicatif, taille du VPS, envoi d'e-mails déjà budgété pour 5 000 apprenants dans le plan d'action). |
 
@@ -326,6 +327,55 @@ l'inscription manuelle (ou l'import CSV avec colonne `course1`) en envoie un.
 | Champ « Catégorie professionnelle » | Non renseigné pour les comptes fictifs ; sera rempli à l'import des vrais apprenants |
 
 ---
+
+## Modules — ce qui manque pour les mettre en ligne (état au 16/09/2026)
+
+Le catalogue de formation PFTMH fournit le **cadre** des modules (titres, thèmes, durées,
+objectifs, évaluation, bibliographie) mais pas leur **contenu**. Questions correspondantes
+envoyées à Sambel : fichier `Questions-catalogue-PFTMH-2026-09-15.md` (dossier SAMBEL-CONSULTING).
+
+### Contenus pédagogiques (27 modules + 4 modules de formation de formateurs)
+
+| Élément manquant | Quantité | Fournisseur |
+|---|---|---|
+| Syllabus détaillé | 31 | Formateurs, selon le canevas-type à fournir par Sambel (Q12) |
+| Supports de cours (présentations, polycopiés, fiches mémo) | 125 thèmes des 27 modules + thèmes des MFF | Formateurs / Sambel |
+| Questions du pré-test | 31 | Formateurs |
+| Questions des quiz formatifs | ≈ 145 (un par thème) | Formateurs |
+| Évaluations sommatives (QCM + étude de cas ou TP selon la fiche) | 31 | Formateurs |
+| Grilles d'évaluation des thèmes pratiques (atelier de Dosso) | 1 par thème pratique | Formateurs |
+| Grille d'observation pratique à 20 critères (caractéristiques MOOC) | 1 modèle | Sambel |
+
+### Tutoriels
+
+| Élément manquant | Détail |
+|---|---|
+| Fichiers des 8 tutoriels MINDRAY | Vidéo, livret PDF, quiz et format (SCORM / H5P) ; liste à confirmer (Q9) |
+| 3 tutoriels « districts » | Aspirateur, bistouri, hématologie : à produire ; choix à confirmer (Q10) |
+| Rattachement de 3 tutoriels | Compresseur (T-P03), ventilateur (T-P04), management de projet (T-P08) (Q11) |
+
+### Ressources en ligne
+
+| Élément | État |
+|---|---|
+| 23 liens cassés ou absents | Reconstitués et vérifiés (décisions « liens web » ci-dessus) |
+| 4 liens probablement en panne | Guide 5S Santé Guinée (M19), ULB-Coopération ×2 (M11, M14), Powering Health (M06, M09, M10) : remplaçants à rechercher |
+| 7 liens non vérifiés (sites bloquant les tests automatiques) | Canada (M02), Schneider NF C 15-100 (M03), Schneider accueil (M06, M09), electrical-installation.org (M03, M08), Electronics Tutorials (M04), Microchip (M15), CDC (M20) : à ouvrir dans un navigateur |
+| 2 vidéos HUMATEM (SpO2, PNI) | Intégration impossible : lien seulement |
+| ≈ 340 références bibliographiques | Ouvrages sous droits : citées, non diffusées |
+| Liste des liens corrigés pour Sambel | À rédiger |
+
+### Réponses de Sambel qui touchent les modules
+
+Durées de M17 et M04 (Q1, Q2) · durée du programme (Q3) · répartition théorie / pratique (Q4) ·
+crédits (Q5) · intitulés (Q6) · module « Instruments biométriques » (Q7) · 27 ou 31 modules (Q8) ·
+paquets SCORM OpenWHO (Q14).
+
+### Éléments de certification et d'organisation non définis
+
+- Condition de délivrance du **certificat global** (validation de tous les modules ?).
+- **Charte graphique et logos** ENABEL / Sambel (attestations, thème).
+- **Liste réelle des participants et des sessions**, avec leurs districts sanitaires (cohortes).
 
 ## Versionnement Git
 
