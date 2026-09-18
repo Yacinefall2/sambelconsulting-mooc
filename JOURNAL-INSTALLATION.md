@@ -21,7 +21,7 @@ l'intégration de tous les modules.
 | 1 | 1 | Architecture pédagogique | ✅ Terminé |
 | 1 | 2 | Utilisateurs, rôles, inscriptions, réglages Niger | ✅ Terminé — voir « Points reportés du lot 2 » |
 | 1 | 3 | Réglages des activités et de l'évaluation | ✅ Terminé |
-| 1 | 4 | Certification et outils de session | ⏳ À faire |
+| 1 | 4 | Certification et outils de session | ✅ Terminé (18/09/2026) |
 | 1 | 5 | Identité visuelle, tableaux de bord, accessibilité | ⏳ À faire |
 | 1 | 6 | Préparation de la production | ⏳ À faire |
 | 2 | 7 | Création des cours | En attente des réponses de Sambel |
@@ -43,6 +43,9 @@ l'intégration de tous les modules.
 | 15/09/2026 | **Durée de M04 (provisoire)** : **16 h**, somme des 4 thèmes de la fiche (le tableau des crédits et le Gantt indiquent 20 h). | Valeur provisoire en attendant la réponse de Sambel. |
 | 15/09/2026 | **Crédits** : **aucun crédit affiché** dans les cours ni sur les attestations tant que le système n'est pas validé (le catalogue donne « 17 à 20 crédits ECTS » pour le programme au §2 et « 1 crédit par module », équivalence CNFMH de Diourbel indiquée comme indicative et à valider, au §14). | Question posée à Sambel ; affichage à ajouter une fois le système validé. |
 | 15/09/2026 | **Liens web des ressources — langue** : quand la ressource citée par le catalogue n'existe plus qu'en anglais et qu'un équivalent en français existe chez le même éditeur, le cours donne **l'équivalent en français** ; le lien anglais n'est utilisé que faute d'équivalent français. | Public de techniciens francophones. S'applique au remplacement des liens cassés du catalogue (ex. M06, M19, M26 : aide-mémoire et publications OMS en français). |
+| 17/09/2026 | **Certificat global — condition (décision Sambel)** : le certificat global de fin de programme est délivré à l'apprenant qui a **validé les 27 modules du programme** (M01 à M27). Les 4 modules de formation de formateurs (MFF1 à MFF4, autre public) n'entrent pas dans cette condition. | Le badge de certification de fin de programme suit la même condition. |
+| 17/09/2026 | **Documents de certification** : conformément au catalogue, une **attestation de réussite par module validé** (12/20) et un **certificat global** en fin de programme ; chaque document n'est délivré qu'une fois à chaque apprenant. Attestation : A4 paysage, logos Enabel et Sambel, République du Niger – MS/HP, programme PFTMH, nom de l'apprenant, module (code, intitulé, durée), note sur 20, compétences validées, date, signature de M. Mohamed Sambel Cissé (Directeur général), code et QR code de vérification. **Délivrance automatique** dès 12/20 (PDF envoyé par e-mail, téléchargeable) ; **vérification publique sans compte**. | Voir lot 4. |
+| 17/09/2026 | **Badges Open Badges 2.0** : un **badge par module validé** et un **badge de certification** de fin de programme (même condition que le certificat global). Émetteur « Groupe Sambel Consulting — Programme PFTMH », contact ceo@sambelconsulting.com. | Badges de module créés par le script du lot 7. |
 | 15/09/2026 | **Langue** : contenus des cours en **français** (catalogue) ; interface Moodle disponible en **français et en haoussa** (caractéristiques MOOC), au choix de l'utilisateur. | Pack de langue `ha` (Moodle 4.5) à installer ; les contenus pédagogiques ne sont pas traduits. |
 | 15/09/2026 | **Volume et évolution** : formation organisée en **sessions de 20 participants** (catalogue), **une cohorte par session** ; plateforme conçue pour **500 comptes actifs et 100 connexions simultanées** au démarrage (caractéristiques MOOC) et **devant pouvoir atteindre 5 000 utilisateurs** (cahier des charges §3.3, caractéristiques MOOC « extensible à 5 000 »). | Toute organisation doit tenir à 5 000 comptes et plusieurs centaines de sessions : nommage des cohortes par session et par district, inscriptions par cohorte ou import CSV (jamais manuelles une à une), rapports filtrables par cohorte. Côté technique, dimensionnement à revoir aux lots 4-bis, 8 et 9 (workers PHP-FPM, cache applicatif, taille du VPS, envoi d'e-mails déjà budgété pour 5 000 apprenants dans le plan d'action). |
 
@@ -231,10 +234,12 @@ pour un compte de test par rôle) :
 | Modifier les notes du carnet | — | — | ✅ | ✅ |
 | Recevoir les alertes d'inactivité | — | ✅ | ✅ | ✅ |
 | Publier une annonce, modérer les forums | — | ✅ | ✅ | ✅ |
-| Décerner un badge / créer un badge | — | ✅ / — | ✅ / ✅ | ✅ / ✅ |
+| Décerner un badge / créer un badge | — | — / — ¹ | ✅ / ✅ | ✅ / ✅ |
 | Créer, importer, modifier des comptes ; gérer les cohortes | — | — | — | — |
 | Créer des cours et des catégories, rapports du site | — | — | — | ✅ |
 | Définir les rôles, configurer le site | — | — | — | — |
+
+¹ Retiré au tuteur le 18/09/2026 (lot 4) : les badges sont délivrés automatiquement.
 
 Gestion des comptes, inscriptions et droits : **Administrateur du site uniquement**.
 
@@ -392,6 +397,90 @@ des données de test à supprimer avant la mise en ligne.
 
 ---
 
+## Lot 4 — Certification et outils de session (17/09/2026)
+
+Décisions : voir « Décisions de cadrage » (certificat global, documents de certification,
+badges). Sauvegarde de la base effectuée avant l'installation des plugins.
+
+### Plugins installés (`scripts/installer-plugins.sh`)
+
+Versions déclarées compatibles Moodle 4.5 dans l'annuaire moodle.org, figées sur un commit.
+Le code Moodle n'étant pas versionné, ce script est la trace reproductible des plugins.
+
+| Plugin | Version | Commit | Rôle | Source |
+|---|---|---|---|---|
+| `mod_customcert` | 4.4.14 (2024042223) | `1708958` (tag v4.4.14) | Attestations et certificats PDF, QR code, vérification | Cahier des charges §6.3, caractéristiques MOOC |
+| `mod_attendance` | 2024082404 | `b069403` (branche MOODLE_405_STABLE) | Suivi des présences | Cahier des charges §6.3, caractéristiques MOOC |
+| `block_sharing_cart` | 5.1 r1 (2026020901) | `72845fc` (branche MOODLE_42_STABLE) | Copie d'éléments entre cours | Cahier des charges §6.3 |
+| `availability_coursecompleted` | v4.4.2 (2024100700) | `0c42c28` (tag v4.4.2) | Restriction d'accès par achèvement de cours (certificat global) | Aucune condition native équivalente dans Moodle 4.5 |
+
+### Réglages (`scripts/lot4-certification.php`)
+
+| # | Réglage | Valeur |
+|---|---|---|
+| P3 | Certificats : envoi par e-mail aux apprenants (défaut des nouvelles activités) | `customcert/emailstudents` = 1 |
+| P4 | Vérification publique : par défaut sur chaque certificat, et de tous les certificats du site | `customcert/verifyany` = 1, `customcert/verifyallcertificates` = 1 |
+| P5 | Émetteur des badges | « Groupe Sambel Consulting — Programme PFTMH », ceo@sambelconsulting.com |
+| P5 | Accès aux badges : lien **« Mes badges »** ajouté au menu utilisateur, après « Notes » (aucun lien vers les badges dans les menus par défaut ; constaté par l'utilisatrice lors de sa vérification) | `customusermenuitems` += `mybadges,badges|/badges/mybadges.php` |
+| P5 | Tuteur : droits « décerner » et « retirer » un badge **retirés** (badges délivrés automatiquement ; décision du 18/09/2026). Il voit toujours les badges délivrés | `moodle/badges:awardbadge`, `moodle/badges:revokebadge` non accordés au rôle `teacher` |
+| P6 | États de présence par défaut (ordre d'affichage = ordre des identifiants) | Présent (P) · En retard (R) · Excusé (E) · Absent (A) ; activités de présence créées **sans note** |
+| P7 | BigBlueButton préparé, **module désactivé** jusqu'au lot 10 | Enregistrement par défaut, attente du modérateur, message d'accueil en français |
+| P2 | Champs de cours, catégorie « Programme PFTMH » (verrouillés, visibles de tous) | `pftmh_code` (code du module), `pftmh_duree` (durée), `pftmh_competences` (compétences validées) |
+| P2 | Logos et fonds dans la zone d'images des certificats (contexte site) ; un fichier régénéré remplace l'ancien | `assets/logos/enabel-detoure.png`, `assets/logos/sambel-consulting.png`, `assets/certificats/fond-attestation.png`, `assets/certificats/fond-certificat.png` |
+| P2 | Modèle de site « PFTMH — Attestation de réussite du module » (A4 paysage, 26 éléments) | Fond (cadre doré, filigrane de lauriers, accent bleu, sceau du badge de module), logos, en-tête MS/HP et PFTMH, titre, nom, module, durée, note sur 20, compétences, « Délivrée le » (date en toutes lettres), code et QR code, signature (emplacement réservé), M. Mohamed Sambel Cissé, Directeur général |
+| P8 | Modèle de site « PFTMH — Certificat de fin de programme » (A4 paysage, 20 éléments) | Même charte, accent vert, sceau du badge de certification ; « pour avoir validé l'ensemble des 27 modules », reconnaissance MS/HP |
+
+Montage ajouté dans `docker-compose.yml` : `./assets:/var/www/assets:ro` (conteneur PHP).
+### Visuels : badges, attestation et certificat (validés par l'utilisatrice le 18/09/2026)
+
+| Visuel | Description | Fichier |
+|---|---|---|
+| Badge de module | Sceau doré dentelé, anneau bleu étoilé, bandeau vert « MODULE VALIDÉ », logos Sambel et Enabel | `assets/badges/badge-module.png` |
+| Badge de certification | Médaille dorée, lauriers, étoiles, deux rubans verts, « CERTIFICATION — Programme PFTMH », logos Sambel et Enabel | `assets/badges/badge-certification.png` |
+| Fond de l'attestation | A4 paysage : cadre doré à double filet, coins ornés, couronne de lauriers en filigrane, filet étoilé sous le titre, accent bleu, sceau du badge de module en bas au centre | `assets/certificats/fond-attestation.png` |
+| Fond du certificat | Même composition, accent vert, médaille du badge de certification | `assets/certificats/fond-certificat.png` |
+
+Dessins originaux, inspirés des exemples fournis par l'utilisatrice (sceau « approved » pour le
+module, médaille à rubans pour la certification). Sources Python dans `assets/sources/`
+(`generer_badges.py`, `generer_fonds.py`) ; régénération : `bash assets/sources/generer.sh`
+(Python + Docker pour le rendu SVG → PNG), puis `lot4-certification.php --recreer-modeles`.
+Les activités déjà créées gardent leur copie du modèle : la recharger si le modèle change.
+Logo Enabel détouré (fond transparent) : `assets/logos/enabel-detoure.png`, tiré de `enabel.jpg`.
+
+### Règles par cours définies pour le lot 7
+
+- **Attestation de module** : activité certificat créée depuis le modèle de site, visible à partir
+  de **60 % du total du cours** (12/20), envoi par e-mail, vérification publique ; champs de cours
+  `pftmh_code`, `pftmh_duree`, `pftmh_competences` renseignés depuis la fiche du catalogue.
+- **Badge de module** : badge de cours, critère « achèvement du cours », image `assets/badges/badge-module.png`
+  copiée pour chaque badge (Moodle supprime le fichier source après import).
+- **Présences** : activité avec note = aucune.
+- **Certification** : cours « Certification PFTMH » dont le critère d'achèvement est l'achèvement
+  des 27 cours de modules ; certificat de fin de programme restreint par « cours achevé » ;
+  badge de site « Certification PFTMH », critère « ensemble de cours » (les 27 modules).
+
+### Tests (cours `TEST-LOT3` et `TEST-CERTIF`)
+
+| Vérification | Résultat |
+|---|---|
+| Apprenant à 12/20 | Attestation délivrée automatiquement et reçue par e-mail (PDF joint) ; badge de module délivré |
+| Apprenant à 11/20 | Ni attestation ni badge |
+| Certificat global (`TEST-CERTIF` exige l'achèvement de `TEST-LOT3`) | Cours de certification achevé automatiquement ; certificat de fin de programme délivré et envoyé à l'apprenant validé seulement ; badge de certification délivré |
+| Vérification publique | Sans connexion, le lien du QR code affiche « Vérifié » (nom, cours, certificat) ; un faux code n'est pas vérifié |
+| Rendu PDF | A4 paysage conforme au modèle validé ; date « 17 septembre 2026 » ; accords « Délivrée / Délivré » |
+| Présences | Appel enregistré (Présent / Absent) ; aucun élément de note créé |
+| Vérification par l'utilisatrice (18/09/2026) | Interfaces apprenant, formateur, tuteur et administrateur ; badges visibles dans « Mes badges » ; design des badges et des documents validé |
+
+Corrections faites pendant les tests : ordre des états de présence (pas de colonne d'ordre dans
+le plugin), format de date et accords des modèles, image de badge générée pour chaque badge,
+lien « Mes badges », nouveaux visuels (badges et fonds ; une image de badge remplacée reste
+affichée jusqu'à 1 h par le navigateur, qui la garde en cache : Ctrl + F5).
+
+Le cours `TEST-CERTIF` (catégorie de test) est conservé avec `TEST-LOT3` ; à supprimer avant
+la mise en ligne.
+
+---
+
 ## Modules — ce qui manque pour les mettre en ligne (état au 16/09/2026)
 
 Le catalogue de formation PFTMH fournit le **cadre** des modules (titres, thèmes, durées,
@@ -437,8 +526,19 @@ paquets SCORM OpenWHO (Q14).
 
 ### Éléments de certification et d'organisation non définis
 
-- Condition de délivrance du **certificat global** (validation de tous les modules ?).
-- **Charte graphique et logos** ENABEL / Sambel (attestations, thème).
+- ~~Condition de délivrance du **certificat global**~~ — **réglé le 17/09/2026** : validation des
+  27 modules du programme (décision Sambel).
+- **Charte graphique** ENABEL / Sambel pour le thème (lot 5) ; attestations et badges faits
+  avec les logos disponibles (validés le 18/09/2026).
+- **Signature du Directeur général de Sambel Consulting, M. Mohamed Sambel Cissé** (image),
+  à apposer sur les attestations : à fournir par l'utilisatrice ; emplacement réservé en
+  attendant.
+- Logos récupérés le 17/09/2026 (dans `assets/logos/`) : **Sambel Consulting**
+  (`sambel-consulting.png`, 2098 × 792 px, extrait de la présentation
+  « Presentation-SAMBEL-CONSULTING-Partenaires.pptx ») et **Enabel** (`enabel.jpg`,
+  1200 × 630 px, logo couleur officiel, lien fourni par l'utilisatrice ; version détourée
+  `enabel-detoure.png`). Fichiers vectoriels
+  de la charte graphique toujours attendus du prestataire design.
 - **Liste réelle des participants et des sessions**, avec leurs districts sanitaires (cohortes).
 
 ## Versionnement Git
@@ -463,6 +563,8 @@ rendent rejouables, sur un poste vierge ou sur le serveur, les réglages faits p
 | `lot2-champ-categorie-professionnelle.php` | Options du champ « Catégorie professionnelle » = public cible du catalogue PFTMH |
 | `lot3-reglages-activites-evaluation.php` | Lecteur Vimeo, achèvement par défaut, notes sur 20 en moyenne pondérée, quiz et devoirs par défaut |
 | `lot3-modeles-questionnaires.php` | Cours caché « Modèles de la plateforme » et modèles de questionnaires du catalogue (§13.2, §13.3) |
+| `installer-plugins.sh` | Plugins additionnels en versions figées (certificat, présences, Sharing Cart, restriction par achèvement de cours) |
+| `lot4-certification.php` | Réglages certificats, badges, présences, BigBlueButton ; champs de cours PFTMH ; logos ; modèles d'attestation et de certificat (`--recreer-modeles`) |
 | `sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un gabarit, sans utilisateurs |
 
 ## Notes

@@ -27,6 +27,8 @@ services:
       - ./moodledata:/var/www/moodledata
       # Scripts CLI de configuration versionnés (docker exec mooc_php php /var/www/scripts/...)
       - ./scripts:/var/www/scripts:ro
+      # Fichiers graphiques versionnés utilisés par les scripts (logos des attestations…)
+      - ./assets:/var/www/assets:ro
     depends_on:
       - mysql
     networks:

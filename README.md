@@ -14,7 +14,7 @@ test Mailpit. Environnement de développement local, identique à la future prod
 | 1 | Architecture pédagogique | ✅ Terminé |
 | 2 | Utilisateurs, rôles et permissions, cohortes, inscriptions, e-mails, réglages Niger | ✅ Terminé |
 | 3 | Réglages des activités et de l'évaluation : vidéo, H5P, achèvement, notes sur 20, quiz, devoirs, modèles de questionnaires | ✅ Terminé |
-| 4 | Certification et outils de session | ⏳ À faire |
+| 4 | Certification et outils de session : attestations et certificat global avec QR code, badges, présences, Sharing Cart, BigBlueButton préparé | ✅ Terminé |
 | 5 | Identité visuelle, tableaux de bord, accessibilité | ⏳ À faire |
 | 6 | Préparation de la production | ⏳ À faire |
 | 7–8 | Création des cours et intégration des contenus (phase 2) | En attente des contenus |
@@ -37,6 +37,7 @@ docker-compose.yml       pile Docker
 docker/php/              Dockerfile et php.ini
 docker/nginx/            configuration Nginx
 scripts/                 scripts CLI de configuration Moodle (montés dans mooc_php)
+assets/                  logos, badges, fonds d'attestation et leurs sources (montés dans mooc_php)
 gabarits/                sauvegardes .mbz des gabarits de cours (versionnées)
 .env.example             modèle des secrets → copier en .env (jamais versionné)
 moodle/                  code Moodle 4.5 (cloné, non versionné)
@@ -141,6 +142,9 @@ docker exec mooc_php php /var/www/scripts/lot2-champ-categorie-professionnelle.p
 docker exec mooc_php php /var/www/scripts/lot3-reglages-activites-evaluation.php    # vidéo, achèvement, notes, quiz, devoirs
 docker exec mooc_php php admin/cli/scheduled_task.php --execute='\core\task\h5p_get_content_types_task'  # types de contenu H5P (≈ 10 min)
 docker exec mooc_php php /var/www/scripts/lot3-modeles-questionnaires.php           # modèles de questionnaires du catalogue
+docker exec mooc_php bash /var/www/scripts/installer-plugins.sh                     # plugins additionnels (versions figées)
+docker exec mooc_php php /var/www/scripts/lot4-certification.php                    # certificats, badges, présences, BigBlueButton
+bash assets/sources/generer.sh    # (hôte) régénère badges et fonds, puis lot4-certification.php --recreer-modeles
 ```
 
 Les autres réglages de l'interface (site, noms des rôles, cohortes, champ de profil,
@@ -158,6 +162,8 @@ méthodes d'inscription) sont décrits dans [JOURNAL-INSTALLATION.md](JOURNAL-IN
 | `scripts/lot2-champ-categorie-professionnelle.php` | Options du champ « Catégorie professionnelle » reprises du public cible du catalogue PFTMH |
 | `scripts/lot3-reglages-activites-evaluation.php` | Lecteur Vimeo, achèvement par défaut, notes sur 20 en moyenne pondérée, quiz et devoirs par défaut |
 | `scripts/lot3-modeles-questionnaires.php` | Cours caché « Modèles de la plateforme » et modèles de questionnaires du catalogue |
+| `scripts/installer-plugins.sh` | Plugins additionnels en versions figées : certificat, présences, Sharing Cart, restriction par achèvement de cours |
+| `scripts/lot4-certification.php` | Certificats (envoi, vérification publique), badges, présences, BigBlueButton préparé, champs de cours, logos, modèles d'attestation et de certificat |
 | `scripts/lot2-comptes-test-roles.php` | Crée un compte de test par rôle : `apprenant.test`, `tuteur.test`, `formateur.test`, `gestionnaire.test` (`--password=...`) |
 | `scripts/sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un cours gabarit, sans utilisateurs (`--course=... --output=...`) |
 
