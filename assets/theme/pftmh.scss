@@ -1,0 +1,441 @@
+// Habillage PFTMH du thème Boost (lot 5). Chargé par scripts/lot5-identite-visuelle.php dans le
+// réglage « SCSS brut » du thème. Couleurs provisoires en attendant la charte graphique :
+// bleu Sambel foncé #0B5E8C (principal), vert Sambel #0F6B3C (accent), or des badges #D9A93A.
+// Contrastes vérifiés WCAG 2.1 AA (texte blanc sur bleu et sur vert > 4,5:1).
+
+$pftmh-bleu: #0B5E8C;
+$pftmh-bleu-clair: #179BD7;
+$pftmh-vert: #0F6B3C;
+$pftmh-or: #D9A93A;
+$pftmh-fond: #F4F7FA;
+
+// ------------------------------------------------------------------ Général
+body {
+    background-color: $pftmh-fond;
+}
+// Liseré aux couleurs Sambel sous la barre du haut.
+.navbar.fixed-top {
+    border-bottom: 0;
+    box-shadow: 0 2px 0 0 $pftmh-vert, 0 3px 8px rgba(0, 0, 0, .06);
+}
+.navbar .navbar-brand .logo {
+    max-height: 38px;
+}
+// Blocs et cartes : coins arrondis, ombre légère.
+.block.card,
+.card.dashboard-card,
+.course-card {
+    border: 0;
+    border-radius: .75rem;
+    box-shadow: 0 1px 3px rgba(16, 42, 67, .08), 0 4px 14px rgba(16, 42, 67, .05);
+}
+.block.card .card-title {
+    color: $pftmh-bleu;
+    font-weight: 600;
+}
+#page-header h1,
+.page-header-headings h1 {
+    color: $pftmh-bleu;
+    font-weight: 600;
+}
+.btn {
+    border-radius: .5rem;
+}
+// WCAG 1.4.1 : dans un paragraphe, un lien ne se distingue pas du texte par la seule couleur
+// (contraste bleu / texte < 3:1) — il est souligné (audit axe-core du 21/09/2026).
+p a:not(.btn),
+.noticebox a:not(.btn),
+.generalbox a:not(.btn) {
+    text-decoration: underline;
+}
+
+// ------------------------------------------------------------------ Page d'accueil
+#page-site-index {
+    // Pleine largeur utile au lieu de la colonne étroite.
+    &.limitedwidth #page.drawers .main-inner {
+        max-width: 1200px;
+    }
+    #page.drawers .main-inner {
+        background-color: transparent;
+        box-shadow: none;
+    }
+    // Le nom du site est déjà dans le bandeau : on masque l'en-tête de page en double.
+    #page-header {
+        display: none;
+    }
+    .sitetopic {
+        margin-bottom: 2rem;
+    }
+    // Pas de cadres blancs emboîtés autour du bandeau : fond de page gris clair, cartes blanches.
+    #region-main {
+        background-color: transparent;
+        border: 0;
+        padding: 0;
+    }
+    .sitetopic ul.topics {
+        padding: 0;
+        margin: 0;
+    }
+    .sitetopic .section,
+    .sitetopic .section-item,
+    .sitetopic .summarytext {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        background: none;
+        box-shadow: none;
+    }
+}
+
+.pftmh-accueil {
+    h2, h3 {
+        font-weight: 700;
+    }
+}
+
+.pftmh-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    padding: 2.5rem 2rem 2.75rem;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(120deg, $pftmh-bleu 0%, #0B4F77 45%, $pftmh-vert 100%);
+    box-shadow: 0 10px 30px rgba(11, 94, 140, .25);
+
+    // Anneaux décoratifs discrets.
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        border: 40px solid rgba(255, 255, 255, .05);
+    }
+    &::before {
+        width: 420px;
+        height: 420px;
+        top: -210px;
+        right: -120px;
+    }
+    &::after {
+        width: 300px;
+        height: 300px;
+        bottom: -170px;
+        left: -90px;
+    }
+
+    .pftmh-logos {
+        display: inline-block;
+        position: relative;
+        z-index: 1;
+        background: #fff;
+        border-radius: .9rem;
+        padding: .9rem 1.6rem;
+        margin-bottom: 1.75rem;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, .15);
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+    }
+    h2 {
+        position: relative;
+        z-index: 1;
+        color: #fff;
+        font-size: 2.1rem;
+        line-height: 1.25;
+        margin: 0 auto .75rem;
+        max-width: 900px;
+    }
+    .pftmh-sigle {
+        display: inline-block;
+        position: relative;
+        z-index: 1;
+        background: $pftmh-or;
+        color: #1F2933;
+        font-weight: 700;
+        letter-spacing: .08em;
+        border-radius: 2rem;
+        padding: .25rem 1rem;
+        margin-bottom: 1rem;
+    }
+    p {
+        position: relative;
+        z-index: 1;
+        color: rgba(255, 255, 255, .92);
+        font-size: 1.05rem;
+        max-width: 820px;
+        margin: 0 auto .5rem;
+    }
+    .pftmh-actions {
+        margin-top: 1.5rem;
+        .btn {
+            font-weight: 600;
+            padding: .7rem 1.6rem;
+            margin: .35rem .5rem;
+        }
+        .btn-light {
+            color: $pftmh-bleu;
+        }
+        .btn-outline-light:hover,
+        .btn-outline-light:focus {
+            color: $pftmh-bleu;
+        }
+    }
+}
+
+.pftmh-chiffres {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: -1.5rem 1.5rem 2rem;
+    position: relative;
+    z-index: 2;
+    .pftmh-chiffre {
+        background: #fff;
+        border-radius: .9rem;
+        padding: 1.1rem 1rem;
+        text-align: center;
+        box-shadow: 0 4px 16px rgba(16, 42, 67, .1);
+        border-top: 4px solid $pftmh-bleu-clair;
+        &:nth-child(2) { border-top-color: $pftmh-vert; }
+        &:nth-child(3) { border-top-color: $pftmh-or; }
+        &:nth-child(4) { border-top-color: $pftmh-bleu; }
+        strong {
+            display: block;
+            font-size: 2rem;
+            line-height: 1.1;
+            color: $pftmh-bleu;
+        }
+        span {
+            color: #52606D;
+            font-size: .95rem;
+        }
+    }
+}
+
+.pftmh-objectif {
+    background: #fff;
+    border-left: 5px solid $pftmh-vert;
+    border-radius: .75rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 1px 3px rgba(16, 42, 67, .08);
+    h3 {
+        color: $pftmh-vert;
+        font-size: 1.25rem;
+        margin-bottom: .4rem;
+    }
+    p {
+        font-size: 1.1rem;
+        margin: 0;
+    }
+}
+
+.pftmh-cartes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    .pftmh-carte {
+        background: #fff;
+        border-radius: .9rem;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(16, 42, 67, .08), 0 4px 14px rgba(16, 42, 67, .05);
+        h3 {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            color: $pftmh-bleu;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .pftmh-icone {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: 50%;
+            background: rgba(23, 155, 215, .12);
+            color: $pftmh-bleu;
+            font-size: 1.1rem;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            position: relative;
+            padding: .35rem 0 .35rem 1.4rem;
+            border-bottom: 1px solid #EEF2F6;
+            &:last-child { border-bottom: 0; }
+            &::before {
+                content: "";
+                position: absolute;
+                left: .2rem;
+                top: .85rem;
+                width: .5rem;
+                height: .5rem;
+                border-radius: 50%;
+                background: $pftmh-vert;
+            }
+        }
+    }
+}
+
+// Liste des cours sous la présentation.
+#frontpage-category-combo,
+.frontpage-category-combo {
+    background: #fff;
+    border-radius: .9rem;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(16, 42, 67, .08);
+}
+#frontpage-category-combo h2 {
+    color: $pftmh-bleu;
+    font-weight: 700;
+}
+
+// ------------------------------------------------------------------ Page de connexion
+// Modèle : page de connexion de l'UNCHK. Photo en plein écran (réglage « image de fond de connexion »
+// du thème : assets/theme/fond-connexion.jpg), formulaire dans une carte en verre dépoli avec un
+// liseré bleu Sambel, titre et message d'accueil, libellés visibles, bouton vert pleine largeur.
+// Opacité de la carte choisie pour garder un contraste WCAG AA sur les textes.
+.pagelayout-login #page {
+    position: relative;
+    background-color: #DCE4EA;
+    background-position: center;
+    background-repeat: no-repeat;
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(16, 42, 67, .12);
+    }
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+}
+.pagelayout-login {
+    .login-container {
+        background: rgba(255, 255, 255, .68);
+        backdrop-filter: blur(16px) saturate(130%);
+        -webkit-backdrop-filter: blur(16px) saturate(130%);
+        border: 1px solid rgba($pftmh-bleu, .35);
+        border-left: 7px solid $pftmh-bleu;
+        border-radius: 1rem;
+        box-shadow: 0 12px 36px rgba(16, 42, 67, .25);
+    }
+    // Logos au-dessus, titre et message en dessous (Moodle les met côte à côte).
+    .login-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        img {
+            max-width: 100%;
+            max-height: 70px;
+            width: auto;
+            height: auto;
+        }
+    }
+    // Titre « Connexion » (Moodle le masque quand un logo est affiché) et message d'accueil.
+    .login-logo .login-heading.sr-only {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 1.25rem 0 0;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+        font-size: 2rem;
+        font-weight: 500;
+        color: #1F2933;
+        &::after {
+            content: "Bienvenue ! Connectez-vous à votre compte";
+            display: block;
+            margin-top: .5rem;
+            font-size: 1rem;
+            font-weight: 400;
+            color: #323F4B;
+        }
+    }
+    // Libellés au-dessus des champs (Moodle les masque et n'affiche que le texte d'exemple).
+    .login-form label.sr-only {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0 0 .4rem;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+        font-weight: 500;
+        color: #1F2933;
+    }
+    .login-form .form-control {
+        background-color: rgba(255, 255, 255, .8);
+        border-color: #52606D;
+        border-radius: .6rem;
+    }
+    #loginbtn {
+        display: block;
+        width: 100%;
+        background-color: $pftmh-vert;
+        border-color: $pftmh-vert;
+        border-radius: .6rem;
+        &:hover,
+        &:focus {
+            background-color: darken($pftmh-vert, 6%);
+            border-color: darken($pftmh-vert, 6%);
+        }
+    }
+    .login-form-forgotpassword {
+        text-align: right;
+    }
+    .login-divider {
+        border-color: rgba(16, 42, 67, .15);
+    }
+}
+
+// Formulaire de création de compte : astérisque discret au lieu des icônes rouges « requis »
+// (décision du 21/09/2026). Les champs gardent leur attribut « requis » pour les lecteurs d'écran.
+#page-login-signup {
+    .form-label-addon .text-danger,
+    .fdescription.required {
+        .icon {
+            display: none;
+        }
+    }
+    .form-label-addon .text-danger::after {
+        content: "*";
+        color: $pftmh-bleu;
+        font-weight: 700;
+        margin-left: .15rem;
+    }
+    .fdescription.required {
+        font-size: 0;
+        &::before {
+            content: "* champ obligatoire";
+            font-size: .875rem;
+            color: #52606D;
+        }
+    }
+}
+
+// ------------------------------------------------------------------ Petits écrans
+@include media-breakpoint-down(md) {
+    .pftmh-chiffres {
+        grid-template-columns: repeat(2, 1fr);
+        margin: -1rem .5rem 1.5rem;
+    }
+    .pftmh-cartes {
+        grid-template-columns: 1fr;
+    }
+    .pftmh-hero {
+        padding: 1.75rem 1rem 2.25rem;
+        h2 { font-size: 1.5rem; }
+    }
+}

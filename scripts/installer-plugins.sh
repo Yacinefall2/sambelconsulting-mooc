@@ -48,5 +48,20 @@ for entry in "${PLUGINS[@]}"; do
   echo "  commit $(git -C "$target" rev-parse --short HEAD) — $(grep -E "plugin->release" "$target/version.php" | head -1 | sed 's/^[^=]*= *//')"
 done
 
+# Plugins maison, versionnés dans plugins/ (montés en lecture seule sur /var/www/plugins) :
+#   local_pftmh  accès automatique aux modules des apprenants inscrits en ligne (lot 5)
+for source in /var/www/plugins/local_*; do
+  [ -d "$source" ] || continue
+  nom=$(basename "$source")
+  target="$MOODLE/local/${nom#local_}"
+  if [ -d "$target" ] && diff -rq "$source" "$target" >/dev/null 2>&1; then
+    echo "= local/${nom#local_} à jour"
+    continue
+  fi
+  echo "→ local/${nom#local_} : copie depuis plugins/$nom"
+  rm -rf "$target"
+  cp -r "$source" "$target"
+done
+
 echo "→ Mise à jour de la base Moodle"
 php "$MOODLE/admin/cli/upgrade.php" --non-interactive

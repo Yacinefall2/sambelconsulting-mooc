@@ -9,3 +9,4 @@
 
 # Fichiers système
 .DS_Store
+scripts/resultats.json

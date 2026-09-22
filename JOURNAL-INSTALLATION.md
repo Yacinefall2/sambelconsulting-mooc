@@ -15,14 +15,14 @@ Plan d'action v6 : **phase 1** configuration du site (lots 0 à 6), **phase 2** 
 (lots 7 et 8), **phase 3** déploiement et production (lots 9 à 12). Aucun déploiement avant
 l'intégration de tous les modules.
 
-| Phase | Lot | Contenu | État au 16/09/2026 |
+| Phase | Lot | Contenu | État au 21/09/2026 |
 |---|---|---|---|
 | 1 | 0 | Socle technique reproductible | ✅ Terminé |
 | 1 | 1 | Architecture pédagogique | ✅ Terminé |
 | 1 | 2 | Utilisateurs, rôles, inscriptions, réglages Niger | ✅ Terminé — voir « Points reportés du lot 2 » |
 | 1 | 3 | Réglages des activités et de l'évaluation | ✅ Terminé |
 | 1 | 4 | Certification et outils de session | ✅ Terminé (18/09/2026) |
-| 1 | 5 | Identité visuelle, tableaux de bord, accessibilité | ⏳ À faire |
+| 1 | 5 | Identité visuelle, tableaux de bord, accessibilité | ✅ Terminé (21/09/2026) |
 | 1 | 6 | Préparation de la production | ⏳ À faire |
 | 2 | 7 | Création des cours | En attente des réponses de Sambel |
 | 2 | 8 | Intégration des contenus | En attente des contenus |
@@ -481,6 +481,101 @@ la mise en ligne.
 
 ---
 
+## Lot 5 — Identité visuelle, tableaux de bord, accessibilité (18-21/09/2026)
+
+Décisions prises avec l'utilisatrice au fil du lot ; couleurs et logos **provisoires** en
+attendant la charte graphique du prestataire design.
+
+### Identité visuelle (`scripts/lot5-identite-visuelle.php`, `assets/theme/pftmh.scss`)
+
+| # | Réglage | Valeur |
+|---|---|---|
+| T1 | Couleur principale du thème Boost | Bleu Sambel foncé **#0B5E8C** (le bleu du logo #179BD7 n'atteint pas le contraste AA sur blanc) ; vert Sambel **#0F6B3C** en accent (`$success`) |
+| T1 | Habillage (SCSS versionné) | Fond de page gris très clair, liseré vert sous la barre du haut, blocs arrondis avec ombre légère, liens soulignés dans le texte (WCAG 1.4.1) |
+| T2 | Logos | Barre du haut : logo Sambel seul ; page de connexion et page d'accueil : logos Sambel et Enabel côte à côte (`assets/logos/logos-sambel-enabel.png`) ; icône d'onglet : symbole « S » de Sambel (`favicon-sambel.png`) |
+| A1 | Page d'accueil **publique** | Bandeau dégradé bleu-vert (logos, sigle PFTMH, titre, MS/HP, Enabel, boutons « Créer un compte » / « Se connecter »), 4 chiffres clés, objectif, 3 cartes (public visé, programme, certification) — textes du catalogue ; cours rangés par catégorie (`frontpage` = liste combinée ; connecté : « Mes cours » d'abord) ; en-tête de page en double masqué |
+| A1 | Témoignages | Emplacement **caché** sur la page d'accueil, à remplir puis rendre visible |
+| A1 | Cours gabarit `GABARIT-ADDIE-01` | Caché aux apprenants et visiteurs (visible des formateurs et administrateurs) ; le .mbz n'est pas refait (sections inchangées) |
+| C1 | Page de connexion (modèle : page de connexion de l'UNCHK, choisi par l'utilisatrice) | Photo plein écran (salle de scanner, Pexels, libre de droits, provisoire : `assets/theme/SOURCES.md`) ; carte en verre dépoli avec liseré bleu ; titre « Connexion » (chaîne `loginto` personnalisée en fr) et « Bienvenue ! Connectez-vous à votre compte » ; libellés visibles ; œil du mot de passe sur tous les écrans (`loginpasswordtoggle` = 1) ; bouton vert pleine largeur |
+| C1 | Bouton « Accéder en tant qu'anonyme » | Retiré (`guestloginbutton` = 0) : aucun cours ouvert aux visiteurs anonymes |
+| L1 | Langues | Pack **haoussa** (`ha`) installé ; menu des langues : Français, Hausa et English (`langlist` = `fr,ha,en` ; anglais ajouté le 21/09/2026 à la demande de l'utilisatrice) ; **toujours français à l'arrivée** quelle que soit la langue du navigateur (`autolang` = 0 : sinon un navigateur anglais recevait l'interface et les e-mails standard en anglais, sans nos textes) ; le pack ne traduit que ≈ 1 % de l'interface (526 textes) : langue parente **français** écrite dans `moodledata/lang/ha/langconfig.php` (Moodle ne la lit que là ; à réappliquer après une mise à jour du pack en relançant le script) |
+
+Essais écartés par l'utilisatrice pour la page de connexion : fond clair, dégradé en transparence,
+page d'accueil en fond, effet verre sur dégradé ; retenu : le modèle UNCHK adapté.
+
+### Tableaux de bord et rapports (`scripts/lot5-tableaux-de-bord.php`)
+
+| # | Réglage | Valeur |
+|---|---|---|
+| D1 | Tableau de bord **commun** à tous, personnalisation interdite (`moodle/my:manageblocks` retiré à l'utilisateur authentifié ; tableaux personnels remis au modèle) | Vue d'ensemble des cours (cours en cours et progression), derniers badges, chronologie (échéances), éléments récents, calendrier — tous dans la colonne principale (dans Boost, la colonne de côté est un tiroir replié : les badges n'y étaient pas visibles, corrigé le 21/09/2026) — cahier des charges §7.2 et caractéristiques MOOC |
+| D2 | Bloc « Statistiques du programme » | Visible des seuls gestionnaires et administrateurs (bloc réservé par permission) ; liens vers les rapports ci-dessous |
+| D3 | 5 rapports personnalisés, réservés aux gestionnaires, exportables CSV/Excel | Comptes inscrits et dernière connexion ; taux d'achèvement et de réussite par module ; réussite par cohorte ; badges et certifications délivrés ; suivi des apprenants par module (cohortes, progression, note, dernier accès, module validé) |
+| — | Formateur et tuteur | Pas de bloc dédié (un bloc du tableau de bord ne peut être réservé qu'à un rôle du site ; « formateur » est un rôle de cours) : rapports natifs de chaque cours (achèvement, carnet de notes, participants) |
+
+Indicateurs du cahier des charges §11 non mesurables dans Moodle : disponibilité de la
+plateforme (supervision, lots 6 et 11) et temps de connexion hebdomadaire (Moodle ne mesure pas
+le temps passé). Exigences de « reporting ENABEL » non précisées : question à Sambel.
+
+### Messages personnalisés (`scripts/lot5-messages.php`, textes dans `scripts/textes-messages-pftmh.php`)
+
+| Message | Mise en place |
+|---|---|
+| Bienvenue sur la plateforme (création de compte, avec le lien de confirmation) | Chaînes `emailconfirmation` et `emailconfirmationsubject` personnalisées en français (validé le 21/09/2026) : présentation du PFTMH, lien « Confirmer mon compte », premières étapes, signature du support |
+| Bienvenue dans un module | Texte de l'inscription manuelle (dont import CSV) et de l'auto-inscription, posé sur chaque cours (lot 7 pour les modules) ; l'inscription **par cohorte** n'envoie aucun message (limite de Moodle) |
+| Félicitations — badge de module / badge de certification | Objet et message de chaque badge (lot 7 pour les badges des modules, **nommés d'après le module**) |
+| Envoi de l'attestation et du certificat | Chaînes du plugin de certificat personnalisées en français (pack `fr_local`) |
+
+Rappels : notifications natives d'échéance et alertes d'inactivité (lot 3), sans changement.
+Tests : les 6 messages reçus dans Mailpit avec les nouveaux textes (création de compte testée par
+le formulaire d'inscription, comptes de test supprimés ensuite).
+
+### Création de compte et de cours (`scripts/lot5-inscription.php`)
+
+| # | Réglage | Valeur |
+|---|---|---|
+| I1 | « Catégorie professionnelle » | Demandée à la création de compte et **obligatoire** ; liste = publics du catalogue (aucune option « personnel ») ; modifiable ensuite par l'apprenant ; **aucun effet sur les droits** (information de suivi, colonne et filtre des rapports) |
+| I2 | Comptes existants sans catégorie | Préremplis « Techniciens polyvalents de maintenance (TPM) » (36 comptes en local ; en production, seul le compte admin) pour ne pas être bloqués à la connexion |
+| I3 | Défaut de Moodle 4.5 | Le formulaire d'inscription retire l'option vide des listes obligatoires (première catégorie présélectionnée) : script de page (`additionalhtmlfooter`) qui remet « Choisissez votre catégorie… » ; envoi refusé par le serveur sans catégorie (testé) |
+| I3 | Présentation | Astérisque bleu au lieu des icônes rouges « requis », mention « * champ obligatoire » |
+| I4 | Demandes de création de cours | Désactivées (`enablecourserequests` = 0) : les modules sont créés par script au lot 7 |
+
+Création des comptes en production : les apprenants créent leur compte eux-mêmes et le
+confirment par e-mail, **sans validation ni import par l'administrateur** (décision du 21/09/2026) ;
+le personnel est créé par l'administrateur, qui attribue seul les rôles de formateur, tuteur et
+gestionnaire.
+
+### Accès automatique aux modules (plugin maison `local_pftmh`, `plugins/local_pftmh/`)
+
+Les apprenants suivent tout le programme (pas de choix de module). À sa **première connexion**,
+un compte créé par l'inscription en ligne (méthode « email », donc confirmé) est ajouté à la
+cohorte **« Tous les Apprenants »** ; la synchronisation de cohorte l'inscrit aux modules.
+Une seule fois par compte (préférence utilisateur) : un compte retiré de la cohorte par
+l'administrateur n'y est pas remis ; les comptes créés par l'administrateur ne sont pas concernés.
+Moodle n'a pas d'événement de confirmation d'e-mail, d'où la première connexion. Plugin préféré à
+`local_profilecohort`, qui classe selon un champ de profil et aurait inscrit aussi le personnel.
+Installé par `scripts/installer-plugins.sh` (copie de `plugins/` monté sur `/var/www/plugins`).
+Test complet le 21/09/2026 (inscription, e-mail, confirmation, connexion) : compte ajouté à la
+cohorte et inscrit au cours synchronisé. Démonstration (22/09/2026) : synchronisation « Tous les
+Apprenants » ajoutée au cours de test `TEST-LOT3`, où le compte de test `aminata.test` (créé par le
+formulaire d'inscription) voit le cours sur son tableau de bord. **Au lot 7** : synchronisation de la cohorte « Tous les
+Apprenants » sur les 27 modules (pas sur les MFF) ; comme elle n'envoie pas le message « Bienvenue
+dans un module », les apprenants reçoivent seulement le message de création de compte.
+
+### Reporté au lot 7
+
+**Bannières et visuels pour chaque parcours** (cahier des charges §7.1) : une image par bloc et par
+module, posée à la création des cours ; à produire avec la charte graphique ou à partir de photos
+libres de droits.
+
+### Accessibilité (`scripts/audit-accessibilite.js`)
+
+Audit automatique **axe-core** (WCAG 2.1 A et AA) sur 8 pages : accueil, connexion, création de
+compte, tableau de bord, « Mes cours » et « Mes badges » (apprenant), tableau de bord et rapports
+(gestionnaire). Un défaut trouvé et corrigé (liens non soulignés dans le texte, contraste 2,3:1 < 3:1) ;
+**0 défaut** au second passage. L'audit formel (clavier, lecteur d'écran, sous-titres) reste au lot 11.
+
+---
+
 ## Modules — ce qui manque pour les mettre en ligne (état au 16/09/2026)
 
 Le catalogue de formation PFTMH fournit le **cadre** des modules (titres, thèmes, durées,
@@ -565,6 +660,11 @@ rendent rejouables, sur un poste vierge ou sur le serveur, les réglages faits p
 | `lot3-modeles-questionnaires.php` | Cours caché « Modèles de la plateforme » et modèles de questionnaires du catalogue (§13.2, §13.3) |
 | `installer-plugins.sh` | Plugins additionnels en versions figées (certificat, présences, Sharing Cart, restriction par achèvement de cours) |
 | `lot4-certification.php` | Réglages certificats, badges, présences, BigBlueButton ; champs de cours PFTMH ; logos ; modèles d'attestation et de certificat (`--recreer-modeles`) |
+| `lot5-identite-visuelle.php` | Thème (couleurs, SCSS `assets/theme/pftmh.scss`, logos, icône d'onglet), page d'accueil publique, page de connexion, cours gabarit caché, langues français et haoussa |
+| `lot5-tableaux-de-bord.php` | Tableau de bord commun non personnalisable, bloc « Statistiques du programme », 5 rapports personnalisés (`--recreer-rapports`) |
+| `lot5-messages.php` / `textes-messages-pftmh.php` | Messages de bienvenue, de badge et d'envoi des certificats (textes réutilisés au lot 7) |
+| `lot5-inscription.php` | Catégorie professionnelle obligatoire à la création de compte, demandes de création de cours désactivées |
+| `audit-accessibilite.js` | Audit WCAG 2.1 A/AA (axe-core) des pages principales (réutilisé au lot 11) |
 | `sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un gabarit, sans utilisateurs |
 
 ## Notes
