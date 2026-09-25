@@ -16,7 +16,7 @@ test Mailpit. Environnement de développement local, identique à la future prod
 | 3 | Réglages des activités et de l'évaluation : vidéo, H5P, achèvement, notes sur 20, quiz, devoirs, modèles de questionnaires | ✅ Terminé |
 | 4 | Certification et outils de session : attestations et certificat global avec QR code, badges, présences, Sharing Cart, BigBlueButton préparé | ✅ Terminé |
 | 5 | Identité visuelle, tableaux de bord, accessibilité | ✅ Terminé |
-| 6 | Préparation de la production | ⏳ À faire |
+| 6 | Préparation de la production : modes dev/production, HTTPS, Redis, sauvegardes chiffrées, application mobile, procédure de déploiement | ✅ Terminé |
 | 7–8 | Création des cours et intégration des contenus (phase 2) | En attente des contenus |
 | 9–12 | Déploiement et production (phase 3) | Après l'intégration des modules |
 
@@ -39,6 +39,9 @@ docker/nginx/            configuration Nginx
 scripts/                 scripts CLI de configuration Moodle (montés dans mooc_php)
 plugins/                 plugins Moodle maison (local_pftmh), copiés dans moodle/ par installer-plugins.sh
 assets/                  logos, badges, fonds d'attestation et leurs sources (montés dans mooc_php)
+sauvegardes/             sauvegardes chiffrées produites par scripts/sauvegarde.sh (non versionnées)
+docker-compose.prod.yml  pile de production (VPS) : images figées, HTTPS, sans Mailpit
+PROCEDURE-DEPLOIEMENT.md procédure de déploiement pas à pas sur le VPS
 gabarits/                sauvegardes .mbz des gabarits de cours (versionnées)
 .env.example             modèle des secrets → copier en .env (jamais versionné)
 moodle/                  code Moodle 4.5 (cloné, non versionné)
@@ -150,6 +153,10 @@ docker exec mooc_php php /var/www/scripts/lot5-identite-visuelle.php            
 docker exec mooc_php php /var/www/scripts/lot5-tableaux-de-bord.php                 # tableau de bord commun, statistiques, rapports
 docker exec mooc_php php /var/www/scripts/lot5-messages.php                         # messages de bienvenue, badges, certificats
 docker exec mooc_php php /var/www/scripts/lot5-inscription.php                      # catégorie professionnelle à l'inscription
+docker exec mooc_php php /var/www/scripts/lot6-cache-redis.php                      # caches Moodle dans Redis
+docker exec mooc_php php /var/www/scripts/lot6-mobile.php                           # application mobile et hors ligne
+bash scripts/sauvegarde.sh          # (hôte) sauvegarde chiffrée : base + fichiers, rétention 30 jours
+bash scripts/restauration.sh sauvegardes/pftmh-<horodatage>   # (hôte) restauration complète
 ```
 
 Les autres réglages de l'interface (site, noms des rôles, cohortes, champ de profil,
@@ -173,6 +180,10 @@ méthodes d'inscription) sont décrits dans [JOURNAL-INSTALLATION.md](JOURNAL-IN
 | `scripts/lot5-tableaux-de-bord.php` | Tableau de bord commun, bloc « Statistiques du programme », rapports personnalisés exportables |
 | `scripts/lot5-messages.php` | Messages de bienvenue, de badge et d'envoi des certificats (textes : `scripts/textes-messages-pftmh.php`) |
 | `scripts/lot5-inscription.php` | Catégorie professionnelle obligatoire à l'inscription ; demandes de création de cours désactivées |
+| `scripts/lot6-cache-redis.php` | Caches applicatifs de Moodle dans Redis (à rejouer après restauration) |
+| `scripts/lot6-mobile.php` | Application mobile : services web et téléchargement hors ligne |
+| `scripts/lot6-supprimer-donnees-test.php` | Données de test : liste, puis suppression avec `--confirmer` |
+| `scripts/sauvegarde.sh`, `scripts/restauration.sh` | Sauvegarde chiffrée AES-256 et restauration complète (testée : 2 min 25 s) |
 | `scripts/audit-accessibilite.js` | Audit WCAG 2.1 A/AA (axe-core) des pages principales |
 | `scripts/lot2-comptes-test-roles.php` | Crée un compte de test par rôle : `apprenant.test`, `tuteur.test`, `formateur.test`, `gestionnaire.test` (`--password=...`) |
 | `scripts/sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un cours gabarit, sans utilisateurs (`--course=... --output=...`) |

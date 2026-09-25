@@ -1,0 +1,154 @@
+# Lot 6 — Pile de PRODUCTION (VPS Ubuntu, décision du 22/09/2026).
+#
+# Différences avec docker-compose.yml (développement) :
+#   - Moodle et les plugins sont DANS les images (version figée), pas montés depuis le disque ;
+#   - ports 80 et 443, HTTPS Let's Encrypt renouvelé automatiquement ;
+#   - pas de Mailpit : les e-mails partent par le vrai serveur SMTP indiqué dans .env ;
+#   - MySQL et Redis ne sont pas exposés à l'extérieur du serveur ;
+#   - journaux limités en taille (rotation).
+#
+# Usage sur le VPS (voir PROCEDURE-DEPLOIEMENT.md) :
+#   docker compose -f docker-compose.prod.yml build
+#   docker compose -f docker-compose.prod.yml up -d
+#
+# Variable ENV_FILE : permet d'utiliser un autre fichier que .env (essai local de la pile de
+# production, par exemple ENV_FILE=.env.prod-test).
+#
+# Le fichier .env doit contenir MOODLE_ENV=prod, MOODLE_DOMAINE, MOODLE_WWWROOT en https://…,
+# les identifiants SMTP et les mots de passe de la base.
+
+x-logs: &logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: web
+    image: mooc-pftmh/nginx:${IMAGE_TAG:-latest}
+    container_name: mooc_nginx
+    environment:
+      MOODLE_DOMAINE: ${MOODLE_DOMAINE}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - moodledata:/var/www/moodledata:ro
+      - letsencrypt:/etc/letsencrypt:ro
+      - certbot_www:/var/www/certbot
+    depends_on:
+      - php
+    networks:
+      - moodle_net
+    logging: *logs
+    restart: unless-stopped
+
+  # Renouvellement du certificat : tentative toutes les 12 h, Nginx rechargé après.
+  certbot:
+    image: certbot/certbot:v3.0.1
+    container_name: mooc_certbot
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    entrypoint: ["sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"]
+    networks:
+      - moodle_net
+    logging: *logs
+    restart: unless-stopped
+
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: prod
+    image: mooc-pftmh/php:${IMAGE_TAG:-latest}
+    container_name: mooc_php
+    env_file: ${ENV_FILE:-.env}
+    volumes:
+      - moodledata:/var/www/moodledata
+      # Scripts de configuration et d'exploitation (sauvegarde, restauration)
+      - ./scripts:/var/www/scripts:ro
+      - ./assets:/var/www/assets:ro
+      - ./sauvegardes:/var/www/sauvegardes
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - moodle_net
+    logging: *logs
+    restart: unless-stopped
+
+  cron:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: prod
+    image: mooc-pftmh/php:${IMAGE_TAG:-latest}
+    container_name: mooc_cron
+    # Même utilisateur que PHP-FPM : les fichiers créés par le cron restent accessibles au site.
+    user: www-data
+    env_file: ${ENV_FILE:-.env}
+    volumes:
+      - moodledata:/var/www/moodledata
+      - ./scripts:/var/www/scripts:ro
+      - ./sauvegardes:/var/www/sauvegardes
+    entrypoint: ["sh", "-c", "while true; do php /var/www/moodle/admin/cli/cron.php; sleep 60; done"]
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - moodle_net
+    logging: *logs
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: mooc_redis
+    command: ["redis-server", "--maxmemory", "${REDIS_MAXMEMORY:-256mb}", "--maxmemory-policy", "noeviction", "--save", "300", "1"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - moodle_net
+    logging: *logs
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    container_name: mooc_mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --innodb-buffer-pool-size=${MYSQL_INNODB_BUFFER_POOL:-2G}
+      - --innodb-redo-log-capacity=512M
+      - --max-connections=150
+      - --skip-name-resolve
+      - --binlog-expire-logs-seconds=604800
+      - --slow-query-log=ON
+      - --long-query-time=2
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - moodle_net
+    logging: *logs
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  moodledata:
+  redis_data:
+  letsencrypt:
+  certbot_www:
+
+networks:
+  moodle_net:
+    driver: bridge

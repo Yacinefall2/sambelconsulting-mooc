@@ -6,6 +6,7 @@
 # la mise à jour de la base Moodle. Idempotent : un plugin déjà au bon commit n'est pas touché.
 #
 # Usage : docker exec mooc_php bash /var/www/scripts/installer-plugins.sh
+#         (construction de l'image de production : --sans-maj, sans base de données)
 #
 # Plugins (source : annuaire moodle.org, versions déclarées compatibles 4.5) :
 #   mod_customcert  4.4.14      attestations PDF avec QR code  (cahier des charges §6.3, caractéristiques MOOC)
@@ -16,7 +17,10 @@
 
 set -euo pipefail
 
-MOODLE=/var/www/moodle
+MOODLE=${MOODLE:-/var/www/moodle}
+PLUGINS_LOCAUX=${PLUGINS_LOCAUX:-/var/www/plugins}
+SANS_MAJ=0
+[ "${1:-}" = "--sans-maj" ] && SANS_MAJ=1
 
 # chemin|dépôt|référence (tag ou branche)|commit attendu
 PLUGINS=(
@@ -50,7 +54,7 @@ done
 
 # Plugins maison, versionnés dans plugins/ (montés en lecture seule sur /var/www/plugins) :
 #   local_pftmh  accès automatique aux modules des apprenants inscrits en ligne (lot 5)
-for source in /var/www/plugins/local_*; do
+for source in "$PLUGINS_LOCAUX"/local_*; do
   [ -d "$source" ] || continue
   nom=$(basename "$source")
   target="$MOODLE/local/${nom#local_}"
@@ -62,6 +66,11 @@ for source in /var/www/plugins/local_*; do
   rm -rf "$target"
   cp -r "$source" "$target"
 done
+
+if [ "$SANS_MAJ" = "1" ]; then
+  echo "= Mise à jour de la base ignorée (--sans-maj)"
+  exit 0
+fi
 
 echo "→ Mise à jour de la base Moodle"
 php "$MOODLE/admin/cli/upgrade.php" --non-interactive

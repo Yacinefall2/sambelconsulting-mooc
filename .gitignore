@@ -1,5 +1,7 @@
 # Secrets — jamais versionnés
 .env
+.env.*
+!.env.example
 
 # Code source Moodle (cloné séparément, pas notre code)
 /moodle/
@@ -10,3 +12,6 @@
 # Fichiers système
 .DS_Store
 scripts/resultats.json
+
+# Sauvegardes chiffrées de la base et des fichiers (lot 6)
+/sauvegardes/

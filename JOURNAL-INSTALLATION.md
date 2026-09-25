@@ -15,7 +15,7 @@ Plan d'action v6 : **phase 1** configuration du site (lots 0 à 6), **phase 2** 
 (lots 7 et 8), **phase 3** déploiement et production (lots 9 à 12). Aucun déploiement avant
 l'intégration de tous les modules.
 
-| Phase | Lot | Contenu | État au 21/09/2026 |
+| Phase | Lot | Contenu | État au 25/09/2026 |
 |---|---|---|---|
 | 1 | 0 | Socle technique reproductible | ✅ Terminé |
 | 1 | 1 | Architecture pédagogique | ✅ Terminé |
@@ -23,7 +23,7 @@ l'intégration de tous les modules.
 | 1 | 3 | Réglages des activités et de l'évaluation | ✅ Terminé |
 | 1 | 4 | Certification et outils de session | ✅ Terminé (18/09/2026) |
 | 1 | 5 | Identité visuelle, tableaux de bord, accessibilité | ✅ Terminé (21/09/2026) |
-| 1 | 6 | Préparation de la production | ⏳ À faire |
+| 1 | 6 | Préparation de la production | ✅ Terminé (25/09/2026) |
 | 2 | 7 | Création des cours | En attente des réponses de Sambel |
 | 2 | 8 | Intégration des contenus | En attente des contenus |
 | 3 | 9–12 | Déploiement, classes virtuelles, audit, production | Après la phase 2 |
@@ -48,6 +48,8 @@ l'intégration de tous les modules.
 | 17/09/2026 | **Badges Open Badges 2.0** : un **badge par module validé** et un **badge de certification** de fin de programme (même condition que le certificat global). Émetteur « Groupe Sambel Consulting — Programme PFTMH », contact ceo@sambelconsulting.com. | Badges de module créés par le script du lot 7. |
 | 15/09/2026 | **Langue** : contenus des cours en **français** (catalogue) ; interface Moodle disponible en **français et en haoussa** (caractéristiques MOOC), au choix de l'utilisateur. | Pack de langue `ha` (Moodle 4.5) à installer ; les contenus pédagogiques ne sont pas traduits. |
 | 15/09/2026 | **Volume et évolution** : formation organisée en **sessions de 20 participants** (catalogue), **une cohorte par session** ; plateforme conçue pour **500 comptes actifs et 100 connexions simultanées** au démarrage (caractéristiques MOOC) et **devant pouvoir atteindre 5 000 utilisateurs** (cahier des charges §3.3, caractéristiques MOOC « extensible à 5 000 »). | Toute organisation doit tenir à 5 000 comptes et plusieurs centaines de sessions : nommage des cohortes par session et par district, inscriptions par cohorte ou import CSV (jamais manuelles une à une), rapports filtrables par cohorte. Côté technique, dimensionnement à revoir aux lots 4-bis, 8 et 9 (workers PHP-FPM, cache applicatif, taille du VPS, envoi d'e-mails déjà budgété pour 5 000 apprenants dans le plan d'action). |
+| 22/09/2026 | **Hébergement : VPS** (serveur privé virtuel loué ; cahier des charges §6.2 et plan d'action §9 : 4 cœurs, 8 Go de RAM, Ubuntu 22.04). Le serveur physique ML30 des caractéristiques MOOC n'est pas retenu. | Lot 6 dimensionné pour 8 Go (montée en gamme chez le même hébergeur pour 5 000 utilisateurs) ; sauvegardes chiffrées copiées **hors du VPS** (pas de NAS) ; procédure de déploiement pour un VPS Ubuntu. Hébergeur et pays des données à préciser avant la commande (question Q15). |
+| 22/09/2026 | **Nom de domaine : `mooc-sambelconsulting.com`**, domaine propre à la plateforme, **à acheter** (et non le sous-domaine `mooc.sambelconsulting.com` du cahier des charges ni `mooc-pftmh.org` des caractéristiques MOOC). | Site en production : `https://mooc-sambelconsulting.com` (variable `MOODLE_WWWROOT`) ; adresse d'envoi `noreply@mooc-sambelconsulting.com` (domaine à vérifier dans Amazon SES, avec SPF et DKIM). L'achat doit précéder le lot 9 : HTTPS, e-mails et QR codes des attestations en dépendent. |
 
 ---
 
@@ -576,6 +578,88 @@ compte, tableau de bord, « Mes cours » et « Mes badges » (apprenant), tablea
 
 ---
 
+## Lot 6 — Préparation de la production (22-25/09/2026)
+
+Cible : **VPS Ubuntu 4 cœurs / 8 Go** (décision du 22/09), domaine `mooc-sambelconsulting.com`.
+Tout est testé en local ; rien n'est déployé.
+
+### Configuration externalisée (`docker/moodle/config.php`, `.env.example`)
+
+`config.php` est désormais **versionné et sans secret** : adresse du site, base de données,
+SMTP, Redis, permissions et mode (`dev` / `prod`) viennent des variables du fichier `.env`
+(jamais versionné ; modèle complet et commenté dans `.env.example`). Passer en production ne
+demande donc **aucune modification de fichier**, seulement un `.env` différent. En mode `prod` :
+débogage masqué et installation de plugins depuis l'interface interdite.
+
+### Deux modes (`docker/php/Dockerfile`, `docker-compose.prod.yml`)
+
+| Étape de l'image | Contenu |
+|---|---|
+| `base` | PHP 8.2-FPM, extensions Moodle, `imagick` et `redis` (versions figées), réglages PHP et pool FPM |
+| `dev` | le code Moodle vient du poste (volume) ; OPcache relit les fichiers modifiés |
+| `prod` | **Moodle 4.5.13+ figé au commit `11b691c`** et les 5 plugins installés dans l'image ; OPcache sans revérification ; fichiers appartenant à `www-data` |
+| `web` | Nginx 1.24 avec le même code, HTTPS, HTTP/2, redirection et HSTS |
+
+`docker-compose.prod.yml` : ports 80/443, certificat **Let's Encrypt renouvelé automatiquement**
+(service `certbot`, toutes les 12 h), **pas de Mailpit** (SMTP réel), base et Redis non exposés,
+cron sous l'utilisateur `www-data`, journaux limités à 50 Mo par service.
+
+### Performance (caractéristiques MOOC §3.2 à §3.4)
+
+| Élément | Avant | Après |
+|---|---|---|
+| PHP-FPM | 5 processus (défaut) | **5 à 30**, recyclage toutes les 500 requêtes, `imagick` + `ghostscript`, OPcache 256 Mo / 20 000 fichiers |
+| Cache applicatif et sessions | fichiers sur disque | **Redis** (service dédié, 256 Mo, sans éviction) — sessions dans `config.php`, caches par `scripts/lot6-cache-redis.php` (la configuration du cache vit dans `moodledata`, à rejouer après restauration) |
+| MySQL | réglages par défaut | cache InnDB réglé par `.env` (512 Mo en dev, **2 Go** en prod), 150 connexions, journaux binaires **7 jours** (restauration à un instant précis), requêtes > 2 s consignées |
+| Nginx | aucun réglage | gzip, cache navigateur 30 jours, en-têtes de sécurité (CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS en HTTPS), versions masquées, **X-Accel-Redirect** (fichiers de cours envoyés par Nginx, sans passer par PHP) |
+
+Réglages MySQL passés **en paramètres de démarrage** : un fichier `.cnf` monté depuis Windows
+apparaît modifiable par tous et MySQL l'ignore. `http2 on;` n'existe qu'à partir de Nginx 1.25 :
+écriture `listen 443 ssl http2;`.
+
+### Sauvegarde et restauration (`scripts/sauvegarde.sh`, `scripts/restauration.sh`)
+
+- **Sauvegarde** : base (`mysqldump --single-transaction`, sans blocage du site) et `moodledata`
+  (hors caches et sessions), compressées puis **chiffrées AES-256** avec la phrase secrète du
+  `.env` ; manifeste (version de Moodle, tailles, empreintes SHA-256) ; **rétention 30 jours** ;
+  copie hors du serveur si `BACKUP_DESTINATION_DISTANTE` est renseignée (le VPS n'a pas de NAS).
+- **Restauration** : base, fichiers, mise à jour éventuelle de la base, caches Redis, droits
+  `www-data`, redémarrage ; résumé (site, comptes, cours).
+- **Test du critère de fin du plan d'action** (restauration complète sur installation vierge,
+  cible < 4 h) : **2 min 25 s** le 25/09/2026, pile de production avec HTTPS, 38 comptes,
+  4 cours, 2 badges, 2 attestations, 5 446 fichiers ; connexion formateur, tableau de bord,
+  cours, attestation et badges vérifiés, sans erreur.
+
+Défauts corrigés pendant les essais : caches créés par root inaccessibles au serveur web (cron en
+`www-data` + remise des droits en fin de restauration) ; MySQL interrogé avant d'avoir fini de
+créer ses comptes (attente d'une vraie requête) ; Git Bash convertissait les chemins
+`/var/www/...` en chemins Windows (`MSYS_NO_PATHCONV` dans les scripts, sans effet sous Linux).
+
+### Application mobile (`scripts/lot6-mobile.php`)
+
+Services web et service « Moodle Mobile » activés (le réglage seul ne suffit pas : le script
+reproduit ce que fait la page d'administration, y compris le protocole REST et le droit de
+l'utiliser), **téléchargement des contenus de cours** autorisé et activé par défaut pour les
+nouveaux cours. Testé : jeton délivré, 438 fonctions, cours téléchargeables hors ligne.
+Notifications « push » : enregistrement du site sur moodle.net depuis une adresse publique,
+à faire au lot 9.
+
+### Déploiement (`PROCEDURE-DEPLOIEMENT.md`, `scripts/lot6-supprimer-donnees-test.php`)
+
+Procédure en 13 étapes, du serveur nu à l'exploitation courante : sécurisation (SSH par clé, UFW,
+mises à jour automatiques, fuseau Africa/Niamey), Docker, DNS, `.env`, construction des images,
+certificat Let's Encrypt, démarrage, reprise des données depuis une sauvegarde locale,
+vérifications avant ouverture (HTTPS, **e-mail réel hors spam**, QR code, mobile), sauvegarde
+nocturne par cron, suppression des données de test, mises à jour et retour arrière.
+
+Le script de suppression des données de test **liste d'abord** et ne supprime qu'avec
+`--confirmer` : 36 comptes de test et fictifs, les cours `TEST-LOT3` et `TEST-CERTIF`, les
+10 cohortes régionales fictives. Il **conserve** la cohorte « Tous les Apprenants » (cohorte de
+production du plugin `local_pftmh`), le cours gabarit, la catégorie cachée `PFTMH-ADMIN` et les
+modèles d'attestation et de certificat.
+
+---
+
 ## Modules — ce qui manque pour les mettre en ligne (état au 16/09/2026)
 
 Le catalogue de formation PFTMH fournit le **cadre** des modules (titres, thèmes, durées,
@@ -664,6 +748,10 @@ rendent rejouables, sur un poste vierge ou sur le serveur, les réglages faits p
 | `lot5-tableaux-de-bord.php` | Tableau de bord commun non personnalisable, bloc « Statistiques du programme », 5 rapports personnalisés (`--recreer-rapports`) |
 | `lot5-messages.php` / `textes-messages-pftmh.php` | Messages de bienvenue, de badge et d'envoi des certificats (textes réutilisés au lot 7) |
 | `lot5-inscription.php` | Catégorie professionnelle obligatoire à la création de compte, demandes de création de cours désactivées |
+| `lot6-cache-redis.php` | Caches applicatifs de Moodle dans Redis (à rejouer après une restauration) |
+| `lot6-mobile.php` | Application mobile : services web, service Moodle Mobile, téléchargement hors ligne |
+| `lot6-supprimer-donnees-test.php` | Liste (et supprime avec `--confirmer`) les comptes, cours et cohortes de test |
+| `sauvegarde.sh` / `restauration.sh` | Sauvegarde chiffrée AES-256 (base + fichiers, rétention 30 jours) et restauration complète |
 | `audit-accessibilite.js` | Audit WCAG 2.1 A/AA (axe-core) des pages principales (réutilisé au lot 11) |
 | `sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un gabarit, sans utilisateurs |
 
