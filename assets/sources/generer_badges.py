@@ -16,10 +16,12 @@ enabel_b64 = base64.b64encode(ENABEL.read_bytes()).decode()
 LOGO_RATIO = 792 / 2098  # hauteur / largeur
 ENABEL_RATIO = 324 / 964
 
-VERT = "#0F6B3C"
-VERT_FONCE = "#0A4A2A"
-BLEU = "#179BD7"
-BLEU_FONCE = "#0B5E8C"
+# Charte Sambel (25/09/2026) : bleu #0C9EDA (surfaces), vert #0E6A3A ; les textes utilisent des
+# versions assombries pour rester lisibles (contraste WCAG AA).
+VERT = "#0E6A3A"
+VERT_FONCE = "#0A4A28"
+BLEU = "#0C9EDA"
+BLEU_FONCE = "#0978A6"
 OR_CLAIR = "#F6DC86"
 OR = "#D9A93A"
 OR_FONCE = "#A87A1E"
@@ -101,7 +103,7 @@ DEFS = f"""
     <stop offset="0" stop-color="{BLEU}"/><stop offset="1" stop-color="{BLEU_FONCE}"/>
   </linearGradient>
   <linearGradient id="vert" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#16884D"/><stop offset="1" stop-color="{VERT_FONCE}"/>
+    <stop offset="0" stop-color="#128A4B"/><stop offset="1" stop-color="{VERT_FONCE}"/>
   </linearGradient>
   <filter id="ombre" x="-10%" y="-10%" width="120%" height="130%">
     <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.25"/>

@@ -660,6 +660,48 @@ modèles d'attestation et de certificat.
 
 ---
 
+## Charte graphique et nouvelle page d'accueil (25/09/2026)
+
+### Charte Sambel appliquée partout
+
+Couleurs validées : bleu `#0C9EDA`, vert `#0E6A3A`, anthracite `#121718`, police Segoe UI.
+Le bleu de la charte ne donne que **3,0:1** sur blanc : il sert aux **surfaces et au décor**,
+jamais à porter du texte. Les textes, liens et boutons utilisent la même teinte assombrie
+`#0978A6` (4,94:1 sur blanc, 4,60:1 au pire sur les gris de Moodle). Appliquée au thème
+(`assets/theme/pftmh.scss`), aux badges (`assets/badges/`) et aux attestations et certificats
+(`scripts/lot4-certification.php`, `assets/certificats/`).
+
+### Page d'accueil refaite d'après la maquette validée
+
+Maquette construite puis validée le 25/09/2026 (remise dans le dossier SAMBEL-CONSULTING :
+`Maquette-accueil-PFTMH.html` et ses deux aperçus). Appliquée par
+`scripts/lot5-identite-visuelle.php` :
+
+- bandeau **vert `#0E6A3A`** sur deux colonnes — présentation à gauche, mosaïque de quatre photos
+  de la brochure Sambel à droite (`assets/accueil/`, provenance dans `assets/accueil/SOURCES.md`) ;
+- cinq arguments du programme, puis un panneau bleu listant les domaines couverts par les
+  27 modules. Le panneau précise **« Aucun domaine à choisir : chaque apprenant suit les
+  27 modules »** : l'apprenant ne compose pas son parcours ;
+- texte du panneau en anthracite (6,0:1) et non en blanc (3,0:1 : sous le seuil AA) ;
+- menu du haut : « Le programme » (ancre vers les cartes) et « Les 27 modules »
+  (`/course/index.php`). Pas d'entrée « Certification » : la page n'existe pas encore. Ces deux
+  entrées, comme les boutons « Créer un compte » / « Se connecter », ne s'affichent **que pour les
+  visiteurs** — Moodle n'ayant pas de réglage pour cela, elles sont masquées en CSS pour les
+  utilisateurs connectés (barre du haut, menu « Plus » et tiroir de gauche), qui disposent de
+  « Tableau de bord » et « Mes cours ».
+
+**Chiffres retirés faute de source fiable** (voir `Questions-catalogue-PFTMH-2026-09-15.md`) :
+
+| Retiré | Pourquoi |
+|---|---|
+| « 6 mois » | Q3 : le catalogue annonce 24 semaines (p. 11), 6 mois (p. 12) et ~17 semaines au Gantt (p. 78) |
+| « 60 % de pratique » | Q4 : 40/60 annoncé p. 11, mais les thèmes des 27 fiches donnent 54 % de théorie |
+| « 12 / 8 / 7 modules par bloc » | Q16 (ajoutée le 25/09/2026) : le tableau des modules dit 12/8/7, celui des coûts p. 80 dit 7/13/7 |
+
+Reste affiché : 27 modules, 3 blocs, ≈ 500 h, 12/20 — chiffres constants dans le catalogue.
+
+Audit axe-core (WCAG 2.1 A et AA) de la page d'accueil en 1440 px et 412 px : **0 règle en échec**.
+
 ## Modules — ce qui manque pour les mettre en ligne (état au 16/09/2026)
 
 Le catalogue de formation PFTMH fournit le **cadre** des modules (titres, thèmes, durées,

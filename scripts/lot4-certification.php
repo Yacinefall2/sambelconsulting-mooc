@@ -198,9 +198,11 @@ if ($ancien = $fs->get_file($syscontext->id, 'mod_customcert', 'image', 0, '/', 
 // ---------------------------------------------------------------------------------------------
 cli_writeln('P2/P8 — Modèles de certificats (A4 paysage)');
 
-$vert = '#0F6B3C';
-$bleu = '#179BD7';
-$gris = '#3A3A3A';
+// Charte Sambel (25/09/2026) : vert #0E6A3A ; pour le texte, le bleu de la charte est remplacé
+// par sa version assombrie #0978A6, lisible à l'impression comme à l'écran.
+$vert = '#0E6A3A';
+$bleu = '#0978A6';
+$gris = '#2A2F30';
 
 $image = fn(stored_file $f, int $x, int $y, int $w) => ['image', json_encode([
     'width' => $w, 'height' => 0, 'contextid' => $f->get_contextid(), 'filearea' => $f->get_filearea(),

@@ -5,10 +5,10 @@
     <stop offset="0" stop-color="#F6DC86"/><stop offset="0.5" stop-color="#D9A93A"/><stop offset="1" stop-color="#A87A1E"/>
   </linearGradient>
   <linearGradient id="bleu" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#179BD7"/><stop offset="1" stop-color="#0B5E8C"/>
+    <stop offset="0" stop-color="#0C9EDA"/><stop offset="1" stop-color="#0978A6"/>
   </linearGradient>
   <linearGradient id="vert" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#16884D"/><stop offset="1" stop-color="#0A4A2A"/>
+    <stop offset="0" stop-color="#128A4B"/><stop offset="1" stop-color="#0A4A28"/>
   </linearGradient>
   <filter id="ombre" x="-10%" y="-10%" width="120%" height="130%">
     <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.25"/>
@@ -56,13 +56,13 @@
 <ellipse cx="401.5" cy="216.7" rx="9.6" ry="4.0" transform="rotate(-50.6 401.5 216.7)" fill="#D9A93A"/>
 <ellipse cx="386.6" cy="185.6" rx="9.0" ry="3.8" transform="rotate(-140.0 386.6 185.6)" fill="#D9A93A"/>
 <ellipse cx="396.6" cy="183.5" rx="9.0" ry="3.8" transform="rotate(-64.0 396.6 183.5)" fill="#D9A93A"/>
-<polygon points="204.0,153.0 206.2,158.9 212.6,159.2 207.6,163.2 209.3,169.3 204.0,165.8 198.7,169.3 200.4,163.2 195.4,159.2 201.8,158.9" fill="#0F6B3C"/>
-<polygon points="256.0,143.0 259.2,151.6 268.4,152.0 261.2,157.7 263.6,166.5 256.0,161.5 248.4,166.5 250.8,157.7 243.6,152.0 252.8,151.6" fill="#0F6B3C"/>
-<polygon points="308.0,153.0 310.2,158.9 316.6,159.2 311.6,163.2 313.3,169.3 308.0,165.8 302.7,169.3 304.4,163.2 299.4,159.2 305.8,158.9" fill="#0F6B3C"/>
+<polygon points="204.0,153.0 206.2,158.9 212.6,159.2 207.6,163.2 209.3,169.3 204.0,165.8 198.7,169.3 200.4,163.2 195.4,159.2 201.8,158.9" fill="#0E6A3A"/>
+<polygon points="256.0,143.0 259.2,151.6 268.4,152.0 261.2,157.7 263.6,166.5 256.0,161.5 248.4,166.5 250.8,157.7 243.6,152.0 252.8,151.6" fill="#0E6A3A"/>
+<polygon points="308.0,153.0 310.2,158.9 316.6,159.2 311.6,163.2 313.3,169.3 308.0,165.8 302.7,169.3 304.4,163.2 299.4,159.2 305.8,158.9" fill="#0E6A3A"/>
 <line x1="138" y1="178" x2="374" y2="178" stroke="#D9A93A" stroke-width="2"/>
-<text x="256" y="222" text-anchor="middle" font-size="27" fill="#0F6B3C" font-family="DejaVu Sans" font-weight="bold">CERTIFICATION</text>
+<text x="256" y="222" text-anchor="middle" font-size="27" fill="#0E6A3A" font-family="DejaVu Sans" font-weight="bold">CERTIFICATION</text>
 <line x1="138" y1="236" x2="374" y2="236" stroke="#D9A93A" stroke-width="2"/>
-<text x="256" y="264" text-anchor="middle" font-size="21" fill="#0B5E8C" font-family="DejaVu Sans" font-weight="bold">Programme PFTMH</text>
+<text x="256" y="264" text-anchor="middle" font-size="21" fill="#0978A6" font-family="DejaVu Sans" font-weight="bold">Programme PFTMH</text>
 <text x="256" y="286" text-anchor="middle" font-size="12" fill="#555555" font-family="DejaVu Sans">Maintenance hospitalière</text>
 <polygon points="256.0,304.0 259.0,311.9 267.4,312.3 260.8,317.6 263.1,325.7 256.0,321.0 248.9,325.7 251.2,317.6 244.6,312.3 253.0,311.9" fill="#D9A93A"/>
 </g>

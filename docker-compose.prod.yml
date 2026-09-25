@@ -14,8 +14,8 @@
 # Variable ENV_FILE : permet d'utiliser un autre fichier que .env (essai local de la pile de
 # production, par exemple ENV_FILE=.env.prod-test).
 #
-# Le fichier .env doit contenir MOODLE_ENV=prod, MOODLE_DOMAINE, MOODLE_WWWROOT en https://…,
-# les identifiants SMTP et les mots de passe de la base.
+# Le fichier .env doit contenir MOODLE_ENV=prod, MOODLE_XSENDFILE=1, MOODLE_DOMAINE,
+# MOODLE_WWWROOT en https://…, les identifiants SMTP et les mots de passe de la base.
 
 x-logs: &logs
   driver: json-file

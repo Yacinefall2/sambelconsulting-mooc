@@ -1,8 +1,9 @@
 <?php
 // Lot 5 — Identité visuelle (décisions du 18/09/2026, voir JOURNAL-INSTALLATION.md).
 //
-//   T1  couleurs provisoires du thème Boost en attendant la charte : bleu Sambel foncé #0B5E8C
-//       (couleur principale, contraste WCAG AA sur blanc) et vert Sambel #0F6B3C (accent)
+//   T1  couleurs et police de la charte Sambel (appliquées le 25/09/2026) : bleu #0C9EDA pour les
+//       surfaces, sa version assombrie #0978A6 pour les textes et boutons (contraste WCAG AA),
+//       vert #0E6A3A, anthracite #121718, police Segoe UI
 //   T2  logos : logo Sambel dans la barre du haut ; logos Sambel et Enabel côte à côte sur la
 //       page de connexion ; icône d'onglet = symbole « S » du logo Sambel
 //   A1  page d'accueil publique : logos, présentation du programme (textes du catalogue PFTMH),
@@ -38,10 +39,20 @@ function reglage(?string $plugin, string $name, $value): void {
 }
 
 // ---------------------------------------------------------------------------------------------
-cli_writeln('T1 — Couleurs du thème Boost');
-reglage('theme_boost', 'brandcolor', '#0B5E8C');
-// Vert Sambel pour les éléments « succès » (achèvement, validations), contraste AA sur blanc.
-reglage('theme_boost', 'scsspre', '$success: #0F6B3C;');
+cli_writeln('T1 — Couleurs et police de la charte Sambel (mise à jour du 25/09/2026)');
+// Charte : bleu #0C9EDA, vert #0E6A3A, anthracite #121718, police Segoe UI.
+// Le bleu de la charte ne donne que 3,0:1 sur blanc : la couleur principale (liens, boutons,
+// titres) est la même teinte assombrie (#0978A6), conforme WCAG 2.1 AA y compris sur les fonds
+// gris pâle de Moodle (4,60:1 au pire).
+// Le bleu de la charte lui-même sert aux surfaces et au décor (voir assets/theme/pftmh.scss).
+reglage('theme_boost', 'brandcolor', '#0978A6');
+reglage('theme_boost', 'scsspre', implode("
+", [
+    '$success: #0E6A3A;',      // achèvement, validations (6,68:1)
+    '$body-color: #121718;',   // texte courant, anthracite de la charte (18,1:1)
+    // Police de la charte, avec les solutions de repli Android, iOS et Linux.
+    '$font-family-sans-serif: "Segoe UI", system-ui, -apple-system, "Roboto", "Helvetica Neue", Arial, "Noto Sans", sans-serif;',
+]));
 // Habillage PFTMH (bandeau d'accueil, cartes, page de connexion) : assets/theme/pftmh.scss.
 reglage('theme_boost', 'scss', file_get_contents('/var/www/assets/theme/pftmh.scss'));
 
@@ -124,67 +135,117 @@ course_create_sections_if_missing($site, [0, 1]);
 $section = $DB->get_record('course_sections', ['course' => $site->id, 'section' => 1], '*', MUST_EXIST);
 $sectioncontext = context_course::instance($site->id);
 
-// Logos Sambel et Enabel dans la zone de fichiers de la section.
-$chemin = '/var/www/assets/logos/logos-sambel-enabel.png';
-$fichier = $fs->get_file($sectioncontext->id, 'course', 'section', $section->id, '/', 'logos-sambel-enabel.png');
-if (!$fichier || $fichier->get_contenthash() !== sha1_file($chemin)) {
-    $fs->delete_area_files($sectioncontext->id, 'course', 'section', $section->id);
+// Images de la page d'accueil : logos et photos de la mosaïque du bandeau (brochure Sambel,
+// voir assets/accueil/SOURCES.md). Elles vivent dans la zone de fichiers de la section et sont
+// appelées dans le HTML ci-dessous par @@PLUGINFILE@@.
+$visuels = [
+    '/var/www/assets/logos/logos-sambel-enabel.png',
+    '/var/www/assets/accueil/accueil-1-techniciens.jpg',
+    '/var/www/assets/accueil/accueil-2-oxygene.jpg',
+    '/var/www/assets/accueil/accueil-3-formation.jpg',
+    '/var/www/assets/accueil/accueil-4-intervention.jpg',
+];
+// Moodle réencode les JPEG à l'enregistrement : on compare à l'empreinte du fichier source
+// mémorisée, comme pour le fond de la page de connexion.
+foreach ($visuels as $chemin) {
+    $nom = basename($chemin);
+    $cle = 'accueil_' . preg_replace('/[^a-z0-9]+/', '_', strtolower($nom)) . '_sha1';
+    $fichier = $fs->get_file($sectioncontext->id, 'course', 'section', $section->id, '/', $nom);
+    if ($fichier && get_config('pftmh', $cle) === sha1_file($chemin)) {
+        cli_writeln("  = image $nom");
+        continue;
+    }
+    set_config($cle, sha1_file($chemin), 'pftmh');
+    if ($fichier) {
+        $fichier->delete();
+    }
     $fs->create_file_from_pathname([
         'contextid' => $sectioncontext->id, 'component' => 'course', 'filearea' => 'section',
-        'itemid' => $section->id, 'filepath' => '/', 'filename' => 'logos-sambel-enabel.png',
+        'itemid' => $section->id, 'filepath' => '/', 'filename' => $nom,
     ], $chemin);
-    cli_writeln('  → logos de la page d\'accueil');
+    cli_writeln("  → image $nom");
 }
 
 $presentation = <<<'HTML'
 <div class="pftmh-accueil">
 <div class="pftmh-hero">
+<div class="pftmh-grille">
+<div class="pftmh-hero-texte">
 <div class="pftmh-logos"><img src="@@PLUGINFILE@@/logos-sambel-enabel.png" alt="Logos du Groupe Sambel Consulting et d'Enabel" width="435" height="90"></div>
 <div><span class="pftmh-sigle">PFTMH</span></div>
-<h2>Programme de Formation des Techniciens de Maintenance Hospitalière</h2>
-<p>République du Niger — Ministère de la Santé Publique et de l'Hygiène Publique (MS/HP)</p>
-<p>avec l'appui d'Enabel, Agence belge de développement (projet PASS SUTURA), mis en œuvre par le Groupe Sambel Consulting</p>
-<div class="pftmh-actions"><a class="btn btn-light btn-lg" href="/login/signup.php">Créer un compte</a><a class="btn btn-outline-light btn-lg" href="/login/index.php">Se connecter</a></div>
+<h2>Formation en maintenance hospitali&egrave;re pour les techniciens du Niger</h2>
+<ul class="pftmh-points">
+<li>Les 27 modules du programme, &agrave; suivre en ligne &agrave; votre rythme</li>
+<li>Attestation et badge pour chaque module valid&eacute;</li>
+<li>Certificat reconnu par le Minist&egrave;re de la Sant&eacute; Publique</li>
+<li>Travaux pratiques en session &agrave; l'atelier de Dosso</li>
+<li>Sur ordinateur, tablette et t&eacute;l&eacute;phone ; cours t&eacute;l&eacute;chargeables hors connexion</li>
+</ul>
+<div class="pftmh-panneau">
+<p>Ce que vous apprendrez &agrave; maintenir, module apr&egrave;s module</p>
+<p class="pftmh-note">Aucun domaine &agrave; choisir : chaque apprenant suit les 27 modules du programme.</p>
+<div class="pftmh-pastilles">
+<span>&Eacute;lectricit&eacute; hospitali&egrave;re</span>
+<span>Imagerie m&eacute;dicale</span>
+<span>Bloc op&eacute;ratoire</span>
+<span>Laboratoire m&eacute;dical</span>
+<span>Surveillance m&eacute;dicale</span>
+<span>Installations solaires</span>
+<span>Entretien des gros appareils</span>
+<span>GMAO</span>
+<span>Sant&eacute; et s&eacute;curit&eacute;</span>
+</div>
+</div>
+<div class="pftmh-actions"><a class="btn btn-light btn-lg" href="/login/signup.php">Cr&eacute;er un compte</a><a class="btn btn-outline-light btn-lg" href="/login/index.php">Se connecter</a></div>
+</div>
+<div class="pftmh-mosaique">
+<figure><img src="@@PLUGINFILE@@/accueil-1-techniciens.jpg" alt="Deux techniciens en intervention sur un &eacute;quipement biom&eacute;dical"></figure>
+<figure><img src="@@PLUGINFILE@@/accueil-2-oxygene.jpg" alt="Technicien devant une centrale de production d'oxyg&egrave;ne"></figure>
+<figure><img src="@@PLUGINFILE@@/accueil-3-formation.jpg" alt="Formation pratique sur un &eacute;quipement d'ophtalmologie"></figure>
+<figure><img src="@@PLUGINFILE@@/accueil-4-intervention.jpg" alt="Technicien en intervention, cadrage rapproch&eacute;"></figure>
+</div>
+</div>
 </div>
 <div class="pftmh-chiffres">
 <div class="pftmh-chiffre"><strong>27</strong><span>modules</span></div>
-<div class="pftmh-chiffre"><strong>3</strong><span>blocs thématiques</span></div>
-<div class="pftmh-chiffre"><strong>≈ 500 h</strong><span>de formation sur 6 mois</span></div>
-<div class="pftmh-chiffre"><strong>60 %</strong><span>de pratique à l'atelier de Dosso</span></div>
+<div class="pftmh-chiffre"><strong>3</strong><span>blocs th&eacute;matiques</span></div>
+<div class="pftmh-chiffre"><strong>&asymp; 500 h</strong><span>cours, pratique et &eacute;valuations</span></div>
+<div class="pftmh-chiffre"><strong>12/20</strong><span>pour valider un module</span></div>
 </div>
 <div class="pftmh-objectif">
 <h3>Objectif</h3>
-<p>Former des techniciens de maintenance hospitalière capables d'assurer l'installation, la maintenance préventive et curative, et la gestion des équipements biomédicaux dans les formations sanitaires du Niger.</p>
+<p>Former des techniciens de maintenance hospitali&egrave;re capables d'assurer l'installation, la maintenance pr&eacute;ventive et curative, et la gestion des &eacute;quipements biom&eacute;dicaux dans les formations sanitaires du Niger.</p>
 </div>
-<div class="pftmh-cartes">
+<div class="pftmh-cartes" id="pftmh-programme">
 <div class="pftmh-carte">
-<h3><span class="pftmh-icone"><i class="fa fa-users" aria-hidden="true"></i></span>Public visé</h3>
+<h3><span class="pftmh-icone"><i class="fa fa-users" aria-hidden="true"></i></span>Public vis&eacute;</h3>
 <ul>
-<li>Techniciens de maintenance hospitalière</li>
-<li>Techniciens supérieurs biomédicaux</li>
-<li>Ingénieurs biomédicaux</li>
-<li>Électrotechniciens hospitaliers</li>
-<li>Électromécaniciens en milieu de santé</li>
+<li>Techniciens de maintenance hospitali&egrave;re</li>
+<li>Techniciens sup&eacute;rieurs biom&eacute;dicaux</li>
+<li>Ing&eacute;nieurs biom&eacute;dicaux</li>
+<li>&Eacute;lectrotechniciens hospitaliers</li>
+<li>&Eacute;lectrom&eacute;caniciens en milieu de sant&eacute;</li>
 <li>Techniciens polyvalents de maintenance</li>
 </ul>
 </div>
 <div class="pftmh-carte">
 <h3><span class="pftmh-icone"><i class="fa fa-book" aria-hidden="true"></i></span>Le programme</h3>
 <ul>
-<li><strong>Bloc 1 — Sécurité et fondamentaux</strong> : 12 modules</li>
-<li><strong>Bloc 2 — Techniques électriques</strong> : 8 modules</li>
-<li><strong>Bloc 3 — Spécialités biomédicales</strong> : 7 modules</li>
-<li>Formation modulaire et capitalisable : 40 % de théorie en ligne, 60 % de pratique</li>
-<li>Sessions de 20 participants ; formation en français</li>
+<li>27 modules r&eacute;partis en 3 blocs</li>
+<li><strong>Bloc 1</strong> &mdash; S&eacute;curit&eacute; et fondamentaux</li>
+<li><strong>Bloc 2</strong> &mdash; Techniques &eacute;lectriques</li>
+<li><strong>Bloc 3</strong> &mdash; Sp&eacute;cialit&eacute;s biom&eacute;dicales</li>
+<li>Th&eacute;orie en ligne et travaux pratiques &agrave; l'atelier de Dosso</li>
+<li>Sessions de 20 participants ; formation en fran&ccedil;ais</li>
 </ul>
 </div>
 <div class="pftmh-carte">
 <h3><span class="pftmh-icone"><i class="fa fa-certificate" aria-hidden="true"></i></span>Certification</h3>
 <ul>
-<li><strong>Attestation de réussite</strong> pour chaque module validé (note d'au moins 12/20), avec un badge numérique</li>
-<li><strong>Certificat de fin de programme</strong> après validation des 27 modules</li>
-<li>Formation reconnue par le Ministère de la Santé Publique et de l'Hygiène Publique du Niger</li>
-<li>Documents vérifiables en ligne par QR code</li>
+<li><strong>Attestation de r&eacute;ussite</strong> pour chaque module valid&eacute; (note d'au moins 12/20), avec un badge num&eacute;rique</li>
+<li><strong>Certificat de fin de programme</strong> apr&egrave;s validation des 27 modules</li>
+<li>Formation reconnue par le Minist&egrave;re de la Sant&eacute; Publique et de l'Hygi&egrave;ne Publique du Niger</li>
+<li>Documents v&eacute;rifiables en ligne par QR code</li>
 </ul>
 </div>
 </div>
@@ -221,6 +282,16 @@ if (!$existe) {
 // plutôt qu'une longue liste à plat ; une fois connecté, « Mes cours » d'abord.
 reglage(null, 'frontpage', (string) FRONTPAGECATEGORYCOMBO);
 reglage(null, 'frontpageloggedin', FRONTPAGEENROLLEDCOURSELIST . ',' . FRONTPAGECATEGORYCOMBO);
+
+// Menu de la barre du haut (maquette validée le 25/09/2026) : « Le programme » descend vers les
+// cartes de présentation, « Les 27 modules » ouvre la liste des cours rangés par bloc.
+// Pas d'entrée « Certification » : la page correspondante n'existe pas ; l'information reste dans
+// la carte « Certification » de la page d'accueil.
+// Les adresses contiennent l'adresse du site : relancer ce script si elle change.
+reglage(null, 'custommenuitems', implode("\n", [
+    'Le programme|' . $CFG->wwwroot . '/#pftmh-programme',
+    'Les 27 modules|' . $CFG->wwwroot . '/course/index.php',
+]));
 
 // Cours gabarit ADDIE : caché aux apprenants et aux visiteurs, visible des formateurs et
 // administrateurs qui s'en servent de modèle (décision du 18/09/2026).

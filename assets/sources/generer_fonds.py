@@ -14,7 +14,8 @@ OUT = Path(sys.argv[1])
 BADGES = Path(sys.argv[2])
 
 OR_CLAIR, OR, OR_FONCE = "#F6DC86", "#D9A93A", "#A87A1E"
-VERT, BLEU = "#0F6B3C", "#179BD7"
+# Charte Sambel (25/09/2026).
+VERT, BLEU = "#0E6A3A", "#0C9EDA"
 IVOIRE = "#FFFBF0"
 W, H = 2970, 2100
 

@@ -5,10 +5,10 @@
     <stop offset="0" stop-color="#F6DC86"/><stop offset="0.5" stop-color="#D9A93A"/><stop offset="1" stop-color="#A87A1E"/>
   </linearGradient>
   <linearGradient id="bleu" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#179BD7"/><stop offset="1" stop-color="#0B5E8C"/>
+    <stop offset="0" stop-color="#0C9EDA"/><stop offset="1" stop-color="#0978A6"/>
   </linearGradient>
   <linearGradient id="vert" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#16884D"/><stop offset="1" stop-color="#0A4A2A"/>
+    <stop offset="0" stop-color="#128A4B"/><stop offset="1" stop-color="#0A4A28"/>
   </linearGradient>
   <filter id="ombre" x="-10%" y="-10%" width="120%" height="130%">
     <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.25"/>
@@ -38,8 +38,8 @@
 <polygon points="290.0,339.0 292.7,346.3 300.5,346.6 294.4,351.4 296.5,358.9 290.0,354.6 283.5,358.9 285.6,351.4 279.5,346.6 287.3,346.3" fill="#D9A93A"/>
 </g>
 <g filter="url(#ombre)">
-<polygon points="30,262 70,262 70,318 30,318 48,290" fill="#0A4A2A"/>
-<polygon points="482,262 442,262 442,318 482,318 464,290" fill="#0A4A2A"/>
+<polygon points="30,262 70,262 70,318 30,318 48,290" fill="#0A4A28"/>
+<polygon points="482,262 442,262 442,318 482,318 464,290" fill="#0A4A28"/>
 <polygon points="60,250 452,250 452,306 60,306" fill="url(#vert)" stroke="url(#or)" stroke-width="3"/>
 <text x="256" y="290" text-anchor="middle" font-size="36" fill="#FFFFFF" font-family="DejaVu Sans" font-weight="bold" letter-spacing="1">MODULE VALIDÉ</text>
 </g>
