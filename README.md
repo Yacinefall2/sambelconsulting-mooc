@@ -52,6 +52,17 @@ moodledata/              données Moodle (non versionnées)
 
 Prérequis : Docker Desktop démarré (Windows 11 Pro avec WSL2, ou Linux) et Git.
 
+> **Sous Windows : installer le projet dans WSL, pas dans `C:\Users\...`.**
+>
+> Docker lit les fichiers depuis Linux. Quand le projet est posé sur le disque Windows, chaque
+> lecture traverse la frontière Windows/Linux : mesuré sur ce projet, lire les fichiers PHP d'un
+> seul dossier de Moodle prend **22 s** depuis le disque Windows contre **0,33 s** depuis le
+> disque d'Ubuntu, et la page d'accueil passe de **1 à 2 s** à **0,06 s**.
+>
+> Le projet vit donc dans `~/mooc-pftmh-docker-lot0/mooc-pftmh-docker` sous Ubuntu (WSL 2).
+> On l'ouvre dans l'explorateur Windows par `\\wsl$\Ubuntu\home\<utilisateur>\...`, et dans
+> VS Code avec l'extension « WSL ». Toutes les commandes de ce fichier se lancent depuis Ubuntu.
+
 ### 1. Vérifier Docker
 
 ```bash

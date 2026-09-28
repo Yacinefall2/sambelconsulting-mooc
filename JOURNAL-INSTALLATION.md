@@ -702,6 +702,43 @@ Reste affiché : 27 modules, 3 blocs, ≈ 500 h, 12/20 — chiffres constants da
 
 Audit axe-core (WCAG 2.1 A et AA) de la page d'accueil en 1440 px et 412 px : **0 règle en échec**.
 
+---
+
+## Poste de développement déplacé dans WSL (28/09/2026)
+
+**Symptôme.** Plateforme lente en local : 1 à 2 s pour afficher la page d'accueil, plusieurs
+minutes pour les opérations qui lisent beaucoup de fichiers.
+
+**Cause mesurée.** Le projet était sur le disque Windows (`C:\Users\...\Documents`), monté dans
+les conteneurs. Chaque accès fichier traverse la frontière Windows/Linux :
+
+| Lire les fichiers PHP de `moodle/lib` | Temps |
+|---|---|
+| Disque Windows monté | 22,0 s |
+| Disque du conteneur | 0,33 s |
+
+**Correction.** Le projet, le code Moodle et `moodledata` ont été copiés dans le système de
+fichiers d'Ubuntu (WSL 2), à `~/mooc-pftmh-docker-lot0/mooc-pftmh-docker`. La base de données
+n'a pas bougé : elle vit dans un volume Docker.
+
+| Page | Avant | Après |
+|---|---|---|
+| Accueil | 1,0 à 2,3 s | 0,06 s |
+| Connexion | 0,56 à 1,3 s | 0,025 s |
+
+**Vérifications après déplacement** : 29 846 fichiers de code et 4 310 fichiers de données
+copiés, structure de la base « ok », Moodle 4.5.13+ (Build 20260911), page d'accueil complète
+(logo, photos, menu), connexion apprenant et tableau de bord avec ses badges.
+
+**Effet de bord bénéfique pour le déploiement** : le poste de développement tourne désormais sous
+le même système que le VPS. Les contournements propres à Windows (`MSYS_NO_PATHCONV` dans les
+scripts de sauvegarde, réglages MySQL passés en paramètres de démarrage, envoi des fichiers par
+Nginx désactivé en développement) n'ont plus lieu d'être et pourront être retirés ou éprouvés
+pour de vrai avant la mise en ligne.
+
+**L'ancien dossier Windows est conservé** tel quel, le temps de valider ; il ne doit plus servir
+à démarrer la plateforme.
+
 ## Modules — ce qui manque pour les mettre en ligne (état au 16/09/2026)
 
 Le catalogue de formation PFTMH fournit le **cadre** des modules (titres, thèmes, durées,
