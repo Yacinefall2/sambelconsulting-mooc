@@ -15,7 +15,7 @@ Plan d'action v6 : **phase 1** configuration du site (lots 0 à 6), **phase 2** 
 (lots 7 et 8), **phase 3** déploiement et production (lots 9 à 12). Aucun déploiement avant
 l'intégration de tous les modules.
 
-| Phase | Lot | Contenu | État au 25/09/2026 |
+| Phase | Lot | Contenu | État au 09/10/2026 |
 |---|---|---|---|
 | 1 | 0 | Socle technique reproductible | ✅ Terminé |
 | 1 | 1 | Architecture pédagogique | ✅ Terminé |
@@ -739,6 +739,24 @@ pour de vrai avant la mise en ligne.
 **L'ancien dossier Windows est conservé** tel quel, le temps de valider ; il ne doit plus servir
 à démarrer la plateforme.
 
+## Corrections après le passage sous WSL (09/10/2026)
+
+**Adresse d'expédition des e-mails.** Depuis l'installation (11/09), l'adresse no-reply était
+`noreply@sambelconsulting-mooc.com` : les deux parties du nom de domaine sont inversées par
+rapport au domaine retenu le 22/09, `mooc-sambelconsulting.com`. Sans effet en développement
+(Mailpit capte tout), mais en production Amazon SES refuserait d'envoyer depuis un domaine non
+vérifié. Corrigé dans `.env.example` : `MOODLE_NOREPLY_ADDRESS=noreply@mooc-sambelconsulting.com`.
+Le `.env` local (non versionné) est corrigé de la même façon. Les mentions de l'ancienne adresse
+plus haut dans ce journal sont conservées : elles décrivent ce qui était réglé à ces dates.
+
+**Commentaires propres à Windows mis à jour** (`.env.example`, `docker-compose.yml`,
+`docker/moodle/config.php`) : ils présentaient comme actuelles des contraintes du disque Windows.
+Aucun réglage n'est modifié.
+
+**Reste à faire avant la mise en ligne** : tester l'envoi des fichiers par Nginx
+(`MOODLE_XSENDFILE=1`) en local sous WSL, puis l'activer en développement s'il fonctionne, pour que
+le poste de développement corresponde à la production.
+
 ## Modules — ce qui manque pour les mettre en ligne (état au 16/09/2026)
 
 Le catalogue de formation PFTMH fournit le **cadre** des modules (titres, thèmes, durées,
@@ -847,6 +865,6 @@ rendent rejouables, sur un poste vierge ou sur le serveur, les réglages faits p
 
 ---
 
-*Journal démarré le 10 septembre 2026, mis à jour le 15 septembre 2026. Une entrée est
+*Journal démarré le 10 septembre 2026, mis à jour le 9 octobre 2026. Une entrée est
 ajoutée à chaque composant installé ou réglage modifié, dans l'ordre chronologique réel
 des opérations.*

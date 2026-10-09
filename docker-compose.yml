@@ -96,8 +96,9 @@ services:
   mysql:
     image: mysql:8.0
     container_name: mooc_mysql
-    # Lot 6 — Réglages pour Moodle (caractéristiques MOOC §3.4), passés en paramètres : un fichier
-    # .cnf monté depuis Windows apparaît modifiable par tous et MySQL l'ignore par sécurité.
+    # Lot 6 — Réglages pour Moodle (caractéristiques MOOC §3.4), passés en paramètres de démarrage :
+    # ils sont ainsi visibles d'un coup d'œil et identiques en développement et en production.
+    # (Choix fait à l'origine parce qu'un fichier .cnf monté depuis Windows était ignoré par MySQL.)
     #   cache InnoDB : variable .env (512M en développement, 2G sur le VPS de 8 Go)
     #   connexions : 30 processus PHP-FPM + cron + sauvegardes, avec marge
     #   journaux binaires (restauration à un instant précis entre deux sauvegardes) : 7 jours

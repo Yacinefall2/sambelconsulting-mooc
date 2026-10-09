@@ -47,9 +47,10 @@ if ($env('MOODLE_SSLPROXY') === '1') {
 
 // Fichiers de cours envoyés par Nginx après contrôle des droits par Moodle (X-Accel-Redirect ;
 // emplacement /dataroot/ déclaré dans docker/nginx/moodle-commun.conf).
-// Activé en production seulement (MOODLE_XSENDFILE=1) : en développement sous Windows, Nginx ne
-// voit pas de façon fiable le contenu du dossier moodledata monté depuis le disque, et les
-// fichiers reviendraient en « introuvable ».
+// Activé en production (MOODLE_XSENDFILE=1). Désactivé jusqu'ici en développement parce que, quand
+// le projet était sur le disque Windows, Nginx ne voyait pas de façon fiable le dossier moodledata
+// (fichiers « introuvables »). Depuis le passage sous WSL (28/09/2026), à tester en local avant la
+// mise en ligne.
 if ($env('MOODLE_XSENDFILE') === '1') {
     $CFG->xsendfile = 'X-Accel-Redirect';
     $CFG->xsendfilealiases = ['/dataroot/' => $CFG->dataroot];
