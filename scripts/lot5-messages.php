@@ -30,7 +30,8 @@ if (!$DB->record_exists('tool_customlang', ['lang' => 'fr'])) {
     tool_customlang_utils::checkout('fr');
 }
 $modifie = false;
-foreach (['core' => $textes['confirmation'], 'mod_customcert' => $textes['certificat']] as $composant => $chaines) {
+foreach (['core' => $textes['confirmation'] + $textes['expediteur'],
+          'mod_customcert' => $textes['certificat']] as $composant => $chaines) {
     $componentid = $DB->get_field('tool_customlang_components', 'id', ['name' => $composant], MUST_EXIST);
     foreach ($chaines as $stringid => $texte) {
         $record = $DB->get_record('tool_customlang', ['lang' => 'fr', 'componentid' => $componentid,

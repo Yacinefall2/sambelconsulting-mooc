@@ -177,7 +177,7 @@ $presentation = <<<'HTML'
 <ul class="pftmh-points">
 <li>Les 27 modules du programme, &agrave; suivre en ligne &agrave; votre rythme</li>
 <li>Attestation et badge pour chaque module valid&eacute;</li>
-<li>Certificat reconnu par le Minist&egrave;re de la Sant&eacute; Publique</li>
+<li>Certificat reconnu par le minist&egrave;re de la sant&eacute; publique</li>
 <li>Travaux pratiques en session &agrave; l'atelier de Dosso</li>
 <li>Sur ordinateur, tablette et t&eacute;l&eacute;phone ; cours t&eacute;l&eacute;chargeables hors connexion</li>
 </ul>
@@ -207,7 +207,7 @@ $presentation = <<<'HTML'
 </div>
 </div>
 <div class="pftmh-chiffres">
-<div class="pftmh-chiffre"><strong>27</strong><span>modules</span></div>
+<div class="pftmh-chiffre"><strong>+27</strong><span>modules</span></div>
 <div class="pftmh-chiffre"><strong>3</strong><span>blocs th&eacute;matiques</span></div>
 <div class="pftmh-chiffre"><strong>&asymp; 500 h</strong><span>cours, pratique et &eacute;valuations</span></div>
 <div class="pftmh-chiffre"><strong>12/20</strong><span>pour valider un module</span></div>
@@ -244,7 +244,7 @@ $presentation = <<<'HTML'
 <ul>
 <li><strong>Attestation de r&eacute;ussite</strong> pour chaque module valid&eacute; (note d'au moins 12/20), avec un badge num&eacute;rique</li>
 <li><strong>Certificat de fin de programme</strong> apr&egrave;s validation des 27 modules</li>
-<li>Formation reconnue par le Minist&egrave;re de la Sant&eacute; Publique et de l'Hygi&egrave;ne Publique du Niger</li>
+<li>Formation reconnue par le minist&egrave;re de la sant&eacute; publique et de l'hygi&egrave;ne publique du Niger</li>
 <li>Documents v&eacute;rifiables en ligne par QR code</li>
 </ul>
 </div>

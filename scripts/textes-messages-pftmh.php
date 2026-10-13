@@ -65,15 +65,39 @@ Si vous n\'avez pas demandé ce compte, ignorez simplement ce message.
 {$a->admin}',
     ],
 
+    // Ces textes servent à **tous** les documents de certification : les 31 attestations de module
+    // comme le certificat de fin de programme. Le plugin ne permet pas un message par activité :
+    // la formulation doit donc convenir aux deux, en s'appuyant sur {$a->certificatename} et
+    // {$a->coursefullname}, qui changent d'un cas à l'autre.
     'certificat' => [
-        'emailstudentsubject' => '{$a->certificatename} — {$a->coursefullname}',
-        'emailstudentgreeting' => 'Bonjour {$a},',
-        'emailstudentbody' => 'Veuillez trouver ci-joint votre document « {$a->certificatename} » pour « {$a->coursefullname} ».'
-            . '<br><br>Il porte un QR code et un code de vérification : toute personne, un employeur par exemple, '
-            . 'peut en vérifier l\'authenticité en ligne, sans compte.',
-        'emailstudentbodyplaintext' => 'Veuillez trouver ci-joint votre document « {$a->certificatename} » pour « {$a->coursefullname} ».'
-            . "\n\nIl porte un QR code et un code de vérification : toute personne, un employeur par exemple, "
-            . 'peut en vérifier l\'authenticité en ligne, sans compte.',
+        'emailstudentsubject' => 'Félicitations ! Votre {$a->certificatename} — {$a->coursefullname}',
+        'emailstudentgreeting' => 'Félicitations, {$a} !',
+        'emailstudentbody' => 'Vous avez réussi : votre document « {$a->certificatename} » pour '
+            . '« {$a->coursefullname} » est joint à ce message.'
+            . '<br><br>Il porte votre nom, un code de vérification et un QR code. Un employeur, un '
+            . 'recruteur ou une administration peut en contrôler l\'authenticité en ligne, sans avoir '
+            . 'à créer de compte.'
+            . '<br><br>Conservez-le : il reste téléchargeable à tout moment depuis la plateforme.'
+            . '<br><br>L\'équipe du Programme de Formation des Techniciens de Maintenance Hospitalière '
+            . 'vous félicite pour le travail accompli.',
+        'emailstudentbodyplaintext' => 'Vous avez réussi : votre document « {$a->certificatename} » pour '
+            . '« {$a->coursefullname} » est joint à ce message.'
+            . "\n\nIl porte votre nom, un code de vérification et un QR code. Un employeur, un "
+            . 'recruteur ou une administration peut en contrôler l\'authenticité en ligne, sans avoir '
+            . 'à créer de compte.'
+            . "\n\nConservez-le : il reste téléchargeable à tout moment depuis la plateforme."
+            . "\n\nL'équipe du Programme de Formation des Techniciens de Maintenance Hospitalière "
+            . 'vous félicite pour le travail accompli.',
         'emailstudentcertificatelinktext' => 'Voir et télécharger votre document',
+        'emailstudentfooter' => '<a href="{$a->emailcertificatelink}">{$a->emailcertificatelinktext}</a>.'
+            . '<br><br><small>Ce message est envoyé automatiquement par la plateforme : merci de ne '
+            . 'pas y répondre.</small>',
+    ],
+
+    // Nom affiché comme expéditeur de tous les messages automatiques. Le texte par défaut,
+    // « Merci de ne pas répondre à ce courriel », convient mal en tête d'un message de
+    // félicitations : l'avertissement est reporté dans le pied des messages.
+    'expediteur' => [
+        'noreplyname' => 'Programme PFTMH — Groupe Sambel Consulting',
     ],
 ];

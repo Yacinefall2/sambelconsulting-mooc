@@ -226,6 +226,41 @@ $pied = fn(string $delivre) => [
     $texte('Mohamed Sambel Cissé', 173, 11, 'freesansb', $gris, 225, 80),
     $texte('Directeur général, Groupe Sambel Consulting', 179, 9, 'freesans', $gris, 225, 80),
 ];
+// Certificat de fin de programme : trois signatures (demande du 13/10/2026) — Enabel à gauche,
+// sous son logo ; le ministère au centre ; M. Cissé à droite, sous le logo Sambel. Le pied garde
+// la vérification à gauche et le sceau au centre ; les signatures occupent une rangée au-dessus.
+// Les signataires d'Enabel et du ministère ne sont pas encore connus.
+// Espace de signature agrandi (demande du 13/10/2026) : environ 24 mm de haut au-dessus d'une
+// ligne de signature, obtenus en remontant le texte central et en descendant le QR code de 5 mm.
+// Le bas de la rangée reste au-dessus du sceau du fond (vers 159 mm), qui fixe la limite.
+$signature = fn(int $x, string $qui, string $fonction) => [
+    $texte('(emplacement de la signature)', 129, 8, 'freesans', '#BBBBBB', $x, 74),
+    $texte('______________________________', 140, 9, 'freesans', '#9A9A9A', $x, 74),
+    $texte($qui, 147, 10, 'freesansb', $gris, $x, 74),
+    $texte($fonction, 152, 8, 'freesans', $gris, $x, 74),
+];
+$descendre = fn(array $elements, int $dy) => array_map(function ($e) use ($dy) {
+    $e[6] += $dy;          // position verticale
+    return $e;
+}, $elements);
+// Pied du certificat (demandes du 13/10/2026) : le sceau reste au centre (x 131–166 mm, dans
+// l'image de fond) ; le texte de vérification (date, code, consigne) est poussé à gauche, aligné
+// sur le logo Enabel ; le QR code est poussé à droite, jusqu'au bord intérieur du cadre. Les
+// ornements des coins (x < 36 mm et x > 261 mm, à partir de 180 mm de haut) fixent les limites.
+$verificationcentree = [
+    $texte('Délivré le', 167, 10, 'freesans', $gris, 38, 20, 0, 'L'),
+    ['date', json_encode(['dateitem' => '-1', 'dateformat' => 'strftimedate']), 'freesansb', 10, $gris, 58, 167, 40, 0, 'L'],
+    $texte('Code de vérification :', 174, 9, 'freesans', $gris, 38, 34, 0, 'L'),
+    ['code', '', 'freesansb', 9, $gris, 71, 174, 28, 0, 'L'],
+    $texte('Scannez le QR code pour vérifier ce document.', 181, 8, 'freesans', $gris, 38, 62, 0, 'L'),
+    ['qrcode', json_encode(['width' => 26, 'height' => 26]), 'freesans', 10, $gris, 234, 163, 26, 0, 'L'],
+];
+$piedcertificat = array_merge(
+    $verificationcentree,
+    $signature(72, 'Enabel', 'Signataire à préciser'),
+    $signature(148, 'Ministère de la Santé Publique', 'et de l\'Hygiène Publique — signataire à préciser'),
+    $signature(224, 'Mohamed Sambel Cissé', 'Directeur général, Groupe Sambel Consulting'),
+);
 $entete = fn(string $nomfond) => [
     $fond($logos[$nomfond]),
     $image($logos['enabel-detoure.png'], 34, 22, 44),
@@ -250,13 +285,13 @@ $modeles = [
         ['coursefield', (string) $fieldids['pftmh_competences'], 'freesans', 9, $gris, 148, 147, 230, 1, 'C'],
     ], $pied('Délivrée le')),
     'PFTMH — Certificat de fin de programme' => array_merge($entete('fond-certificat.png'), [
-        $texte('CERTIFICAT DE FIN DE PROGRAMME', 62, 26, 'freesansb', $vert),
-        $texte('décerné à', 84, 12),
-        ['studentname', '', 'freesansb', 22, $gris, 148, 91, 250, 1, 'C'],
-        $texte('pour avoir validé l\'ensemble des 27 modules du', 108, 12),
-        $texte('Programme de Formation des Techniciens de Maintenance Hospitalière', 116, 16, 'freesansb', $bleu),
-        $texte('Formation reconnue par le Ministère de la Santé Publique et de l\'Hygiène Publique du Niger', 132, 11),
-    ], $pied('Délivré le')),
+        $texte('CERTIFICAT DE FIN DE PROGRAMME', 61, 26, 'freesansb', $vert),
+        $texte('décerné à', 78, 12),
+        ['studentname', '', 'freesansb', 22, $gris, 148, 84, 250, 1, 'C'],
+        $texte('pour avoir validé l\'ensemble des 27 modules du', 97, 12),
+        $texte('Programme de Formation des Techniciens de Maintenance Hospitalière', 104, 16, 'freesansb', $bleu),
+        $texte('Formation reconnue par le Ministère de la Santé Publique et de l\'Hygiène Publique du Niger', 113, 11),
+    ], $piedcertificat),
 ];
 
 foreach ($modeles as $nom => $elements) {
