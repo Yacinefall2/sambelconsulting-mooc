@@ -175,7 +175,7 @@ $presentation = <<<'HTML'
 <div><span class="pftmh-sigle">PFTMH</span></div>
 <h2>Formation en maintenance hospitali&egrave;re pour les techniciens du Niger</h2>
 <ul class="pftmh-points">
-<li>Les 27 modules du programme, &agrave; suivre en ligne &agrave; votre rythme</li>
+<li>Plus de 27 modules, &agrave; suivre en ligne &agrave; votre rythme</li>
 <li>Attestation et badge pour chaque module valid&eacute;</li>
 <li>Certificat reconnu par le minist&egrave;re de la sant&eacute; publique</li>
 <li>Travaux pratiques en session &agrave; l'atelier de Dosso</li>
