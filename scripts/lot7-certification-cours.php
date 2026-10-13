@@ -98,6 +98,18 @@ foreach ($modules as $module) {
         $faits[] = 'note de passage';
     }
 
+    // Une épreuve pas encore passée compte pour zéro (13/10/2026) : sinon la moyenne ne porte que
+    // sur les épreuves notées, et le QCM seul valide le module sans l'étude de cas.
+    $categorie = grade_category::fetch_course_category($course->id);
+    if ((int) $categorie->aggregateonlygraded !== 0) {
+        if (!$verifier) {
+            $categorie->aggregateonlygraded = 0;
+            $categorie->update();
+            grade_regrade_final_grades($course->id);
+        }
+        $faits[] = 'épreuves non passées comptées pour zéro';
+    }
+
     // ------------------------------------------------------------------ 3. Achèvement sur la note
     $critere = $DB->record_exists('course_completion_criteria',
         ['course' => $course->id, 'criteriatype' => COMPLETION_CRITERIA_TYPE_GRADE]);

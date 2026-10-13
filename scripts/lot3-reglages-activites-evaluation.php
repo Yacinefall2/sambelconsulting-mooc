@@ -86,6 +86,10 @@ foreach ($defaults as $modname => $rule) {
 cli_writeln('P5 — Notes');
 reglage('core', 'gradepointdefault', 20);
 reglage('core', 'grade_aggregation', GRADE_AGGREGATE_WEIGHTED_MEAN);
+// Une épreuve pas encore passée compte pour zéro dans la note du module (13/10/2026). Avec le
+// défaut de Moodle (« agréger seulement les notes non vides »), le QCM seul suffisait à valider un
+// module sans l'étude de cas, alors que le catalogue exige les deux parties.
+reglage('core', 'grade_aggregateonlygraded', 0);
 $visible = explode(',', (string) get_config('core', 'grade_aggregations_visible'));
 if (!in_array((string) GRADE_AGGREGATE_WEIGHTED_MEAN, $visible, true)) {
     $visible[] = GRADE_AGGREGATE_WEIGHTED_MEAN;

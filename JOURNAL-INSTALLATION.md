@@ -968,6 +968,62 @@ les certificats » est actif, le plugin encode l'adresse **sans** `contextid`, q
   consigne) à gauche, aligné sur le logo Enabel. Les ornements des coins fixent les limites. L'attestation de module garde
   son pied d'origine (QR code à gauche, signature à droite).
 
+### Épreuves notées : nouvelle tentative et relecture (13/10/2026)
+
+Sur demande, les deux épreuves sommatives (QCM et étude de cas) changent de règles :
+
+| Réglage | Avant | Maintenant |
+|---|---|---|
+| Nombre de tentatives | 1 | illimité |
+| Délai avant une nouvelle tentative | — | **12 heures** (`delay1` et `delay2`) — d'abord 24 h, ramené à 12 h le même jour |
+| Note retenue | la plus haute | la plus haute |
+| Relecture après la tentative | note seule ; corrigé après fermeture | **note** immédiate ; **corrigé complet** (réponses justes et fausses, bonnes réponses, commentaires) à partir de « plus tard », soit environ 2 minutes après la remise |
+| Ordre des questions et des réponses | aléatoire | **nouvel ordre tiré au hasard à chaque tentative** |
+| Nouvelle tentative | — | repart d'une copie vierge |
+| Durée d'une tentative | sans limite | **1 h 30**, remise automatique à la fin du temps |
+
+Appliqué par `lot8-contenu-module.php` (étape « 3 bis »), sur les épreuves à créer comme sur
+celles déjà posées ; consignes aux apprenants mises à jour dans `structure.json` et
+`cas-situation.html`.
+
+Vérifié sur la tentative réelle passée par l'utilisatrice avec `apprenant.test` (6,96/10) : la
+page de l'épreuve annonce « Vous pourrez effectuer une nouvelle tentative après le mercredi
+14 octobre 2026, 14:17 » (délai de 24 h alors en vigueur), et la relecture montre pour chaque question les réponses cochées
+justes et fausses, les commentaires et les réponses correctes.
+
+**Relecture différée.** Demande initiale : corrigé visible 2 heures après la tentative. Moodle ne
+connaît que trois moments — « juste après » (les 2 minutes qui suivent la remise, durée fixée dans
+son code : `quiz_attempt::IMMEDIATELY_AFTER_PERIOD = 2 * MINSECS`), « plus tard, tant que
+l'épreuve est ouverte » et « après la fermeture ». Retenu le 13/10/2026 : corrigé à partir de
+« plus tard ». Modifier la constante a été écarté (perdu à chaque mise à jour, appliqué à tous les
+quiz, hors version standard 4.5 LTS). Vérifié avec une tentative réelle : juste après la remise,
+la note s'affiche sans corrigé ; 2 min 15 s plus tard, le corrigé apparaît.
+
+**Limites** : Moodle applique le délai après **chaque** tentative, réussie ou non — il ne sait
+pas réserver la nouvelle tentative à un échec. Ce n'est pas gênant, puisque la meilleure note est
+retenue. Avec des tentatives illimitées et le corrigé complet, un apprenant peut retenir les
+réponses des 20 questions d'une tentative à l'autre : le mélange de l'ordre ne change pas les
+questions elles-mêmes. Une banque plus large, dont chaque tentative tire une partie au hasard,
+réglerait ce point.
+
+### Défaut : le QCM seul validait le module (corrigé le 13/10/2026)
+
+Relevé dans les journaux après la tentative de l'utilisatrice : avec **6,96/10 au QCM et sans
+avoir passé l'étude de cas**, `apprenant.test` avait une note de module de **13,92/20**, le
+module achevé, l'attestation délivrée et le badge attribué.
+
+Cause : Moodle agrège par défaut « seulement les notes non vides ». L'étude de cas, pas encore
+passée, était **ignorée** au lieu de compter pour zéro ; la moyenne pondérée ne portait que sur le
+QCM (69,58 %), ramenée sur 20. Le catalogue exige pourtant les deux parties.
+
+Corrigé : `aggregateonlygraded` = 0 sur la catégorie de notes des 31 cours
+(`lot7-certification-cours.php`) et comme défaut du site, `grade_aggregateonlygraded` = 0
+(`lot3-reglages-activites-evaluation.php`). Vérifié : la note de module de `apprenant.test`
+retombe à 6,96/20, sous le seuil.
+
+Ce qui avait été délivré à tort avant la correction — achèvement de M01, attestation, badge —
+**n'est pas retiré automatiquement** par Moodle.
+
 ### Ce qui reste à faire au lot 8
 
 - **26 modules sur 27 n'ont aucun contenu** ; les 4 modules de formation de formateurs non plus.
