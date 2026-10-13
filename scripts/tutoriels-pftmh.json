@@ -1,0 +1,112 @@
+[
+  {
+    "code": "T-P01",
+    "titre": "Déballage et installation de l'appareil d'échographie",
+    "equipement": "Échographe DC-80 / MINDRAY",
+    "contenus": "Réception, déballage, installation mécanique, mise en service initiale, vérification fonctionnelle",
+    "statut": "produit",
+    "module": "M09",
+    "theme": 1,
+    "rattachement": "propose"
+  },
+  {
+    "code": "T-P02",
+    "titre": "Installation du logiciel de l'appareil d'échographie",
+    "equipement": "Échographe DC-80 / MINDRAY",
+    "contenus": "Installation et paramétrage du logiciel système, configuration des profils utilisateurs, tests de démarrage",
+    "statut": "produit",
+    "module": "M15",
+    "theme": 1,
+    "rattachement": "propose"
+  },
+  {
+    "code": "T-P03",
+    "titre": "Introduction au compresseur d'air médical",
+    "equipement": "Compresseur C3 / MINDRAY",
+    "contenus": "Principes physiques, composants, installation, maintenance préventive, pannes courantes",
+    "statut": "produit",
+    "module": "M12",
+    "theme": 1,
+    "rattachement": "a_confirmer"
+  },
+  {
+    "code": "T-P04",
+    "titre": "Ventilateur de réanimation — prise en main et maintenance",
+    "equipement": "Ventilateur E3 / E5 / MINDRAY",
+    "contenus": "Principes de ventilation, installation, circuits pneumatiques, réglages, alarmes, désinfection, maintenance",
+    "statut": "produit",
+    "module": "M25",
+    "theme": 1,
+    "rattachement": "a_confirmer"
+  },
+  {
+    "code": "T-P05",
+    "titre": "Introduction à l'anesthésie — appareil et maintenance",
+    "equipement": "Station d'anesthésie / MINDRAY",
+    "contenus": "Principes de l'anesthésie, circuit gazeux, composants, paramétrage, maintenance préventive et curative",
+    "statut": "produit",
+    "module": "M23",
+    "theme": 1,
+    "rattachement": "propose"
+  },
+  {
+    "code": "T-P06",
+    "titre": "Circuit pneumatique de la série WATO",
+    "equipement": "Station d'anesthésie WATO / MINDRAY",
+    "contenus": "Schéma fluidique complet, composants du circuit pneumatique, réglage des pressions, diagnostic de fuite",
+    "statut": "produit",
+    "module": "M23",
+    "theme": 2,
+    "rattachement": "propose"
+  },
+  {
+    "code": "T-P07",
+    "titre": "Installation d'un appareil de radiographie",
+    "equipement": "Table de radiographie numérique",
+    "contenus": "Déballage, installation mécanique, connexion électrique, calibration, tests de conformité radioprotection",
+    "statut": "produit",
+    "module": "M09",
+    "theme": 2,
+    "rattachement": "propose"
+  },
+  {
+    "code": "T-P08",
+    "titre": "Management de projet d'installation — table de radiographie numérique",
+    "equipement": "Table de radiographie numérique",
+    "contenus": "Planification de l'installation, coordination des intervenants, checklist de réception, documentation de mise en service",
+    "statut": "produit",
+    "module": "M21",
+    "theme": 1,
+    "rattachement": "a_confirmer"
+  },
+  {
+    "code": "T-N01",
+    "titre": "Maintenance préventive de l'aspirateur chirurgical",
+    "equipement": "Aspirateur chirurgical (districts)",
+    "contenus": "Démontage, nettoyage du circuit, contrôle des joints, calibrage de la dépression, remise en service, fiche de maintenance",
+    "statut": "a_produire",
+    "module": "M23",
+    "theme": 3,
+    "rattachement": "propose"
+  },
+  {
+    "code": "T-N02",
+    "titre": "Maintenance et calibrage du bistouri électrique",
+    "equipement": "Bistouri électrique (districts)",
+    "contenus": "Tests fonctionnels, calibrage de la puissance de coupe et de coagulation, sécurité électrique, vérification des électrodes, traçabilité",
+    "statut": "a_produire",
+    "module": "M23",
+    "theme": 4,
+    "rattachement": "propose"
+  },
+  {
+    "code": "T-N03",
+    "titre": "Utilisation et maintenance courante de l'automate d'hématologie",
+    "equipement": "Automate d'hématologie (districts)",
+    "contenus": "Calibrations, contrôles qualité, gestion des réactifs, dépannage de premier niveau, nettoyage des circuits fluidiques",
+    "statut": "a_produire",
+    "module": "M24",
+    "theme": 1,
+    "rattachement": "propose"
+  }
+]

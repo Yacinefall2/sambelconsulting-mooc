@@ -1,0 +1,1359 @@
+[
+  {
+    "code": "M01",
+    "titre": "Santé et Sécurité",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M01-001",
+        "titre": "Introduction à la sécurité hospitalière",
+        "duree": 6,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M01-002",
+        "titre": "Risques biologiques, chimiques et électriques",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M01-003",
+        "titre": "Équipements de protection individuelle (EPI)",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M01-004",
+        "titre": "Procédures urgences et premiers secours",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M01-005",
+        "titre": "Réglementation et normes sécurité en vigueur",
+        "duree": 2,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "QCM théorique (50 %) et étude de cas pratique (50 %)."
+  },
+  {
+    "code": "M02",
+    "titre": "Communication en Milieu de Travail",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 12,
+    "duree_themes": 12,
+    "themes": [
+      {
+        "code": "M02-001",
+        "titre": "Communication verbale et non verbale",
+        "duree": 3,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M02-002",
+        "titre": "Rédaction de rapports et comptes rendus",
+        "duree": 3,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M02-003",
+        "titre": "Outils numériques de communication",
+        "duree": 3,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M02-004",
+        "titre": "Gestion des conflits et relation client",
+        "duree": 3,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "mise en situation professionnelle (50 %) et épreuve écrite de rédaction de rapports (50 %)."
+  },
+  {
+    "code": "M03",
+    "titre": "Composants Électriques",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 16,
+    "duree_themes": 16,
+    "themes": [
+      {
+        "code": "M03-001",
+        "titre": "Matériaux conducteurs, isolants et semi-conducteurs",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M03-002",
+        "titre": "Câblage, connecteurs et raccordements",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M03-003",
+        "titre": "Capteurs et actionneurs électriques",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M03-004",
+        "titre": "Lecture de schémas électriques",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés en atelier ou sur équipement (gestes techniques et sécurité)."
+  },
+  {
+    "code": "M04",
+    "titre": "Composants Électroniques",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 16,
+    "duree_themes": 16,
+    "themes": [
+      {
+        "code": "M04-001",
+        "titre": "Composants passifs : résistances, condensateurs",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M04-002",
+        "titre": "Composants actifs : diodes, transistors",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M04-003",
+        "titre": "Circuits intégrés et microprocesseurs",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M04-004",
+        "titre": "Lecture de schémas électroniques",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés de manipulation et de diagnostic (60 %) et QCM (40 %)."
+  },
+  {
+    "code": "M05",
+    "titre": "Lois d'Électricité et Magnétisme",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M05-001",
+        "titre": "Lois fondamentales : Ohm, Kirchhoff, Joule",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M05-002",
+        "titre": "Circuits courant continu (DC)",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M05-003",
+        "titre": "Circuits courant alternatif (AC)",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M05-004",
+        "titre": "Magnétisme et induction électromagnétique",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M05-005",
+        "titre": "Circuits triphasés en milieu hospitalier",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "épreuve écrite (40 %) et TP sur circuits et mesures (60 %)."
+  },
+  {
+    "code": "M06",
+    "titre": "Électricité Hospitalière",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M06-001",
+        "titre": "Architecture des réseaux électriques hospitaliers",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M06-002",
+        "titre": "Systèmes de protection et disjoncteurs",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M06-003",
+        "titre": "Habilitation électrique et consignation",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M06-004",
+        "titre": "Schémas de liaison à la terre (SLT)",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M06-005",
+        "titre": "Groupe électrogène et onduleur hospitalier",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP sur les installations électriques hospitalières (60 %) et étude de cas de diagnostic d'un défaut réseau (40 %)."
+  },
+  {
+    "code": "M07",
+    "titre": "Maintenance Informatique",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 16,
+    "duree_themes": 16,
+    "themes": [
+      {
+        "code": "M07-001",
+        "titre": "Architecture matérielle des ordinateurs",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M07-002",
+        "titre": "Systèmes d'exploitation et logiciels médicaux",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M07-003",
+        "titre": "Réseaux informatiques hospitaliers",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M07-004",
+        "titre": "Diagnostic et dépannage des pannes",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés en atelier ou sur équipement."
+  },
+  {
+    "code": "M08",
+    "titre": "Installation des Petits Appareils",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M08-001",
+        "titre": "Lecture et interprétation des plans",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M08-002",
+        "titre": "Coffrets et tableaux de distribution",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M08-003",
+        "titre": "Raccordements électriques et câblage",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M08-004",
+        "titre": "Contrôle, essai et mise en service",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M08-005",
+        "titre": "Documentation technique et rapport",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés."
+  },
+  {
+    "code": "M09",
+    "titre": "Installation des Gros Appareils",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M09-001",
+        "titre": "Préparation du site et logistique",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M09-002",
+        "titre": "Procédures d'installation groupe électrogène",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M09-003",
+        "titre": "Premier démarrage et paramétrage",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M09-004",
+        "titre": "Maintenance préventive programmée",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M09-005",
+        "titre": "Dépannage et procédures d'urgence",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés."
+  },
+  {
+    "code": "M17",
+    "titre": "Gestion de la Maintenance Hospitalière",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": null,
+    "duree_themes": 30,
+    "themes": [
+      {
+        "code": "M17-001",
+        "titre": "Introduction à la gestion hospitalière",
+        "duree": 6,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M17-001",
+        "titre": "Concepts de maintenance & planification préventive/corrective",
+        "duree": 8,
+        "lieu": "theorie",
+        "code_douteux": true
+      },
+      {
+        "code": "M17-002",
+        "titre": "GMAO – outils et logiciels de gestion de la maintenance",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M17-003",
+        "titre": "Protocoles de sécurité & audits de maintenance / évaluation des risques",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M17-004",
+        "titre": "Organisation du service technique, gestion des contrats & procédures d'acquisition",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M17-005",
+        "titre": "Gestion des stocks, responsabilités du chef de service & étude de cas",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "étude de cas notée sur la gestion d'un service de maintenance."
+  },
+  {
+    "code": "M18",
+    "titre": "Propriétés Physiques du Corps Humain",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 16,
+    "duree_themes": 16,
+    "themes": [
+      {
+        "code": "M18-001",
+        "titre": "Systèmes cardiovasculaire et respiratoire",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M18-002",
+        "titre": "Système nerveux et signaux bioélectriques",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M18-003",
+        "titre": "Paramètres vitaux : mesure et signification",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M18-004",
+        "titre": "Interactions corps humain / équipements",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "QCM (50 %) et TP sur l'interaction équipement/patient (50 %). Les TP sont prévus alors que tous les thèmes sont en phase théorique."
+  },
+  {
+    "code": "M20",
+    "titre": "Prévention et Contrôle des Infections",
+    "bloc": "1",
+    "bloc_nom": "Sécurité et fondamentaux",
+    "duree_fiche": 16,
+    "duree_themes": 16,
+    "themes": [
+      {
+        "code": "M20-001",
+        "titre": "Chaînes et modes de transmission des infections",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M20-002",
+        "titre": "Précautions standard et complémentaires",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M20-003",
+        "titre": "Décontamination et désinfection des équipements",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M20-004",
+        "titre": "Gestion des déchets biomédicaux",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "QCM (50 %) et étude de cas (50 %)."
+  },
+  {
+    "code": "M10",
+    "titre": "Installations Solaires",
+    "bloc": "2",
+    "bloc_nom": "Techniques électriques",
+    "duree_fiche": 24,
+    "duree_themes": 24,
+    "themes": [
+      {
+        "code": "M10-001",
+        "titre": "Principes de l'énergie photovoltaïque",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M10-002",
+        "titre": "Dimensionnement d'une installation solaire",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M10-003",
+        "titre": "Installation panneaux et onduleurs",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M10-004",
+        "titre": "Pompage solaire et réfrigération",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M10-005",
+        "titre": "Maintenance et entretien des systèmes",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP d'installation (50 %) et exercice de dimensionnement photovoltaïque (50 %)."
+  },
+  {
+    "code": "M11",
+    "titre": "Entretien des Petits Appareils",
+    "bloc": "2",
+    "bloc_nom": "Techniques électriques",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M11-001",
+        "titre": "Plans de maintenance préventive",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M11-002",
+        "titre": "Nettoyage, lubrification et vérifications",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M11-003",
+        "titre": "Remplacement des pièces d'usure",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M11-004",
+        "titre": "Étalonnage et contrôle métrologique",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M11-005",
+        "titre": "Rapport d'entretien et suivi GMAO",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés."
+  },
+  {
+    "code": "M12",
+    "titre": "Entretien des Gros Appareils",
+    "bloc": "2",
+    "bloc_nom": "Techniques électriques",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M12-001",
+        "titre": "Planification des arrêts de maintenance",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M12-002",
+        "titre": "Démontage, inspection et contrôle",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M12-003",
+        "titre": "Lubrification et remplacement de pièces",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M12-004",
+        "titre": "Remontage, réglage et essais",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M12-005",
+        "titre": "Documentation et rapport de maintenance",
+        "duree": 2,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés."
+  },
+  {
+    "code": "M13",
+    "titre": "Réparation des Petits Appareils",
+    "bloc": "2",
+    "bloc_nom": "Techniques électriques",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M13-001",
+        "titre": "Méthodes de diagnostic des pannes",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M13-002",
+        "titre": "Réparation des circuits électroniques",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M13-003",
+        "titre": "Remplacement de composants et sous-ensembles",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M13-004",
+        "titre": "Tests fonctionnels post-réparation",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M13-005",
+        "titre": "Gestion des pièces de rechange",
+        "duree": 2,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés."
+  },
+  {
+    "code": "M14",
+    "titre": "Réparation des Gros Appareils",
+    "bloc": "2",
+    "bloc_nom": "Techniques électriques",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M14-001",
+        "titre": "Analyse et localisation de panne",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M14-002",
+        "titre": "Techniques de réparation mécanique",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M14-003",
+        "titre": "Réparation électrique et électronique",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M14-004",
+        "titre": "Vérification d'isolement et continuité",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M14-005",
+        "titre": "Essais et validation après réparation",
+        "duree": 2,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés."
+  },
+  {
+    "code": "M15",
+    "titre": "Programmation des Appareils",
+    "bloc": "2",
+    "bloc_nom": "Techniques électriques",
+    "duree_fiche": 16,
+    "duree_themes": 16,
+    "themes": [
+      {
+        "code": "M15-001",
+        "titre": "Interface utilisateur des appareils médicaux",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M15-002",
+        "titre": "Saisie et validation des codes de paramétrage",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M15-003",
+        "titre": "Mise à jour des logiciels embarqués",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M15-004",
+        "titre": "Tests et validation de la programmation",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "projet individuel de paramétrage (60 %) et TP de test et de validation (40 %)."
+  },
+  {
+    "code": "M16",
+    "titre": "Essai et Mesures",
+    "bloc": "2",
+    "bloc_nom": "Techniques électriques",
+    "duree_fiche": 16,
+    "duree_themes": 16,
+    "themes": [
+      {
+        "code": "M16-001",
+        "titre": "Instruments de mesure : multimètre, oscilloscope",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M16-002",
+        "titre": "Mesures électriques fondamentales",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M16-003",
+        "titre": "Test des composants électroniques",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M16-004",
+        "titre": "Analyse et interprétation des résultats",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP de mesure et d'essai (60 %) et rapport technique noté (40 %)."
+  },
+  {
+    "code": "M19",
+    "titre": "Approche 5S, Organisation des Espaces de Travail",
+    "bloc": "2",
+    "bloc_nom": "Techniques électriques",
+    "duree_fiche": 12,
+    "duree_themes": 12,
+    "themes": [
+      {
+        "code": "5S-001",
+        "titre": "Seiri (Trier), Éliminer l'inutile de l'espace de travail",
+        "duree": 2,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "5S-002",
+        "titre": "Seiton (Ranger), Organiser et rendre accessibles les outils & équipements",
+        "duree": 2,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "5S-003",
+        "titre": "Seiso (Nettoyer), Maintenir la propreté et la sécurité de l'atelier",
+        "duree": 2,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "5S-004",
+        "titre": "Seiketsu (Standardiser), Formaliser les bonnes pratiques avec guides visuels",
+        "duree": 2,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "5S-005",
+        "titre": "Shitsuke (Discipline), Pérenniser les acquis & audit terrain 5S en structure réelle",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "diagnostic 5S noté d'un espace réel (60 %) et plan d'action correctif (40 %)."
+  },
+  {
+    "code": "M21",
+    "titre": "Management des Équipements Médicaux",
+    "bloc": "3",
+    "bloc_nom": "Spécialités biomédicales",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M21-001",
+        "titre": "Politique nationale de gestion des équipements",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M21-002",
+        "titre": "Planification des acquisitions",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M21-003",
+        "titre": "Réception, installation et mise en service",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M21-004",
+        "titre": "Matériovigilance et signalement",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M21-005",
+        "titre": "Mise hors service et recyclage",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "projet sur le pilotage du cycle de vie d'un équipement (60 %) et exercice pratique sur logiciel de GMAO (40 %)."
+  },
+  {
+    "code": "M22",
+    "titre": "Équipements d'Imagerie Médicale",
+    "bloc": "3",
+    "bloc_nom": "Spécialités biomédicales",
+    "duree_fiche": 24,
+    "duree_themes": 24,
+    "themes": [
+      {
+        "code": "M22-001",
+        "titre": "Principes physiques de l'échographie",
+        "duree": 6,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M22-002",
+        "titre": "Maintenance de l'échographe",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M22-003",
+        "titre": "Radiologie numérique : principes et sécurité",
+        "duree": 6,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M22-004",
+        "titre": "Maintenance des appareils de radiologie",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés (40 %) et maintenance simulée sur un équipement représentatif (60 %)."
+  },
+  {
+    "code": "M23",
+    "titre": "Appareils du Bloc Opératoire",
+    "bloc": "3",
+    "bloc_nom": "Spécialités biomédicales",
+    "duree_fiche": 24,
+    "duree_themes": 24,
+    "themes": [
+      {
+        "code": "M23-001",
+        "titre": "Table d'opération : maintenance et réglages",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M23-002",
+        "titre": "Appareil d'anesthésie : contrôle et entretien",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M23-003",
+        "titre": "Bistouri électrique et aspiration chirurgicale",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M23-004",
+        "titre": "Éclairage scialytique : maintenance",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés (40 %) et maintenance simulée (60 %)."
+  },
+  {
+    "code": "M24",
+    "titre": "Maintenance des Équipements de Laboratoire",
+    "bloc": "3",
+    "bloc_nom": "Spécialités biomédicales",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M24-001",
+        "titre": "Introduction aux équipements de laboratoire : types, rôles et fonctions (analyseurs biochimiques, hématologiques, microscopes, centrifugeuses)",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M24-002",
+        "titre": "Maintenance préventive & sécurité – gestion des risques liés aux équipements de laboratoire",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M24-003",
+        "titre": "Entretien des analyseurs biochimiques et des équipements d'hématologie",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M24-004",
+        "titre": "Maintenance des microscopes et autres équipements optiques",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M24-005",
+        "titre": "Calibration des équipements, études de cas sur pannes courantes & maintenance sur équipements réels",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés."
+  },
+  {
+    "code": "M25",
+    "titre": "Appareils de Surveillance Médicale",
+    "bloc": "3",
+    "bloc_nom": "Spécialités biomédicales",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M25-001",
+        "titre": "Moniteur multiparamétrique : principes et entretien",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M25-002",
+        "titre": "Oxymètre de pouls : calibration et maintenance",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M25-003",
+        "titre": "Électrocardiographe (ECG) : maintenance",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "M25-004",
+        "titre": "Alarmes et connectivité : vérification",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M25-005",
+        "titre": "Tests de sécurité électrique sur patients",
+        "duree": 2,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "TP notés."
+  },
+  {
+    "code": "M26",
+    "titre": "Référentiel Technique",
+    "bloc": "3",
+    "bloc_nom": "Spécialités biomédicales",
+    "duree_fiche": 16,
+    "duree_themes": 16,
+    "themes": [
+      {
+        "code": "M26-001",
+        "titre": "Standards de performance des équipements",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M26-002",
+        "titre": "Indicateurs clés de maintenance (KPIs)",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M26-003",
+        "titre": "Évaluation technique des établissements",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M26-004",
+        "titre": "Rédaction de rapports standardisés",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "étude documentaire notée sur les référentiels normatifs et réglementaires.",
+    "titre_catalogue": "Référenciel Technique"
+  },
+  {
+    "code": "M27",
+    "titre": "Introduction à la GMAO",
+    "bloc": "3",
+    "bloc_nom": "Spécialités biomédicales",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "M27-001",
+        "titre": "Interface et navigation GMAO",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M27-002",
+        "titre": "Gestion des inventaires d'équipements",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M27-003",
+        "titre": "Plans de maintenance préventive",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M27-004",
+        "titre": "Enregistrement des interventions correctives",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "M27-005",
+        "titre": "Tableaux de bord et reporting",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "projet individuel noté de paramétrage complet d'un logiciel de GMAO."
+  },
+  {
+    "code": "MFF1",
+    "titre": "Fondements de la Pédagogie pour Adultes, Andragogie",
+    "bloc": "MFF",
+    "bloc_nom": "Formation de formateurs",
+    "duree_fiche": 30,
+    "duree_themes": 30,
+    "themes": [
+      {
+        "code": "FF01-001",
+        "titre": "Définition et 6 principes fondamentaux de l'andragogie – Malcolm Knowles",
+        "duree": 6,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF01-002",
+        "titre": "Styles d'apprentissage, motivation des adultes et différences pédagogie / andragogie",
+        "duree": 6,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF01-003",
+        "titre": "Techniques d'animation participative, gestion de groupe et jeux de rôle",
+        "duree": 6,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF01-004",
+        "titre": "Définition d'objectifs pédagogiques SMART et élaboration de fiches pédagogiques",
+        "duree": 6,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF01-005",
+        "titre": "Micro-enseignements, simulation de cours et feedback constructif",
+        "duree": 6,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "conception notée d'une fiche pédagogique (objectifs SMART, déroulement, critères)."
+  },
+  {
+    "code": "MFF2",
+    "titre": "Maintenance Hospitalière Technique, Approfondissement",
+    "bloc": "MFF",
+    "bloc_nom": "Formation de formateurs",
+    "duree_fiche": 60,
+    "duree_themes": 60,
+    "themes": [
+      {
+        "code": "FF02-001",
+        "titre": "Moniteurs multiparamétriques – fonctionnement, maintenance préventive & corrective",
+        "duree": 12,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF02-002",
+        "titre": "Autoclaves – principes de stérilisation, entretien et dépannage",
+        "duree": 12,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF02-003",
+        "titre": "Concentrateurs d'oxygène – maintenance préventive et diagnostic des pannes fréquentes",
+        "duree": 12,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "FF02-004",
+        "titre": "Électrocardiographes (ECG) – entretien, calibration et réparation",
+        "duree": 12,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "FF02-005",
+        "titre": "Gestion des pièces de rechange, stocks et rapports de maintenance biomédicale",
+        "duree": 12,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "étude de cas technique (diagnostic et réparation), avec exigence de transmissibilité pédagogique. Ressources citées : HUMATEM et ECRI Institute."
+  },
+  {
+    "code": "MFF3",
+    "titre": "Méthodes d'Enseignement Technique",
+    "bloc": "MFF",
+    "bloc_nom": "Formation de formateurs",
+    "duree_fiche": 40,
+    "duree_themes": 40,
+    "themes": [
+      {
+        "code": "FF03-001",
+        "titre": "Démonstration technique – méthode « voir-faire-refaire » en atelier biomédical",
+        "duree": 8,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF03-002",
+        "titre": "Apprentissage par Problèmes (APP) – conception et animation de cas de pannes simulées",
+        "duree": 8,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF03-003",
+        "titre": "Organisation et gestion des ateliers techniques de maintenance hospitalière",
+        "duree": 8,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF03-004",
+        "titre": "Simulation de cours techniques et encadrement d'ateliers pratiques",
+        "duree": 8,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "FF03-005",
+        "titre": "Élaboration de supports pédagogiques numériques adaptés au contexte des FOSA",
+        "duree": 8,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "micro-enseignement noté devant les pairs, avec grille d'observation."
+  },
+  {
+    "code": "MFF4",
+    "titre": "Évaluation des Apprentissages",
+    "bloc": "MFF",
+    "bloc_nom": "Formation de formateurs",
+    "duree_fiche": 20,
+    "duree_themes": 20,
+    "themes": [
+      {
+        "code": "FF04-001",
+        "titre": "Évaluation formative – feedback continu et ajustement pédagogique en cours de formation",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF04-002",
+        "titre": "Évaluation sommative – élaboration de QCM et tests pratiques de compétences",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF04-003",
+        "titre": "Grilles d'évaluation pratique – critères, notation et observation des gestes techniques",
+        "duree": 4,
+        "lieu": "theorie",
+        "code_douteux": false
+      },
+      {
+        "code": "FF04-004",
+        "titre": "Feedback constructif – communication des résultats et motivation des apprenants",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      },
+      {
+        "code": "FF04-005",
+        "titre": "Auto-évaluation, évaluation par les pairs et amélioration continue des formations",
+        "duree": 4,
+        "lieu": "pratique",
+        "code_douteux": false
+      }
+    ],
+    "evaluation": "conception notée d'une grille d'évaluation (critères, barème, feedback)."
+  }
+]

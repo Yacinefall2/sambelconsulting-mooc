@@ -1,0 +1,313 @@
+[
+  {
+    "code": "HUM-V01",
+    "titre": "Maintenance préventive du module ECG d'un moniteur multiparamétrique (vidéo)",
+    "url": "https://youtube.com/watch?v=GWvW3G34U6w",
+    "type": "Vidéo",
+    "equipement": "Moniteur multiparamétrique",
+    "modules": [
+      "M25"
+    ],
+    "rattachement": "propose"
+  },
+  {
+    "code": "HUM-V02",
+    "titre": "Maintenance préventive du module SpO2 d'un moniteur multiparamétrique (vidéo)",
+    "url": "https://youtube.com/watch?v=6-22noEJNcM",
+    "type": "Vidéo",
+    "equipement": "Moniteur multiparamétrique",
+    "modules": [
+      "M25"
+    ],
+    "rattachement": "propose"
+  },
+  {
+    "code": "HUM-V03",
+    "titre": "Maintenance préventive du module PNI d'un moniteur multiparamétrique (vidéo)",
+    "url": "https://youtube.com/watch?v=fpi5BNpxJ34",
+    "type": "Vidéo",
+    "equipement": "Moniteur multiparamétrique",
+    "modules": [
+      "M25"
+    ],
+    "rattachement": "propose"
+  },
+  {
+    "code": "HUM-F01",
+    "titre": "Fiche technique — bistouri électrique",
+    "url": "https://humatem.org/telecharger_fiche_info/26",
+    "type": "Fiche PDF",
+    "equipement": "Bistouri électrique",
+    "modules": [
+      "M23"
+    ],
+    "rattachement": "propose"
+  },
+  {
+    "code": "HUM-F02",
+    "titre": "Fiche technique — autoclave et stérilisateur vapeur",
+    "url": "https://humatem.org/telecharger_fiche_info/28",
+    "type": "Fiche PDF",
+    "equipement": "Autoclave",
+    "modules": [
+      "M23",
+      "M24"
+    ],
+    "rattachement": "propose"
+  },
+  {
+    "code": "HUM-F03",
+    "titre": "Fiche technique — stérilisateur à chaleur sèche (Poupinel)",
+    "url": "https://humatem.org/telecharger_fiche_info/53",
+    "type": "Fiche PDF",
+    "equipement": "Poupinel",
+    "modules": [
+      "M23",
+      "M24"
+    ],
+    "rattachement": "propose"
+  },
+  {
+    "code": "HUM-F04",
+    "titre": "Fiche technique — centrifugeuse de laboratoire",
+    "url": "https://humatem.org/telecharger_fiche_info/73",
+    "type": "Fiche PDF",
+    "equipement": "Centrifugeuse",
+    "modules": [
+      "M24"
+    ],
+    "rattachement": "propose",
+    "remarque": "Le catalogue donne la même adresse que HUM-F05 : elle ouvre la fiche du moniteur, pas celle de la centrifugeuse. Adresse à corriger par Sambel."
+  },
+  {
+    "code": "HUM-F05",
+    "titre": "Fiche technique — moniteur multiparamétrique",
+    "url": "https://humatem.org/telecharger_fiche_info/73",
+    "type": "Fiche PDF",
+    "equipement": "Moniteur multiparamétrique",
+    "modules": [
+      "M25"
+    ],
+    "rattachement": "propose"
+  },
+  {
+    "code": "HUM-G01",
+    "titre": "Réalisation d'un testeur alternatif de bistouri électrique (guide)",
+    "url": "https://www.humatem.org/centre_de_ressource/Tutoriels%20vid%C3%A9o%20de%20maintenance",
+    "type": "Guide PDF",
+    "equipement": "Bistouri électrique",
+    "modules": [
+      "M23"
+    ],
+    "rattachement": "propose",
+    "remarque": "Le catalogue ne donnait pas d'adresse : page des tutoriels et procedures alternatives HUMATEM."
+  },
+  {
+    "code": "HUM-G02",
+    "titre": "Guide en 5 étapes — matériel médical de solidarité",
+    "url": "https://www.humatem.org/a_telecharger/outils_methodologiques/Guide-5-etapes-2012-internet.pdf",
+    "type": "Guide PDF",
+    "equipement": "Gestion des équipements biomédicaux",
+    "modules": [
+      "M21"
+    ],
+    "rattachement": "propose",
+    "remarque": "Adresse du guide retrouvee sur le portail HUMATEM."
+  },
+  {
+    "code": "HUM-C01",
+    "titre": "Centre de ressources vidéo de maintenance HUMATEM",
+    "url": "https://www.humatem.org/centre_de_ressource/Tutoriels%20vid%C3%A9o%20de%20maintenance",
+    "type": "Portail",
+    "equipement": "Tous équipements",
+    "modules": [
+      "M11",
+      "M12",
+      "M13",
+      "M14"
+    ],
+    "rattachement": "propose",
+    "remarque": "Page precise du centre de ressources video, au lieu de la racine du site."
+  },
+  {
+    "code": "HUM-E01",
+    "titre": "Étude sur les contraintes de gestion des équipements en Afrique",
+    "url": "https://www.humatem.org/centre_de_ressource/Base%20documentaire",
+    "type": "Rapport PDF",
+    "equipement": "Gestion biomédicale",
+    "modules": [
+      "M21"
+    ],
+    "rattachement": "propose",
+    "remarque": "L'adresse du catalogue ne repond plus : base documentaire HUMATEM."
+  },
+  {
+    "code": "HUM-G03",
+    "titre": "Guide de mise en place de la maintenance préventive",
+    "url": "https://www.humatem.org/telecharger_document_base_documentaire/208",
+    "type": "Guide PDF",
+    "equipement": "Système de maintenance",
+    "modules": [
+      "M11",
+      "M12",
+      "M17"
+    ],
+    "rattachement": "propose",
+    "remarque": "L'adresse du catalogue ne repond plus : cours ISTIA sur la mise en place de la maintenance preventive (FR)."
+  },
+  {
+    "code": "OMS-V01",
+    "titre": "Formation aux équipements respiratoires (COVID-19) — OpenWHO",
+    "url": "https://openwho.org/courses/equipement-respiratoire",
+    "type": "MOOC",
+    "equipement": "Concentrateurs O2, ventilateurs, moniteurs, CPAP, oxymètres",
+    "modules": [
+      "M23",
+      "M25"
+    ],
+    "rattachement": "propose",
+    "remarque": "La page existe (verifiee par recherche) mais refuse les appels automatiques : a ouvrir dans un navigateur."
+  },
+  {
+    "code": "OMS-V02",
+    "titre": "Webinaire de l'OMS sur les systèmes d'oxygénothérapie",
+    "url": "",
+    "type": "Vidéo",
+    "equipement": "Oxygénothérapie",
+    "modules": [
+      "M23"
+    ],
+    "rattachement": "propose",
+    "remarque": "Le catalogue ne donne qu'un libellé, sans adresse."
+  },
+  {
+    "code": "OMS-M01",
+    "titre": "Plateforme OpenWHO — catalogue complet des cours",
+    "url": "https://openwho.org",
+    "type": "Portail",
+    "equipement": "Multi-équipements",
+    "modules": [
+      "M20",
+      "M21"
+    ],
+    "rattachement": "propose"
+  },
+  {
+    "code": "OMS-M02",
+    "titre": "Formations de l'OMS sur la gestion et l'usage des dispositifs médicaux",
+    "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+    "type": "Catalogue",
+    "equipement": "Ensemble des dispositifs médicaux",
+    "modules": [
+      "M21",
+      "M26"
+    ],
+    "rattachement": "propose",
+    "remarque": "Le catalogue ne donne qu'un libellé ; adresse de la page « dispositifs médicaux » de l'OMS."
+  },
+  {
+    "code": "OMS-M03",
+    "titre": "Ressources régionales de l'OMS Afrique (OMS-AFRO)",
+    "url": "https://www.afro.who.int/fr/publications",
+    "type": "Manuels",
+    "equipement": "Équipements en contexte africain",
+    "modules": [
+      "M21"
+    ],
+    "rattachement": "propose"
+  },
+  {
+    "code": "OMS-G01",
+    "titre": "Stratégie régionale des ressources humaines pour la santé 2022-2030 (OMS AFRO)",
+    "url": "",
+    "type": "Document",
+    "equipement": "Renforcement des capacités",
+    "modules": [
+      "M17"
+    ],
+    "rattachement": "propose",
+    "remarque": "Le catalogue ne donne qu'un libellé, sans adresse."
+  },
+  {
+    "code": "EXT-01",
+    "titre": "edX / TU Delft — Biomedical Equipment: Repair, Maintenance & Healthcare Technology Management",
+    "url": "https://www.edx.org/certificates/professional-certificate/delftx-biomedical-equipment-repair-maintenance-and-healthcare-technology-management",
+    "type": "MOOC",
+    "equipement": "Spécialités biomédicales",
+    "modules": [
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27"
+    ],
+    "rattachement": "catalogue"
+  },
+  {
+    "code": "EXT-02",
+    "titre": "ECRI Institute — guides techniques et alertes de sécurité",
+    "url": "https://www.ecri.org",
+    "type": "Documents",
+    "equipement": "Technologies de santé",
+    "modules": [
+      "M14",
+      "M21",
+      "M26",
+      "M27"
+    ],
+    "rattachement": "catalogue"
+  },
+  {
+    "code": "EXT-03",
+    "titre": "PAHO / VCPH — Introduction to Biomedical Technology",
+    "url": "https://campus.paho.org",
+    "type": "MOOC",
+    "equipement": "Technologie biomédicale",
+    "modules": [
+      "M18",
+      "M21"
+    ],
+    "rattachement": "catalogue"
+  },
+  {
+    "code": "EXT-04",
+    "titre": "MIT OpenCourseWare — Biomedical Engineering",
+    "url": "https://ocw.mit.edu",
+    "type": "Cours",
+    "equipement": "Ingénierie biomédicale",
+    "modules": [
+      "M18",
+      "M21",
+      "M27"
+    ],
+    "rattachement": "catalogue"
+  },
+  {
+    "code": "EXT-05",
+    "titre": "Modules MS/HP 2024-2028 — 31 modules du référentiel national (document interne DIES / CPDAS)",
+    "url": "",
+    "type": "PDF interne",
+    "equipement": "Référentiel national",
+    "modules": [],
+    "rattachement": "catalogue",
+    "remarque": "Document interne du Ministère, non public : à fournir par Sambel."
+  },
+  {
+    "code": "EXT-06",
+    "titre": "Tutoriels des constructeurs (GE, Philips, Siemens, Mindray), par modèle d'équipement",
+    "url": "",
+    "type": "Vidéo / PDF",
+    "equipement": "Selon le portail du constructeur",
+    "modules": [
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26"
+    ],
+    "rattachement": "catalogue",
+    "remarque": "Pas d'adresse unique : dépend du constructeur et du modèle."
+  }
+]

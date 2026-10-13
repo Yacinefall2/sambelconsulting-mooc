@@ -173,6 +173,39 @@ rejouer dans l'ordre les scripts des lots 2 à 6 (voir README).
 | Santé du site | Administration → Rapports → Vérifications de sécurité | Aucun problème grave |
 | Notifications mobiles | Administration → Mobile → enregistrer le site sur moodle.net | Site enregistré |
 
+### Visibilité des modules : elle suit le contenu
+
+Décision du 13/10/2026 : **un module n'est ouvert aux apprenants qu'une fois ses contenus
+intégrés.** Un apprenant ne doit jamais tomber sur un module vide.
+
+```bash
+docker compose -f docker-compose.prod.yml exec php \
+  php /var/www/scripts/lot7-visibilite-cours.php                  # état actuel
+docker compose -f docker-compose.prod.yml exec php \
+  php /var/www/scripts/lot7-visibilite-cours.php --selon-contenu  # ouvre les modules remplis
+```
+
+À relancer **après chaque intégration de contenu**. Un module est considéré comme rempli dès qu'il
+contient au moins une activité pédagogique — page, quiz, devoir, livre, leçon, fichier ou lien.
+Le forum d'annonces, l'attestation et les étiquettes d'emplacement réservé ne comptent pas : ils
+sont posés par la structure, pas par les contenus.
+
+Les modules de formation de formateurs (catégorie `PFTMH-MFF`) restent cachés en toutes
+circonstances : ils ne s'adressent pas aux techniciens.
+
+### Après les tests, avant l'ouverture
+
+Les tests du parcours apprenant laissent des traces dans la base — tentatives, notes, achèvements,
+badges délivrés aux comptes de test. Elles doivent être effacées **module par module** avant
+l'ouverture :
+
+```bash
+docker compose -f docker-compose.prod.yml exec php \
+  php /var/www/scripts/lot8-test-parcours.php M01 apprenant.test --nettoyer
+```
+
+La suppression des comptes de test eux-mêmes est traitée à l'étape 11.
+
 ## 10. Sauvegardes automatiques
 
 Sauvegarde toutes les nuits à 3 h, avec journal :

@@ -17,7 +17,8 @@ test Mailpit. Environnement de développement local, identique à la future prod
 | 4 | Certification et outils de session : attestations et certificat global avec QR code, badges, présences, Sharing Cart, BigBlueButton préparé | ✅ Terminé |
 | 5 | Identité visuelle, tableaux de bord, accessibilité | ✅ Terminé |
 | 6 | Préparation de la production : modes dev/production, HTTPS, Redis, sauvegardes chiffrées, application mobile, procédure de déploiement | ✅ Terminé |
-| 7–8 | Création des cours et intégration des contenus (phase 2) | En attente des contenus |
+| 7 | Création des cours : 31 modules, structure par thèmes, certification, ressources du catalogue | ✅ Terminé |
+| 8 | Intégration des contenus : M01 écrit en module pilote, certificat global de fin de programme | En cours — 26 modules encore sans contenu |
 | 9–12 | Déploiement et production (phase 3) | Après l'intégration des modules |
 
 ## Services

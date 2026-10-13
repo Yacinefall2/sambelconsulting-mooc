@@ -1,0 +1,861 @@
+{
+  "M01": [
+    {
+      "intitule": "OMS, dispositifs médicaux",
+      "url": "https://www.who.int/health-topics/medical-devices",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, dispositifs médicaux : https://www.who.int/health-topics/medical-devices et",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "note": ""
+    },
+    {
+      "intitule": "OIT, sécurité et santé au travail",
+      "url": "https://www.ilo.org/fr/themes/securite-et-sante-au-travail",
+      "note": ""
+    },
+    {
+      "intitule": "Caisse Nationale de Sécurité Sociale du Niger (CNSS)",
+      "url": "https://www.cnss.ne",
+      "note": ""
+    },
+    {
+      "intitule": "OOAS / WAHO (Organisation Ouest Africaine de la Santé)",
+      "url": "https://www.wahooas.org",
+      "note": ""
+    }
+  ],
+  "M02": [
+    {
+      "intitule": "OpenWHO, Communication (canaux de cours en ligne gratuits)",
+      "url": "https://openwho.org/channels",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Communiquer efficacement (ressources)",
+      "url": "https://www.who.int/initiatives/epi-win",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Cadre de santé, Communication en milieu hospitalier (ressources)",
+      "url": "https://www.cadredesante.com/",
+      "note": ""
+    },
+    {
+      "intitule": "INRS, Risques psychosociaux et communication au travail",
+      "url": "https://www.inrs.fr/risques/psychosociaux/ce-qu-il-faut-retenir.html",
+      "note": ""
+    },
+    {
+      "intitule": "Canada, Compétences essentielles : communication en milieu de travail",
+      "url": "https://www.canada.ca/fr/services/emplois/formation/initiatives/competences-essentielles.html",
+      "note": ""
+    },
+    {
+      "intitule": "EHESP, Ressources pédagogiques management et communication hospitalière",
+      "url": "https://www.ehesp.fr/",
+      "note": ""
+    }
+  ],
+  "M03": [
+    {
+      "intitule": "Schneider Electric,Norme NF C 15-100 (guide décrypté)",
+      "url": "https://www.se.com/fr/fr/work/support/local/reglementation/norme-nfc15-100/",
+      "note": "adresse à vérifier"
+    },
+    {
+      "intitule": "Guide de l'installation électrique (Wiki Schneider)",
+      "url": "https://fr.electrical-installation.org/",
+      "note": "adresse à vérifier"
+    },
+    {
+      "intitule": "Guide NF C 15-100 2024 (PDF Schneider / 123elec)",
+      "url": "https://www.123elec.com/media/wysiwyg/telechargement/document/Guide-NFC15100-2024-Schneider-Electric.pdf",
+      "note": ""
+    },
+    {
+      "intitule": "Frank's Hospital Workshop, Electrical / DIY tutorials",
+      "url": "http://www.frankshospitalworkshop.com/",
+      "note": ""
+    },
+    {
+      "intitule": "IEC, Bases de la normalisation électrotechnique",
+      "url": "https://www.iec.ch/homepage",
+      "note": ""
+    },
+    {
+      "intitule": "OpenClassrooms, Bases de l'électricité",
+      "url": "https://openclassrooms.com/fr/courses",
+      "note": ""
+    }
+  ],
+  "M04": [
+    {
+      "intitule": "Dunod, Principes d'électronique (Malvino, 9e éd.)",
+      "url": "https://www.dunod.com/sciences-techniques/principes-d-electronique-cours-et-exercices-corriges-0",
+      "note": ""
+    },
+    {
+      "intitule": "Frank's Hospital Workshop, Basic electronics for biomeds",
+      "url": "http://www.frankshospitalworkshop.com/organisation/biomed_books.html",
+      "note": ""
+    },
+    {
+      "intitule": "All About Circuits, Cours d'électronique (EN)",
+      "url": "https://www.allaboutcircuits.com/textbook/",
+      "note": "adresse à vérifier"
+    },
+    {
+      "intitule": "Electronics Tutorials, composants et circuits",
+      "url": "https://www.electronique-et-informatique.fr/",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "OpenClassrooms, Concevoir sa carte électronique",
+      "url": "https://openclassrooms.com/fr/courses",
+      "note": ""
+    },
+    {
+      "intitule": "CultureSciences / Éduscol, Ressources électronique",
+      "url": "https://eduscol.education.fr/sti/",
+      "note": "adresse à vérifier"
+    }
+  ],
+  "M05": [
+    {
+      "intitule": "Khan Academy, Électricité et magnétisme (FR)",
+      "url": "https://fr.khanacademy.org/science/physics",
+      "note": ""
+    },
+    {
+      "intitule": "MIT OpenCourseWare, Electricity and Magnetism (8.02)",
+      "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/",
+      "note": ""
+    },
+    {
+      "intitule": "Unisciel, Ressources physique électromagnétisme",
+      "url": "https://www.unisciel.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "CultureSciences Physique (ENS)",
+      "url": "https://culturesciencesphysique.ens-lyon.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "HyperPhysics, Electricity and Magnetism",
+      "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/emcon.html",
+      "note": ""
+    },
+    {
+      "intitule": "OpenClassrooms, Comprenez les bases de l'électricité —",
+      "url": "https://openclassrooms.com/fr/courses",
+      "note": ""
+    }
+  ],
+  "M06": [
+    {
+      "intitule": "OMS, Énergie et établissements de santé (WHO health facility electrification)",
+      "url": "https://www.who.int/publications/i/item/9789240053557",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Powering Health (USAID), électrification des centres de santé",
+      "url": "https://www.who.int/publications/i/item/9789240053557",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Frank's Hospital Workshop, Hospital electrical installations",
+      "url": "http://www.frankshospitalworkshop.com/",
+      "note": ""
+    },
+    {
+      "intitule": "Schneider Electric, Locaux à usage médical (NF C 15-211)",
+      "url": "https://www.se.com/fr/fr/",
+      "note": "adresse à vérifier"
+    },
+    {
+      "intitule": "Techniques de l'Ingénieur, Installations électriques hospitalières",
+      "url": "https://www.techniques-ingenieur.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS IRIS, Publications alimentation électrique établissements de santé",
+      "url": "https://iris.who.int/",
+      "note": ""
+    }
+  ],
+  "M07": [
+    {
+      "intitule": "Cisco Networking Academy (NetAcad), cours réseaux gratuits",
+      "url": "https://www.netacad.com/",
+      "note": ""
+    },
+    {
+      "intitule": "OpenClassrooms, Administrez un réseau / Réparez un PC",
+      "url": "https://openclassrooms.com/fr/courses",
+      "note": ""
+    },
+    {
+      "intitule": "CompTIA A+, parcours de certification",
+      "url": "https://www.comptia.org/certifications/a",
+      "note": ""
+    },
+    {
+      "intitule": "Frank's Hospital Workshop, IT & networking in hospitals",
+      "url": "http://www.frankshospitalworkshop.com/",
+      "note": ""
+    },
+    {
+      "intitule": "Microsoft Learn, Fondamentaux matériels et systèmes",
+      "url": "https://learn.microsoft.com/fr-fr/training/",
+      "note": ""
+    },
+    {
+      "intitule": "Le Guide de l'informatique, dépannage matériel (comment ça marche)",
+      "url": "https://www.commentcamarche.net/",
+      "note": ""
+    }
+  ],
+  "M08": [
+    {
+      "intitule": "Frank's Hospital Workshop, Installation & service manuals",
+      "url": "http://www.frankshospitalworkshop.com/equipment/various_equipment_service_manuals.html",
+      "note": ""
+    },
+    {
+      "intitule": "Schneider, Guide installation électrique (Wiki)",
+      "url": "https://fr.electrical-installation.org/",
+      "note": "adresse à vérifier"
+    },
+    {
+      "intitule": "Humatem, Guide de mise en place de la maintenance préventive",
+      "url": "https://www.humatem.org/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS — Introduction à la gestion du parc des équipements médicaux (PDF)",
+      "url": "https://www.who.int/fr/publications/i/item/9789241501392",
+      "note": ""
+    },
+    {
+      "intitule": "IEC, Sécurité des appareils électriques",
+      "url": "https://www.iec.ch/homepage",
+      "note": ""
+    },
+    {
+      "intitule": "YouTube, Tutoriels d'installation électrique (chaînes techniques)",
+      "url": "https://www.youtube.com/",
+      "note": ""
+    }
+  ],
+  "M09": [
+    {
+      "intitule": "Frank's Hospital Workshop,Generators, compressors, large equipment",
+      "url": "http://www.frankshospitalworkshop.com/",
+      "note": ""
+    },
+    {
+      "intitule": "Schneider, Distribution électrique moyenne/basse tension",
+      "url": "https://www.se.com/fr/fr/",
+      "note": "adresse à vérifier"
+    },
+    {
+      "intitule": "Powering Health (USAID), équipements et groupes électrogènes",
+      "url": "https://www.who.int/publications/i/item/9789240053557",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Techniques de l'Ingénieur, Machines électriques",
+      "url": "https://www.techniques-ingenieur.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "IEC 60034, Machines électriques tournantes",
+      "url": "https://www.iec.ch/homepage",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Gestion du parc d'équipements médicaux",
+      "url": "https://www.who.int/fr/publications/i/item/9789241501392",
+      "note": ""
+    }
+  ],
+  "M17": [
+    {
+      "intitule": "OMS, Renforcement des systèmes de santé (health systems)",
+      "url": "https://www.who.int/health-topics/health-systems-governance",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "EHESP, Ressources management des établissements de santé",
+      "url": "https://www.ehesp.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS AFRO, Gestion des services de santé en Afrique",
+      "url": "https://www.afro.who.int/fr",
+      "note": ""
+    },
+    {
+      "intitule": "ANFH, Guide des métiers de la fonction publique hospitalière",
+      "url": "https://metiers.anfh.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "Cours-gratuit, Management hospitalier (support de cours)",
+      "url": "https://www.afro.who.int/fr/publications",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Banque mondiale, Health systems & service delivery",
+      "url": "https://www.worldbank.org/en/topic/health",
+      "note": ""
+    }
+  ],
+  "M18": [
+    {
+      "intitule": "Khan Academy, Biologie humaine et physiologie",
+      "url": "https://fr.khanacademy.org/science/biology",
+      "note": ""
+    },
+    {
+      "intitule": "Elsevier-Masson, Physiologie humaine et physiopathologie",
+      "url": "https://www.elsevier-masson.fr/physiologie-humaine-et-physiopathologie-9782294758195.html",
+      "note": ""
+    },
+    {
+      "intitule": "Université numérique UNESS / Campus de biophysique",
+      "url": "https://www.uness.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "Anatomy & Physiology, OpenStax (ressource libre)",
+      "url": "https://openstax.org/details/books/anatomy-and-physiology",
+      "note": ""
+    },
+    {
+      "intitule": "Unisciel, Ressources biophysique",
+      "url": "https://www.unisciel.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Facteurs physiques et santé humaine",
+      "url": "https://www.who.int/fr/health-topics/",
+      "note": ""
+    }
+  ],
+  "M20": [
+    {
+      "intitule": "OpenWHO, Introduction to Infection Prevention and Control (IPC)",
+      "url": "https://openwho.org/channels/ipc",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "OpenWHO, Précautions standards : hygiène des mains (FR)",
+      "url": "https://openwho.org/channels/ipc?locale=fr",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Prévention et contrôle des infections (PCI)",
+      "url": "https://www.who.int/teams/integrated-health-services/infection-prevention-control",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "SF2H, Recommandations et outils",
+      "url": "https://www.sf2h.net/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Nettoyage et stérilisation des dispositifs (posters, PDF)",
+      "url": "https://www.who.int/docs/default-source/coronaviruse/hygieneposters_checklists_2022_fr.pdf",
+      "note": ""
+    },
+    {
+      "intitule": "CDC, Infection Control (ressources internationales)",
+      "url": "https://www.cdc.gov/infection-control/",
+      "note": "adresse à vérifier"
+    }
+  ],
+  "M10": [
+    {
+      "intitule": "IRENA, Publications énergie solaire Afrique —",
+      "url": "https://www.irena.org/Publications",
+      "note": ""
+    },
+    {
+      "intitule": "USAID Powering Health, Solar for health facilities —",
+      "url": "https://www.who.int/publications/i/item/9789240053557",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "GIZ EnDev, Énergie durable établissements de santé",
+      "url": "https://endev.info/",
+      "note": ""
+    },
+    {
+      "intitule": "ANME (Tunisie), Guide d'installation des systèmes photovoltaïques (PDF)",
+      "url": "https://www.anme.tn/?q=fr/content/energies-renouvelables",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Photovoltaic Geographical Information System (PVGIS), Commission européenne",
+      "url": "https://re.jrc.ec.europa.eu/pvg_tools/fr/",
+      "note": ""
+    },
+    {
+      "intitule": "Ecolodis Solaire, Dimensionnement et installation en Afrique",
+      "url": "https://www.ecolodis-solaire.com/conseils/afrique-dimensionnement-et-installation-en-afrique-46",
+      "note": ""
+    }
+  ],
+  "M11": [
+    {
+      "intitule": "OMS, Programme de maintenance des équipements médicaux (9789241501538)",
+      "url": "https://www.who.int/fr/publications/i/item/9789241501538",
+      "note": ""
+    },
+    {
+      "intitule": "Frank's Hospital Workshop, Service & maintenance manuals",
+      "url": "http://www.frankshospitalworkshop.com/equipment/various_equipment_service_manuals.html",
+      "note": ""
+    },
+    {
+      "intitule": "Humatem, Guide de maintenance préventive (PDF)",
+      "url": "https://www.humatem.org/",
+      "note": ""
+    },
+    {
+      "intitule": "OpenWHO, Maintenance et décontamination des dispositifs",
+      "url": "https://openwho.org/",
+      "note": ""
+    },
+    {
+      "intitule": "AFNOR Boutique, NF EN 13306 (terminologie maintenance)",
+      "url": "https://www.boutique.afnor.org/fr-fr/norme/nf-en-13306/maintenance-terminologie-de-la-maintenance/fa185755/1713",
+      "note": ""
+    },
+    {
+      "intitule": "ULB-Coopération, Maintenance des équipements médicaux (ressources)",
+      "url": "https://www.who.int/publications/i/item/9789241501538",
+      "note": "adresse mise à jour"
+    }
+  ],
+  "M12": [
+    {
+      "intitule": "OMS, Système informatisé de gestion de maintenance (CMMS)",
+      "url": "https://www.who.int/publications/i/item/9789240111257",
+      "note": ""
+    },
+    {
+      "intitule": "Frank's Hospital Workshop, Large equipment (X-ray, sterilizers, generators)",
+      "url": "http://www.frankshospitalworkshop.com/",
+      "note": ""
+    },
+    {
+      "intitule": "Humatem, Optimiser et gérer la maintenance des équipements biomédicaux",
+      "url": "https://www.humatem.org/",
+      "note": ""
+    },
+    {
+      "intitule": "RESAH, Guide maintenance des équipements biomédicaux (PDF)",
+      "url": "https://www.resah.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "Techniques de l'Ingénieur, Maintenance industrielle",
+      "url": "https://www.techniques-ingenieur.fr/",
+      "note": ""
+    },
+    {
+      "intitule": "AFNOR, Normes de la fonction maintenance",
+      "url": "https://www.boutique.afnor.org/",
+      "note": ""
+    }
+  ],
+  "M13": [
+    {
+      "intitule": "Frank's Hospital Workshop, Repair tutorials & DIY",
+      "url": "http://www.frankshospitalworkshop.com/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Manuel d'entretien des appareils de laboratoire (9789241596350)",
+      "url": "https://www.who.int/fr/publications-detail/9789241596350",
+      "note": ""
+    },
+    {
+      "intitule": "iFixit, Guides de réparation (méthodologie diagnostic)",
+      "url": "https://fr.ifixit.com/",
+      "note": ""
+    },
+    {
+      "intitule": "OpenWHO, Cours maintenance dispositifs médicaux",
+      "url": "https://openwho.org/",
+      "note": ""
+    },
+    {
+      "intitule": "Humatem, Fiches techniques de réparation",
+      "url": "https://www.humatem.org/",
+      "note": ""
+    },
+    {
+      "intitule": "YouTube, Biomedical equipment repair (chaînes spécialisées)",
+      "url": "https://www.youtube.com/",
+      "note": ""
+    }
+  ],
+  "M14": [
+    {
+      "intitule": "Frank's Hospital Workshop, Service manuals (Internet Archive)",
+      "url": "https://archive.org/details/manualzilla-id-6000152",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Programme de maintenance des équipements médicaux",
+      "url": "https://www.who.int/fr/publications/i/item/9789241501538",
+      "note": ""
+    },
+    {
+      "intitule": "Humatem, Base documentaire maintenance biomédicale",
+      "url": "https://www.humatem.org/",
+      "note": ""
+    },
+    {
+      "intitule": "ULB-Coopération, Procédures de maintenance (PDF)",
+      "url": "https://www.who.int/publications/i/item/9789241501415",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "medBox, Documents techniques biomédicaux",
+      "url": "https://www.medbox.org/",
+      "note": ""
+    },
+    {
+      "intitule": "Techniques de l'Ingénieur, Réparation machines électriques",
+      "url": "https://www.techniques-ingenieur.fr/",
+      "note": ""
+    }
+  ],
+  "M15": [
+    {
+      "intitule": "Arduino, Documentation officielle et tutoriels",
+      "url": "https://docs.arduino.cc/",
+      "note": ""
+    },
+    {
+      "intitule": "Raspberry Pi Foundation, Projets et apprentissage",
+      "url": "https://www.raspberrypi.org/learn/",
+      "note": ""
+    },
+    {
+      "intitule": "OpenClassrooms, Programmez vos premiers montages électroniques (Arduino)",
+      "url": "https://openclassrooms.com/fr/courses",
+      "note": ""
+    },
+    {
+      "intitule": "Zeste de Savoir, Arduino et systèmes embarqués",
+      "url": "https://zestedesavoir.com/",
+      "note": ""
+    },
+    {
+      "intitule": "Frank's Hospital Workshop — Microcontroller / electronics projects",
+      "url": "http://www.frankshospitalworkshop.com/",
+      "note": ""
+    },
+    {
+      "intitule": "Microchip / MPLAB, Ressources microcontrôleurs",
+      "url": "https://www.microchip.com/",
+      "note": "adresse à vérifier"
+    }
+  ],
+  "M16": [
+    {
+      "intitule": "IEC,Norme 60601-1 (appareils électromédicaux)",
+      "url": "https://www.iec.ch/homepage",
+      "note": ""
+    },
+    {
+      "intitule": "AAMI, Ressources techniciens biomédicaux (HTM resources)",
+      "url": "https://aami.org/standards/",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Frank's Hospital Workshop, Test & measurement equipment",
+      "url": "http://www.frankshospitalworkshop.com/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Série technique des dispositifs médicaux (essais et sécurité)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "note": ""
+    },
+    {
+      "intitule": "ECRI, inspection & Preventive Maintenance procedures",
+      "url": "https://www.ecri.org/",
+      "note": ""
+    },
+    {
+      "intitule": "Qualitiso, Norme 60601-1 expliquée",
+      "url": "https://www.qualitiso.com/en/iec-60601-1-general-requirements-for-the-basic-safety-and-essential-performance-of-medical-electrical-equipment/",
+      "note": ""
+    }
+  ],
+  "M19": [
+    {
+      "intitule": "JICA, Approche 5S-KAIZEN-TQM (amélioration qualité hôpitaux)",
+      "url": "https://www.jica.go.jp/french/",
+      "note": ""
+    },
+    {
+      "intitule": "Guide du formateur sur la pratique des 5S (Santé Guinée, PDF)",
+      "url": "https://www.jica.go.jp/activities/issues/health/5S-KAIZEN-TQM-02/ku57pq00001pi3y4-att/mad_02_01.pdf",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "OMS, Amélioration continue de la qualité des soins",
+      "url": "https://www.who.int/health-topics/quality-of-care",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Afrique)",
+      "url": "https://www.jica.go.jp/english/our_work/thematic_issues/health/case_materials.html",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Santé Tropicale (APIDPM), Formation 5S-Kaizen-TQM",
+      "url": "https://santetropicale.com/",
+      "note": ""
+    },
+    {
+      "intitule": "Kaizen Institute, Ressources 5S et amélioration continue",
+      "url": "https://kaizen.com/fr/",
+      "note": ""
+    }
+  ],
+  "M21": [
+    {
+      "intitule": "OMS, Introduction to medical equipment inventory management (9789241501392)",
+      "url": "https://www.who.int/publications/i/item/9789241501392",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Inventory & maintenance management information system (9789240111257)",
+      "url": "https://www.who.int/publications/i/item/9789240111257",
+      "note": ""
+    },
+    {
+      "intitule": "RESAH, Guide maintenance équipements biomédicaux (PDF)",
+      "url": "https://s3-eu-west-1.amazonaws.com/static.hospimedia.fr/documents/211776/6192/Resah-Editions_Guide-Maintenance.pdf",
+      "note": ""
+    },
+    {
+      "intitule": "Humatem, Gestion et maintenance des équipements biomédicaux",
+      "url": "https://www.humatem.org/",
+      "note": ""
+    },
+    {
+      "intitule": "Omogen, Gestion des équipements médicaux : tendances",
+      "url": "https://www.omogen.com/fr/gestion-des-equipements-medicaux-les-tendances-2025/",
+      "note": ""
+    },
+    {
+      "intitule": "AAMI, Healthcare Technology Management resources",
+      "url": "https://aami.org/standards/",
+      "note": "adresse mise à jour"
+    }
+  ],
+  "M22": [
+    {
+      "intitule": "AIEA, Radioprotection dans les usages médicaux (guides de sûreté)",
+      "url": "https://www.iaea.org/publications/11102/radiation-protection-and-safety-in-medical-uses-of-ionizing-radiation",
+      "note": "adresse à vérifier"
+    },
+    {
+      "intitule": "MSF, Manuel de radiologie (PDF, medicalguidelines)",
+      "url": "https://medicalguidelines.msf.org/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Diagnostic imaging et WHIS-RAD",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Frank's Hospital Workshop — X-ray & ultrasound service manuals",
+      "url": "http://www.frankshospitalworkshop.com/equipment/various_equipment_service_manuals.html",
+      "note": ""
+    },
+    {
+      "intitule": "AIEA, Radiation Protection of Patients (RPOP) —",
+      "url": "https://www.iaea.org/resources/rpop",
+      "note": "adresse à vérifier"
+    },
+    {
+      "intitule": "Elsevier-Masson, Guide des technologies de l'imagerie médicale",
+      "url": "https://www.elsevier-masson.fr/guide-des-technologies-de-limagerie-medicale-et-de-la-radiotherapie-9782294783173.html",
+      "note": ""
+    }
+  ],
+  "M23": [
+    {
+      "intitule": "OMS, Sécurité chirurgicale (Safe Surgery, check-list)",
+      "url": "https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery",
+      "note": ""
+    },
+    {
+      "intitule": "Gradian, Universal Anaesthesia Machine service manual (PDF)",
+      "url": "https://www.gradianhealth.org/",
+      "note": ""
+    },
+    {
+      "intitule": "Frank's Hospital Workshop,Operating room & anaesthesia equipment",
+      "url": "http://www.frankshospitalworkshop.com/",
+      "note": ""
+    },
+    {
+      "intitule": "SFAR, Recommandations équipement site d'anesthésie",
+      "url": "https://sfar.org/",
+      "note": ""
+    },
+    {
+      "intitule": "WFSA, Anaesthesia in low-resource settings (ressources)",
+      "url": "https://wfsahq.org/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Priority medical devices for surgery",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "note": ""
+    }
+  ],
+  "M24": [
+    {
+      "intitule": "OMS, Manuel d'entretien des appareils de laboratoire (9789241596350)",
+      "url": "https://www.who.int/fr/publications-detail/9789241596350",
+      "note": ""
+    },
+    {
+      "intitule": "OMS LQSI, Maintenance et réparation de l'équipement de laboratoire",
+      "url": "https://extranet.who.int/lqsi/fr/content/manuel-lqms-de-l%E2%80%99oms-%E2%80%93-informations-sur-la-maintenance-et-la-r%C3%A9paration-de-l%E2%80%99%C3%A9quipement",
+      "note": ""
+    },
+    {
+      "intitule": "Frank's Hospital Workshop, Laboratory equipment manuals",
+      "url": "http://www.frankshospitalworkshop.com/equipment/laboratory_equipment_equipment.html",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Système de gestion de la qualité au laboratoire (9789241548274)",
+      "url": "https://www.who.int/fr/publications-detail/9789241548274",
+      "note": ""
+    },
+    {
+      "intitule": "OMS LQSI, Programme de maintenance préventive (labo)",
+      "url": "https://extranet.who.int/lqsi/fr/content/%C3%A9tablir-un-programme-de-maintenance-pr%C3%A9ventive-pour-l%C3%A9quipement",
+      "note": ""
+    },
+    {
+      "intitule": "Humatem, Équipements de laboratoire (base documentaire)",
+      "url": "https://www.humatem.org/",
+      "note": ""
+    }
+  ],
+  "M25": [
+    {
+      "intitule": "Humatem, Tutoriels vidéo maintenance moniteur multiparamétrique (ECG/SpO2/PNI)",
+      "url": "https://www.youtube.com/watch?v=GWvW3G34U6w",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Pulse oximetry & patient monitoring (ressources)",
+      "url": "https://www.who.int/teams/integrated-health-services/patient-safety",
+      "note": ""
+    },
+    {
+      "intitule": "Frank's Hospital Workshop, Patient monitors service manuals",
+      "url": "http://www.frankshospitalworkshop.com/equipment/various_equipment_service_manuals.html",
+      "note": ""
+    },
+    {
+      "intitule": "Lifebox, Oxymétrie de pouls (formation, ressources)",
+      "url": "https://www.lifebox.org/",
+      "note": ""
+    },
+    {
+      "intitule": "OpenWHO, Cours équipements et surveillance clinique",
+      "url": "https://openwho.org/",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Priority medical devices (monitorage)",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "note": ""
+    }
+  ],
+  "M26": [
+    {
+      "intitule": "IEC, Normes appareils biomédicaux (série 60601)",
+      "url": "https://www.iec.ch/homepage",
+      "note": ""
+    },
+    {
+      "intitule": "ISO, Norme 13485 (dispositifs médicaux)",
+      "url": "https://www.iso.org/fr/standard/59752.html",
+      "note": "adresse à vérifier"
+    },
+    {
+      "intitule": "AFNOR Boutique, NF EN 13306 (terminologie maintenance)",
+      "url": "https://www.boutique.afnor.org/fr-fr/norme/nf-en-13306/maintenance-terminologie-de-la-maintenance/fa185755/1713",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Réglementation des dispositifs médicaux",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "Blog QHSE, Norme ISO 13485 expliquée",
+      "url": "https://www.blog-qhse.com/norme-iso-13485",
+      "note": ""
+    },
+    {
+      "intitule": "Qualitiso, CEI 60601-1 et essais de sécurité électrique",
+      "url": "https://www.qualitiso.com/",
+      "note": ""
+    }
+  ],
+  "M27": [
+    {
+      "intitule": "OMS, CMMS pour dispositifs médicaux (9789241501415)",
+      "url": "https://www.who.int/publications/i/item/9789241501415",
+      "note": ""
+    },
+    {
+      "intitule": "OMS, Inventory & maintenance management information system",
+      "url": "https://www.who.int/publications/i/item/9789240111257",
+      "note": ""
+    },
+    {
+      "intitule": "UTC / TSIBH, Mise en place d'une GMAO hospitalière (étude de cas)",
+      "url": "https://travaux.master.utc.fr/?s=GMAO",
+      "note": "adresse mise à jour"
+    },
+    {
+      "intitule": "DOMMS, GMAO : définitions et bonnes pratiques",
+      "url": "https://www.domms.fr/gmao-gestion-maintenance-assistee-par-ordinateur/",
+      "note": ""
+    },
+    {
+      "intitule": "Omogen, Maintenance préventive et GMAO",
+      "url": "https://www.omogen.com/fr/maintenance-preventive-definition-objectifs/",
+      "note": ""
+    },
+    {
+      "intitule": "Humatem, Outils de gestion de la maintenance",
+      "url": "https://www.humatem.org/",
+      "note": ""
+    }
+  ]
+}

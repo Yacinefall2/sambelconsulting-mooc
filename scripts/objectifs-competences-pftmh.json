@@ -1,0 +1,398 @@
+{
+  "M01": {
+    "objectifs": [
+      "Former les techniciens à maîtriser santé et sécurité, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Réduire les risques d'accidents graves lors des interventions techniques en milieu hospitalier",
+      "Prévenir les infections nosocomiales par l'application rigoureuse des protocoles de contrôle des infections",
+      "Doter les techniciens de bonnes pratiques face aux contaminations biologiques, chimiques et électriques"
+    ],
+    "competences": [
+      "Appliquer les règles de santé et sécurité au travail lors de toute intervention sur des équipements biomédicaux",
+      "Identifier et réduire les risques d'accidents (électriques, biologiques, chimiques) propres au milieu hospitalier",
+      "Mettre en œuvre les équipements de protection individuelle et les procédures d'urgence adaptées"
+    ]
+  },
+  "M02": {
+    "objectifs": [
+      "Former les techniciens à maîtriser communication en milieu de travail, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Améliorer la communication interprofessionnelle entre techniciens de maintenance et équipes médicales",
+      "Rédiger des rapports techniques clairs et précis pour le suivi et la traçabilité des interventions de maintenance",
+      "Gérer les conflits et favoriser la collaboration dans un environnement hospitalier multidisciplinaire"
+    ],
+    "competences": [
+      "Communiquer efficacement avec les équipes médicales et soignantes lors d'une intervention technique",
+      "Rédiger des rapports techniques clairs, précis et exploitables pour la traçabilité de la maintenance",
+      "Gérer les situations de tension et favoriser la collaboration interprofessionnelle"
+    ]
+  },
+  "M03": {
+    "objectifs": [
+      "Former les techniciens à maîtriser composants électriques, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Identifier et manipuler correctement les matériaux et composants électriques utilisés en milieu hospitalier",
+      "Prévenir les risques électriques lors des interventions techniques sur les équipements de santé",
+      "Lire et interpréter les schémas électriques pour des diagnostics précis et des interventions de qualité"
+    ],
+    "competences": [
+      "Identifier et manipuler correctement les matériaux et composants électriques utilisés en milieu hospitalier",
+      "Prévenir les risques électriques lors des interventions techniques",
+      "Lire et interpréter un schéma électrique simple pour poser un diagnostic"
+    ]
+  },
+  "M04": {
+    "objectifs": [
+      "Former les techniciens à maîtriser composants électroniques, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Identifier et analyser les composants électroniques des équipements biomédicaux pour diagnostiquer les pannes avec précision",
+      "Remplacer les composants défectueux pour rétablir le bon fonctionnement des appareils médicaux rapidement et efficacement",
+      "Prévenir les risques liés aux composants hors spécification pouvant compromettre la sécurité des patients"
+    ],
+    "competences": [
+      "Identifier et analyser les composants électroniques des équipements biomédicaux",
+      "Utiliser correctement les équipements de tests électroniques",
+      "Remplacer un composant défectueux pour rétablir le fonctionnement d'un appareil médical",
+      "Prévenir les risques liés à l'utilisation de composants hors spécification"
+    ]
+  },
+  "M05": {
+    "objectifs": [
+      "Comprendre les phénomènes électromagnétiques pour prévenir les interférences et assurer la sécurité des équipements",
+      "Appliquer ces lois pour diagnostiquer les pannes électriques sur les appareils médicaux avec rigueur et précision",
+      "Étudier en profondeur les principes des moteurs"
+    ],
+    "competences": [
+      "Expliquer les lois fondamentales de l'électricité et du magnétisme appliquées au biomédical",
+      "Appliquer ces lois pour diagnostiquer une panne électrique avec rigueur",
+      "Anticiper les risques d'interférences électromagnétiques sur les équipements sensibles",
+      "Expliquer le fonctionnement des moteurs et équipements"
+    ]
+  },
+  "M06": {
+    "objectifs": [
+      "Maîtriser les installations électriques spécifiques aux établissements de santé et leurs exigences normatives",
+      "Assurer la continuité de l'alimentation électrique des équipements vitaux même en cas de coupure du réseau national",
+      "Diagnostiquer et corriger les défauts du réseau électrique hospitalier pour garantir la sécurité des patients et personnels"
+    ],
+    "competences": [
+      "Mettre en œuvre les normes électriques propres aux établissements de santé",
+      "Assurer la continuité de l'alimentation électrique des équipements vitaux (inversion réseau normal au groupe électrogène)",
+      "Diagnostiquer et corriger un défaut du réseau électrique hospitalier"
+    ]
+  },
+  "M07": {
+    "objectifs": [
+      "Former les techniciens à maîtriser maintenance informatique, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Maintenir les systèmes informatiques et réseaux utilisés dans la gestion de la maintenance et les équipements connectés",
+      "Assurer la cybersécurité des systèmes hospitaliers pour protéger les données patients et la continuité des soins",
+      "Exploiter les outils numériques et logiciels de GMAO pour améliorer l'efficacité du service de maintenance biomédicale"
+    ],
+    "competences": [
+      "Assurer la maintenance préventive et corrective des systèmes informatiques hospitaliers",
+      "Effectuer le câblage et effectuer les tests de fonctionnalité d’un réseau informatique",
+      "Configurer les équipements de réseau (routeurs, switch, …)",
+      "Maintenir les réseaux et systèmes connectés utilisés par les équipements et la GMAO",
+      "Appliquer les bonnes pratiques de cybersécurité pour la protection des données patients"
+    ]
+  },
+  "M08": {
+    "objectifs": [
+      "Former les techniciens à maîtriser installation des petits appareils, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Installer correctement les petits appareils médicaux conformément aux spécifications du fabricant et aux normes en vigueur",
+      "Vérifier et valider la mise en service des petits équipements pour garantir sécurité et performances dès le premier usage",
+      "Documenter chaque installation pour constituer une base de données technique indispensable à la maintenance préventive future"
+    ],
+    "competences": [
+      "Installer un petit appareil médical conformément aux spécifications du fabricant",
+      "Vérifier et valider la mise en service d'un petit équipement",
+      "Documenter chaque installation pour alimenter la maintenance préventive"
+    ]
+  },
+  "M09": {
+    "objectifs": [
+      "Former les techniciens à maîtriser installation des gros appareils, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Planifier et réaliser l'installation des gros équipements médicaux en respectant les exigences techniques et de sécurité",
+      "Coordonner la mise en service des équipements lourds avec les équipes fabricant et les corps de métier impliqués",
+      "Réceptionner techniquement les gros équipements pour détecter tout défaut avant leur mise en production clinique"
+    ],
+    "competences": [
+      "Planifier et réaliser l'installation d'un gros équipement médical hospitalier",
+      "Coordonner la mise en service avec le fabricant et les autres corps de métier",
+      "Réceptionner techniquement un gros équipement avant sa mise en production clinique"
+    ]
+  },
+  "M17": {
+    "objectifs": [
+      "Maîtriser la gestion des contrats, des stocks et des procédures d'acquisition d'équipements biomédicaux",
+      "Planifier et organiser un service de maintenance efficace pour réduire le taux d'immobilisation des équipements médicaux",
+      "Mettre en place des indicateurs de performance (KPIs) pour l'évaluation et l'amélioration continue du service technique"
+    ],
+    "competences": [
+      "Décrire l'organisation d'un service de maintenance hospitalière et ses procédures d'acquisition",
+      "Planifier un service de maintenance pour réduire le taux d'immobilisation des équipements",
+      "Mettre en place des indicateurs de performance (KPI) pour le pilotage du service technique"
+    ]
+  },
+  "M18": {
+    "objectifs": [
+      "Comprendre les paramètres physiologiques pour interpréter correctement les données des équipements de monitoring",
+      "Prévenir les risques liés à une interaction inadaptée entre un équipement biomédical et le corps humain",
+      "Assurer la sécurité des patients lors des interventions techniques sur les équipements en contact direct avec le corps"
+    ],
+    "competences": [
+      "Décrire les paramètres physiologiques utiles à l'interprétation des données d'un équipement de monitoring",
+      "Anticiper les risques d'une interaction inadaptée entre un équipement biomédical et le corps humain",
+      "Appliquer les précautions nécessaires lors d'une intervention sur un équipement en contact direct avec le patient"
+    ]
+  },
+  "M20": {
+    "objectifs": [
+      "Former les techniciens à maîtriser prévention et contrôle des infections, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Éliminer les risques de transmission d'infections lors des interventions techniques sur les équipements médicaux",
+      "Appliquer les précautions standard et les protocoles de décontamination pour protéger patients et personnels soignants",
+      "Assurer une gestion conforme et sécurisée des déchets biomédicaux issus des interventions de maintenance"
+    ],
+    "competences": [
+      "Identifier les risques de transmission d'infection lors d'une intervention technique",
+      "Appliquer les précautions standard et les protocoles de décontamination",
+      "Assurer une gestion conforme des déchets biomédicaux issus de la maintenance"
+    ]
+  },
+  "M10": {
+    "objectifs": [
+      "Former les techniciens à maîtriser installations solaires, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Concevoir et installer des systèmes photovoltaïques adaptés aux besoins énergétiques des FOSA en zones mal desservies",
+      "Assurer la maintenance préventive et corrective des installations solaires pour une alimentation électrique fiable et continue",
+      "Réduire la dépendance énergétique des FOSA vis-à-vis du réseau national et des groupes électrogènes à carburant coûteux"
+    ],
+    "competences": [
+      "Concevoir et dimensionner un système photovoltaïque adapté à une formation sanitaire isolée",
+      "Installer un système d'énergie solaire dans le respect des règles de sécurité",
+      "Assurer la maintenance préventive et corrective d'une installation solaire"
+    ]
+  },
+  "M11": {
+    "objectifs": [
+      "Former les techniciens à maîtriser entretien des petits appareils, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Réaliser l'entretien préventif des petits appareils médicaux pour prolonger leur durée de vie et garantir la précision des mesures",
+      "Appliquer les procédures de nettoyage, lubrification et vérification conformément aux recommandations du fabricant",
+      "Réduire le taux de panne des petits équipements par un entretien régulier et documenté dans la GMAO du service technique"
+    ],
+    "competences": [
+      "Réaliser l'entretien préventif d'un petit appareil médical",
+      "Appliquer les procédures de nettoyage, lubrification et vérification du fabricant",
+      "Documenter les opérations d'entretien dans la GMAO du service technique"
+    ]
+  },
+  "M12": {
+    "objectifs": [
+      "Former les techniciens à maîtriser entretien des gros appareils, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Planifier et exécuter l'entretien préventif des gros équipements médicaux selon les calendriers constructeurs et les normes en vigueur",
+      "Maintenir les performances cliniques et la sécurité des gros équipements par des contrôles périodiques rigoureux et documentés",
+      "Protéger les investissements hospitaliers majeurs par un entretien préventif réduisant le risque de pannes majeures coûteuses"
+    ],
+    "competences": [
+      "Planifier et exécuter l'entretien préventif d'un gros équipement médical",
+      "Réaliser des contrôles périodiques garantissant performance clinique et sécurité",
+      "Protéger les investissements hospitaliers majeurs par un entretien rigoureux"
+    ]
+  },
+  "M13": {
+    "objectifs": [
+      "Former les techniciens à maîtriser réparation des petits appareils, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Diagnostiquer et réparer les petits appareils médicaux défectueux pour rétablir rapidement leur disponibilité dans les FOSA",
+      "Appliquer les techniques de réparation adaptées en réduisant les délais d'immobilisation des équipements de soins courants",
+      "Économiser les ressources des FOSA en réparant localement les petits appareils plutôt que de les remplacer ou externaliser"
+    ],
+    "competences": [
+      "Diagnostiquer une panne sur un petit appareil médical",
+      "Réparer un petit appareil défectueux en réduisant le délai d'immobilisation",
+      "Choisir entre réparation locale, remplacement ou recours à un prestataire externe"
+    ]
+  },
+  "M14": {
+    "objectifs": [
+      "Maîtriser les techniques avancées de réparation pour remettre en service les équipements lourds en garantissant sécurité et performances",
+      "Diagnostiquer les pannes complexes des gros équipements médicaux et planifier leur réparation dans les meilleurs délais",
+      "Réduire les coûts et délais de réparation des gros équipements en développant une expertise technique locale de haut niveau"
+    ],
+    "competences": [
+      "Diagnostiquer une panne complexe sur un gros équipement électromécanique hospitalier",
+      "Réparer un gros équipement en garantissant sécurité et performance",
+      "Réduire les coûts et délais de réparation en développant une expertise technique locale"
+    ]
+  },
+  "M15": {
+    "objectifs": [
+      "Former les techniciens à maîtriser programmation des appareils, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Paramétrer les équipements biomédicaux conformément aux protocoles cliniques pour sécuriser la prise en charge des patients",
+      "Réduire les erreurs liées à une mauvaise configuration des appareils médicaux électroniques sur les patients",
+      "Maintenir les logiciels embarqués des équipements médicaux à jour pour assurer performance et sécurité optimales"
+    ],
+    "competences": [
+      "Paramétrer un équipement biomédical conformément aux protocoles cliniques",
+      "Réduire les erreurs liées à une mauvaise configuration d'un appareil médical électronique",
+      "Mettre à jour un logiciel embarqué dans le respect des procédures du fabricant"
+    ]
+  },
+  "M16": {
+    "objectifs": [
+      "Former les techniciens à maîtriser essai et mesures, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Vérifier la conformité des équipements biomédicaux aux normes de sécurité et de performance en vigueur",
+      "Réduire les risques d'erreurs diagnostiques causées par des appareils de mesure mal étalonnés ou défectueux",
+      "Réaliser des tests de sécurité électrique sur les équipements en contact direct avec les patients"
+    ],
+    "competences": [
+      "Vérifier la conformité d'un équipement biomédical aux normes de sécurité et de performance",
+      "Étalonner un instrument de mesure et limiter les risques d'erreur diagnostique",
+      "Réaliser un test de sécurité électrique sur un équipement en contact avec le patient"
+    ]
+  },
+  "M19": {
+    "objectifs": [
+      "Initier les techniciens à la méthode japonaise 5S d'organisation de l'espace de travail et les former à réaliser un diagnostic 5S dans une structure réelle (atelier, laboratoire ou service hospitalier), en impliquant les équipes peu habituées à la rigueur méthodique",
+      "Organiser les espaces de travail (ateliers, laboratoires, services) selon la méthode 5S pour améliorer productivité et sécurité",
+      "Impliquer les équipes hospitalières dans une démarche de changement de comportement et d'amélioration continue",
+      "Réaliser un diagnostic 5S et élaborer un plan d'action correctif dans une structure de santé réelle ou simulée"
+    ],
+    "competences": [
+      "Réaliser un diagnostic 5S dans un atelier de maintenance ou un service hospitalier",
+      "Organiser un espace de travail selon la méthode 5S pour améliorer productivité et sécurité",
+      "Élaborer et conduire un plan d'action correctif associant les équipes hospitalières"
+    ]
+  },
+  "M21": {
+    "objectifs": [
+      "Former les techniciens à maîtriser management des équipements médicaux, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Optimiser le cycle de vie des équipements médicaux de l'acquisition jusqu'à la mise hors service dans les FOSA",
+      "Améliorer le taux de disponibilité des équipements dans les structures de santé par une gestion rigoureuse et planifiée",
+      "Renforcer la matériovigilance pour prévenir les incidents liés aux dysfonctionnements des dispositifs médicaux"
+    ],
+    "competences": [
+      "Piloter le cycle de vie d'un équipement médical, de l'acquisition à la réforme",
+      "Améliorer le taux de disponibilité des équipements par une gestion planifiée",
+      "Renforcer la matériovigilance pour prévenir les incidents liés aux dispositifs médicaux"
+    ]
+  },
+  "M22": {
+    "objectifs": [
+      "Former les techniciens à maîtriser équipements d'imagerie médicale, permettant une intervention efficace et sécurisée sur les équipements biomédicaux des formations sanitaires nigériennes",
+      "Maintenir les équipements d'imagerie (échographes, radiologie numérique) en état de fonctionnement optimal et continu",
+      "Prévenir les pannes coûteuses qui réduisent l'accès à l'imagerie médicale dans les structures de santé du Niger",
+      "Appliquer les protocoles de radioprotection et de sécurité lors des interventions sur les équipements de radiologie"
+    ],
+    "competences": [
+      "Assurer la maintenance préventive et corrective d'un échographe et d'un appareil de radiologie numérique",
+      "Prévenir les pannes limitant l'accès à l'imagerie médicale dans les structures de santé",
+      "Appliquer les protocoles de radioprotection lors des interventions sur les équipements de radiologie"
+    ]
+  },
+  "M23": {
+    "objectifs": [
+      "Maîtriser la maintenance des appareils d'anesthésie, de bistouri électrique, d'aspiration et d'éclairage scialytique",
+      "Garantir le bon fonctionnement des équipements critiques du bloc opératoire pour la sécurité de chaque intervention chirurgicale",
+      "Prévenir les défaillances d'équipements en cours d'intervention chirurgicale, sources de complications vitales pour le patient"
+    ],
+    "competences": [
+      "Assurer la maintenance des équipements critiques du bloc opératoire (table d'opération, anesthésie, bistouri, scialytique)",
+      "Garantir la fiabilité des équipements critiques du bloc opératoire",
+      "Prévenir les défaillances en cours d'intervention chirurgicale"
+    ]
+  },
+  "M24": {
+    "objectifs": [
+      "Maîtriser la maintenance préventive et curative des analyseurs biochimiques, hématologiques et des microscopes",
+      "Développer des compétences dans la maintenance des équipements de laboratoire utilisés pour les analyses cliniques et de diagnostic, en maîtrisant les procédures d'entretien préventif, de calibration et de résolution des pannes courantes",
+      "Assurer la fiabilité des équipements de laboratoire pour des résultats d'analyse biologiques précis et reproductibles",
+      "Réduire les erreurs de diagnostic causées par des équipements de laboratoire mal calibrés ou défectueux"
+    ],
+    "competences": [
+      "Assurer la maintenance des analyseurs biochimiques, hématologiques et des microscopes de laboratoire",
+      "Calibrer les équipements de laboratoire pour garantir des résultats d'analyse fiables et reproductibles",
+      "Réduire les erreurs de diagnostic liées à des équipements de laboratoire mal entretenus"
+    ]
+  },
+  "M25": {
+    "objectifs": [
+      "Maîtriser les tests de sécurité électrique sur les équipements de surveillance en contact direct avec les patients",
+      "Assurer la disponibilité continue des équipements de monitoring pour la surveillance des patients en soins critiques",
+      "Prévenir les défaillances d'alarmes et de capteurs qui peuvent compromettre la sécurité des patients en réanimation"
+    ],
+    "competences": [
+      "Réaliser les tests de sécurité électrique sur les équipements de surveillance en contact avec le patient",
+      "Assurer la disponibilité continue des moniteurs multiparamétriques, oxymètres et ECG",
+      "Prévenir les défaillances d'alarmes et de capteurs pouvant compromettre la sécurité du patient"
+    ]
+  },
+  "M26": {
+    "objectifs": [
+      "Maîtriser les outils documentaires, normatifs et réglementaires qui encadrent la pratique de la maintenance biomédicale",
+      "Appliquer les référentiels OMS et nationaux pour élaborer des plans de maintenance conformes dans les FOSA nigériennes",
+      "Rédiger des procédures techniques standardisées garantissant la traçabilité et la qualité des interventions de maintenance"
+    ],
+    "competences": [
+      "Mobiliser les outils documentaires, normatifs et réglementaires de la maintenance biomédicale",
+      "Appliquer les référentiels OMS et nationaux pour élaborer un plan de maintenance conforme",
+      "Rédiger une procédure technique standardisée garantissant la traçabilité des interventions"
+    ]
+  },
+  "M27": {
+    "objectifs": [
+      "Maîtriser la GMAO pour la gestion informatisée des équipements médicaux et des interventions de maintenance",
+      "Planifier, enregistrer et tracer toutes les opérations de maintenance préventive et corrective dans le logiciel GMAO",
+      "Exploiter les fonctionnalités de la GMAO pour optimiser la gestion des stocks et les indicateurs de performance du service"
+    ],
+    "competences": [
+      "Utiliser le logiciel GMAO pour la gestion informatisée du parc d'équipements médicaux",
+      "Planifier, enregistrer et tracer les opérations de maintenance préventive et corrective",
+      "Exploiter la GMAO pour optimiser la gestion des stocks et le suivi des indicateurs du service"
+    ]
+  },
+  "MFF1": {
+    "objectifs": [
+      "Utiliser des méthodes actives (cas réels, travaux pratiques, simulation de pannes) pour un apprentissage durable et contextualisé au Niger",
+      "Appliquer les 6 principes de Knowles pour concevoir des formations centrées sur l’expérience et l’autonomie des apprenants adultes techniciens",
+      "Concevoir des fiches pédagogiques structurées avec objectifs SMART, déroulement et critères d’évaluation adaptés à la maintenance hospitalière"
+    ],
+    "competences": [
+      "Appliquer les principes de l'andragogie (méthode Knowles) à la conception d'une séquence de formation",
+      "Concevoir une fiche pédagogique structurée avec objectifs SMART et critères d'évaluation",
+      "Adapter ses méthodes pédagogiques aux profils d'apprenants adultes techniciens"
+    ]
+  },
+  "MFF2": {
+    "objectifs": [
+      "Maîtriser la maintenance préventive et corrective des équipements biomédicaux prioritaires (moniteurs, autoclaves, concentrateurs, ECG) des FOSA nigériennes",
+      "Renforcer et approfondir les compétences techniques sur les équipements biomédicaux prioritaires afin de les transmettre avec précision et crédibilité aux techniciens en formation",
+      "Diagnostiquer et résoudre les pannes fréquentes en appliquant des procédures structurées de diagnostic et de réparation transmissibles aux apprenants",
+      "Gérer les stocks de pièces de rechange et produire des rapports de maintenance conformes aux standards GMAO"
+    ],
+    "competences": [
+      "Approfondir la maîtrise technique des équipements biomédicaux prioritaires (moniteurs, autoclaves, concentrateurs O2, ECG)",
+      "Diagnostiquer et résoudre les pannes fréquentes selon une procédure structurée et transmissible",
+      "Gérer les pièces de rechange et produire des rapports de maintenance conformes aux standards GMAO"
+    ]
+  },
+  "MFF3": {
+    "objectifs": [
+      "Acquérir et maîtriser les méthodes d’enseignement technique qui permettent de former des techniciens compétents à travers des approches actives, pratiques et contextualisées",
+      "Appliquer la méthode « voir-faire-refaire » et la démonstration technique pour enseigner des gestes professionnels précis en maintenance hospitalière",
+      "Concevoir et animer des sessions APP à partir de pannes réelles ou simulées sur équipements biomédicaux disponibles dans les FOSA du Niger",
+      "Gérer un atelier technique de formation : organisation, sécurité, matériel pédagogique et encadrement des apprenants en situation pratique"
+    ],
+    "competences": [
+      "Appliquer la méthode « voir-faire-refaire » pour enseigner un geste technique précis",
+      "Concevoir et animer une session d'apprentissage par problèmes (APP) à partir de pannes réelles ou simulées",
+      "Organiser un atelier technique de formation en toute sécurité"
+    ]
+  },
+  "MFF4": {
+    "objectifs": [
+      "Concevoir et mettre en œuvre des évaluations rigoureuses et formatives qui mesurent réellement les compétences techniques acquises par les techniciens de maintenance hospitalière",
+      "Concevoir des outils d’évaluation formative et sommative (QCM, tests pratiques, grilles d’observation) adaptés aux"
+    ],
+    "competences": [
+      "Concevoir des outils d'évaluation formative et sommative adaptés aux compétences techniques visées",
+      "Appliquer des techniques de feedback constructif favorisant la progression des apprenants",
+      "Analyser des résultats d'évaluation pour améliorer en continu le dispositif de formation PFTMH",
+      "mon poste 7 Satisfaction générale N° Item (acquis, renseigné par le Résultat Seuil de réussite formateur/jury) 1 Évaluation théorique ≥ 70% de bonnes réponses (QCM/questions ouvertes) 2 Évaluation pratique (TP Niveau de maîtrise ≥ 3/5 noté/mise en situation) 3 Résultat global du module Validé / Non validé / À représenter"
+    ]
+  }
+}

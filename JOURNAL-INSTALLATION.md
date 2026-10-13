@@ -15,7 +15,7 @@ Plan d'action v6 : **phase 1** configuration du site (lots 0 à 6), **phase 2** 
 (lots 7 et 8), **phase 3** déploiement et production (lots 9 à 12). Aucun déploiement avant
 l'intégration de tous les modules.
 
-| Phase | Lot | Contenu | État au 09/10/2026 |
+| Phase | Lot | Contenu | État au 13/10/2026 |
 |---|---|---|---|
 | 1 | 0 | Socle technique reproductible | ✅ Terminé |
 | 1 | 1 | Architecture pédagogique | ✅ Terminé |
@@ -24,8 +24,8 @@ l'intégration de tous les modules.
 | 1 | 4 | Certification et outils de session | ✅ Terminé (18/09/2026) |
 | 1 | 5 | Identité visuelle, tableaux de bord, accessibilité | ✅ Terminé (21/09/2026) |
 | 1 | 6 | Préparation de la production | ✅ Terminé (25/09/2026) |
-| 2 | 7 | Création des cours | En attente des réponses de Sambel |
-| 2 | 8 | Intégration des contenus | En attente des contenus |
+| 2 | 7 | Création des cours | ✅ Terminé (12/10/2026) — 31 cours, structure, certification, ressources |
+| 2 | 8 | Intégration des contenus | En cours — M01 écrit en module pilote, 26 modules encore vides ; certificat global posé |
 | 3 | 9–12 | Déploiement, classes virtuelles, audit, production | Après la phase 2 |
 
 ## Décisions de cadrage
@@ -50,6 +50,12 @@ l'intégration de tous les modules.
 | 15/09/2026 | **Volume et évolution** : formation organisée en **sessions de 20 participants** (catalogue), **une cohorte par session** ; plateforme conçue pour **500 comptes actifs et 100 connexions simultanées** au démarrage (caractéristiques MOOC) et **devant pouvoir atteindre 5 000 utilisateurs** (cahier des charges §3.3, caractéristiques MOOC « extensible à 5 000 »). | Toute organisation doit tenir à 5 000 comptes et plusieurs centaines de sessions : nommage des cohortes par session et par district, inscriptions par cohorte ou import CSV (jamais manuelles une à une), rapports filtrables par cohorte. Côté technique, dimensionnement à revoir aux lots 4-bis, 8 et 9 (workers PHP-FPM, cache applicatif, taille du VPS, envoi d'e-mails déjà budgété pour 5 000 apprenants dans le plan d'action). |
 | 22/09/2026 | **Hébergement : VPS** (serveur privé virtuel loué ; cahier des charges §6.2 et plan d'action §9 : 4 cœurs, 8 Go de RAM, Ubuntu 22.04). Le serveur physique ML30 des caractéristiques MOOC n'est pas retenu. | Lot 6 dimensionné pour 8 Go (montée en gamme chez le même hébergeur pour 5 000 utilisateurs) ; sauvegardes chiffrées copiées **hors du VPS** (pas de NAS) ; procédure de déploiement pour un VPS Ubuntu. Hébergeur et pays des données à préciser avant la commande (question Q15). |
 | 22/09/2026 | **Nom de domaine : `mooc-sambelconsulting.com`**, domaine propre à la plateforme, **à acheter** (et non le sous-domaine `mooc.sambelconsulting.com` du cahier des charges ni `mooc-pftmh.org` des caractéristiques MOOC). | Site en production : `https://mooc-sambelconsulting.com` (variable `MOODLE_WWWROOT`) ; adresse d'envoi `noreply@mooc-sambelconsulting.com` (domaine à vérifier dans Amazon SES, avec SPF et DKIM). L'achat doit précéder le lot 9 : HTTPS, e-mails et QR codes des attestations en dépendent. |
+| 12/10/2026 | **Rien n'est ajouté dans la plateforme qui ne figure pas au catalogue** (consigne de l'utilisatrice). Les ressources, liens, références et tutoriels versés dans les modules viennent tous des fiches du catalogue ou de son inventaire §10 ; les rattachements que le catalogue ne donne pas sont marqués « à confirmer » dans la plateforme elle-même. | Les ressources repérées chez HUMATEM, l'OMS ou les constructeurs mais non citées par une fiche sont signalées comme « rattachement proposé, à confirmer » et non présentées comme officielles. Les liens morts du catalogue ont été remplacés par la ressource équivalente du même éditeur, avec motif (`docs-reference/liens-ressources-PFTMH.md`). |
+| 13/10/2026 | **Le catalogue ne contient pas les leçons.** Il donne le programme — thèmes, durées, objectifs, compétences, modalités d'évaluation — et confie explicitement la rédaction au formateur du module (« Orientation pour le développement du syllabus par le formateur »). Les supports de cours et les questions d'évaluation sont donc **écrits**, et chacun porte un bandeau « Version de travail — à valider par le formateur ». | M01 est écrit en module pilote, à relire avant de généraliser aux 30 autres. Le bandeau est défini à un seul endroit (`lot8-contenu-module.php`, fonction `bandeau()`) : il se retire d'une ligne le jour où un formateur valide. |
+| 13/10/2026 | **Deux niveaux de certification, pas quatre.** La plateforme gère l'**attestation de réussite par module** (12/20) et le **certificat global** (27 modules validés), conformément au catalogue p. 11. Les deux autres niveaux du cahier des charges §5.1 — **attestation de suivi** (80 % de complétion, sans note) et **certification officielle** (≥ 80 % + projet + jury) — sont **hors périmètre**. | Décision de l'utilisatrice. Le jury se tenant hors plateforme, la certification officielle n'aurait de toute façon pas pu être automatisée. Inscrit dans `Questions-catalogue-PFTMH-2026-09-15.md` §6. |
+| 13/10/2026 | **Écart de seuil assumé avec le cahier des charges.** Celui-ci fixe le certificat de réussite à **70 %** (§5.1) ; le catalogue fixe la validation d'un module à **12/20, soit 60 %**, et le répète dans les 31 fiches avec la mention « condition de délivrance de l'attestation ». Le seuil du catalogue est maintenu. | Aucun changement de configuration. L'écart est tracé dans le document des questions pour confirmation par Sambel : c'est le seuil annoncé aux apprenants dans chaque fiche. |
+| 13/10/2026 | **L'étude de cas est corrigée automatiquement.** Les fiches imposent une évaluation en deux parties : QCM théorique (50 %) et étude de cas appliquée à une situation réelle (50 %). L'étude de cas est posée comme un **énoncé de situation réelle suivi de questions**, et non comme un document à rédiger et à corriger. | Sans cela, aucune attestation ni aucun badge ne pourrait être délivré sans qu'un formateur corrige la copie de chaque apprenant pour chacun des 31 modules — la certification cesserait d'être automatique. Le cahier des charges §4.3 situe d'ailleurs le projet rédigé au niveau du parcours certifiant, non du module. La version rédigée est conservée (`scripts/contenu/M01/etude-de-cas.html`) et le script sait poser l'une ou l'autre forme. À confirmer par Sambel. |
+| 13/10/2026 | **La visibilité des modules suit leur contenu.** Un module n'est ouvert aux apprenants qu'une fois ses contenus intégrés ; les modules encore vides restent cachés. | `lot7-visibilite-cours.php --selon-contenu`, à relancer après chaque intégration. Un apprenant ne doit jamais tomber sur un module vide. Inscrit à l'étape 9 de `PROCEDURE-DEPLOIEMENT.md`, avec le nettoyage des traces de test avant ouverture. |
 
 ---
 
@@ -757,6 +763,222 @@ Aucun réglage n'est modifié.
 (`MOODLE_XSENDFILE=1`) en local sous WSL, puis l'activer en développement s'il fonctionne, pour que
 le poste de développement corresponde à la production.
 
+## Lot 7 — Création des cours (12/10/2026)
+
+Décisions : voir « Décisions de cadrage » (structure des cours du 15/09, rien hors catalogue du
+12/10). La structure, la certification et les ressources sont posées ; **les contenus
+pédagogiques relèvent du lot 8**.
+
+### Ce qui a été créé
+
+| Élément | Nombre | Script |
+|---|---|---|
+| Cours de modules (M01…M27, MFF1…MFF4) | **31** | `lot7-creation-cours.php` |
+| Sections (présentation, un thème chacune, évaluation, ressources) | **238** | idem |
+| Inscriptions par cohorte « Tous les Apprenants », rôle Apprenant | 31 | `lot7-certification-cours.php` |
+| Notes de passage 12/20 et achèvement par la note | 31 | idem |
+| Attestations de réussite (modèle de site du lot 4, masquées sous 60 %) | **31** | idem |
+| Badges de module (achèvement du cours) | **31** | idem |
+| Adresses web vérifiées, versées dans la section Ressources | **161** | `lot7-ressources-modules.php` |
+| Ressources de l'inventaire §10 (HUMATEM, OMS/OpenWHO, externes) | 25 | idem |
+| Références bibliographiques sans adresse (ouvrages, normes, textes) | 181 | idem |
+| Emplacements réservés de tutoriels, **cachés aux apprenants** | 11 | `lot7-tutoriels-emplacements.php` |
+
+Les cours sont créés **cachés** ; leur ouverture suit désormais la règle « la visibilité suit le
+contenu » (décision du 13/10).
+
+### Liens du catalogue : 161 adresses vérifiées une par une
+
+Chaque adresse citée par une fiche a été testée (`docs-reference/liens-ressources-PFTMH.md`) :
+**127 accessibles**, **22 remplacées** par la ressource équivalente du même éditeur avec le motif
+du remplacement, **12 à ouvrir à la main** (les sites refusent la vérification automatique ; elles
+portent la mention « adresse à vérifier » dans la plateforme).
+
+### Coquilles du catalogue corrigées côté plateforme
+
+| Fiche | Coquille | Correction |
+|---|---|---|
+| M26 | « Référenciel Technique » | « Référentiel Technique » (le titre du catalogue est conservé dans les données, champ `titre_catalogue`) |
+| M10 | Titre « MM10 » | Sans la correction, les 6 ressources sur les installations solaires étaient rattachées à M20 |
+
+Ces corrections, et les autres relevées dans le PDF, sont listées dans
+`Questions-catalogue-PFTMH-2026-09-15.md` §7 pour être reportées dans le catalogue lui-même.
+
+### Correctifs rencontrés
+
+- **Descriptions de catégories affichant « 0 modules »** : PHP convertit les clés de tableau
+  « 1 », « 2 », « 3 » en entiers ; la comparaison avec le bloc, qui est une chaîne, échouait.
+  Corrigé par `fn($m) => $m['bloc'] === (string) $cle`.
+- **`completion_criteria_grade::update_config()`** attend son argument **par référence** : il faut
+  lui passer une variable, pas un objet construit dans l'appel.
+
+### Objectifs et compétences : oubli corrigé le 13/10/2026
+
+Le plan d'action demande, pour le lot 7, des descriptions de cours contenant « objectifs,
+compétences, méthode d'évaluation ». À la relecture du périmètre, deux manques sont apparus : les
+**objectifs** et les **compétences** n'avaient jamais été extraits du catalogue — ils étaient
+absents de `modules-pftmh.json`, qui ne contenait que code, titre, bloc, durées, thèmes et
+modalités d'évaluation.
+
+Conséquences, avant correction :
+
+- la description d'un module donnait sa durée, ses modalités d'évaluation et son seuil, mais
+  **pas ce que l'apprenant saurait faire à la fin** ;
+- surtout, le champ de cours `pftmh_competences` était vide sur les 31 modules, alors que le
+  modèle d'attestation du lot 4 l'imprime sous le libellé « **Compétences validées** ». Les
+  attestations auraient affiché ce titre suivi de **rien**, sur un document officiel.
+
+Corrigé : extraction des rubriques « OBJECTIFS DE LA FORMATION » et « COMPÉTENCES ACQUISES » des
+31 fiches (`scripts/objectifs-competences-pftmh.json` : 112 objectifs, 98 compétences, aucune
+fiche incomplète), puis `lot7-creation-cours.php` verse les deux listes dans la description du
+cours et le champ `pftmh_competences`.
+
+**Piège rencontré** : les champs de cours du PFTMH sont **verrouillés** (décision du lot 4).
+`update_course()` ne touche qu'aux champs modifiables dans le formulaire : il ignorait
+silencieusement la valeur. Le script passe donc par l'API des champs personnalisés
+(`course_handler::get_instance_data()` puis `save()`).
+
+Vérifié sur l'attestation de M01 régénérée : les trois compétences de la fiche s'impriment sous
+« Compétences validées », sur deux lignes, dans l'espace prévu par le modèle.
+
+**Incident pendant cette correction — deux scripts se disputaient la même section.** Relancer
+`lot7-creation-cours.php` pour poser les objectifs a **effacé les 31 sections Ressources** : ce
+script y écrit un marque-place (« Bibliographie, webographie… à intégrer ») que
+`lot7-ressources-modules.php` remplace ensuite par les liens, l'inventaire et la bibliographie.
+Le premier écrasait donc le travail du second à chaque passage, sans rien signaler. Détecté par
+un contrôle en base (0 section contenant un lien, contre 27 attendues), puis restauré en
+relançant `lot7-ressources-modules.php`. Une garde a été posée : une section dont le contenu est
+produit par un autre script n'est initialisée que si elle est vide. Vérifié en relançant les deux
+scripts à la suite.
+
+### Ce qui n'a pas été vérifié à ce stade
+
+Les 161 adresses ont été testées automatiquement, mais le **contenu** des pages atteintes n'a pas
+été relu : une page peut répondre tout en ayant changé de sujet.
+
+Les objectifs reprennent le texte du catalogue sans le corriger : la phrase chapeau de chaque
+fiche est parfois maladroite (« Former les techniciens à maîtriser communication en milieu de
+travail… »). Conformément à la règle du 12/10, rien n'est réécrit sans accord.
+
+---
+
+## Lot 8 — Intégration des contenus (12–13/10/2026)
+
+### M01 écrit en module pilote
+
+Le catalogue ne contenant pas les leçons (décision du 13/10), le contenu de **M01 — Santé et
+Sécurité** a été rédigé d'après les objectifs, les compétences et les ressources de sa fiche, pour
+servir de modèle avant de généraliser. Les textes sont dans `scripts/contenu/M01/` : un fichier
+HTML par thème, l'énoncé de l'étude de cas, les questions en JSON, et `structure.json` qui décrit
+où chaque élément est posé.
+
+| Section | Élément | Note |
+|---|---|---|
+| Présentation | Pré-test diagnostique, 10 questions | non noté, tentatives illimitées |
+| Thèmes 1 à 5 | Un support de cours et un quiz formatif par thème | non notés |
+| Évaluation | QCM sommatif, 20 questions | **/10**, une tentative, ordre aléatoire |
+| Évaluation | Étude de cas, énoncé + 10 questions | **/10**, une tentative |
+
+**14 activités** dans le cours (13 créées ici, plus l'attestation du lot 7) et **77 questions**
+dans la banque du cours. Le thème 4, pratique, est un guide de la séance de l'atelier de Dosso :
+déroulé horaire et grille d'observation du formateur.
+
+Chaque élément porte le bandeau « **Version de travail** — à relire et à valider par le formateur
+affecté au module ». Le texte est défini dans la seule fonction `bandeau()` de
+`lot8-contenu-module.php`.
+
+### Un défaut qui bloquait la certification des 31 modules
+
+En testant M01, la note du module restait vide alors que les deux épreuves affichaient 10/10. Le
+carnet de notes du site agrège en **moyenne pondérée** (décision P5 du lot 3, pour suivre les
+pondérations des fiches) — mais **une moyenne pondérée dont tous les poids valent zéro ne produit
+aucune note**. Aucun poids n'avait été saisi, parce qu'aucun module n'avait encore d'épreuve notée.
+
+Conséquence si la plateforme avait été déployée en l'état : **aucun apprenant n'aurait obtenu
+d'attestation ni de badge, sur aucun module**, quelles que soient ses notes.
+
+Corrigé : les poids du catalogue (50 % / 50 %) sont posés sur les épreuves notées, et
+`lot8-contenu-module.php` le fait désormais à chaque passage. Le total du cours vaut 20, et la
+restriction déjà posée sur l'attestation (≥ 60 %) correspond donc exactement au seuil de 12/20.
+
+### Certificat global de fin de programme
+
+Tout avait été préparé au lot 4 (modèle de site, visuel du badge, textes, plugin
+`availability_coursecompleted`) et testé sur `TEST-CERTIF` ; il restait à l'assembler sur un cours
+réel. `lot8-certificat-global.php` pose :
+
+- le cours **« Certification PFTMH »** (`PFTMH-CERTIF`) dans la catégorie « Programme PFTMH », sans
+  section de contenu : il ne porte que le certificat ;
+- son achèvement conditionné à l'achèvement des **27 modules**, tous requis (décision du 17/09) ;
+- l'inscription par la cohorte « Tous les Apprenants » ;
+- le **certificat de fin de programme**, masqué tant que le cours n'est pas achevé ;
+- le **badge de site « Certification PFTMH »**, critère « ensemble de cours » sur les 27 modules.
+
+### Messages de certification réécrits (13/10/2026)
+
+Les textes de `scripts/textes-messages-pftmh.php` sont appliqués par `lot5-messages.php` dans la
+personnalisation de la langue française.
+
+- Le message d'envoi des documents **commence par féliciter l'apprenant**, nomme le document et le
+  cours, explique le code et le QR code de vérification, et rappelle que le document reste
+  téléchargeable. Il sert **à la fois** aux 31 attestations de module et au certificat global : le
+  plugin ne permet pas un message par activité.
+- L'expéditeur s'appelle désormais « **Programme PFTMH — Groupe Sambel Consulting** » au lieu de
+  « Merci de ne pas répondre à ce courriel » (chaîne `core/noreplyname`), et l'avertissement est
+  reporté en pied de message.
+
+### Tests
+
+| Vérification | Comment | Résultat |
+|---|---|---|
+| Validation d'un module | Les deux épreuves de M01 réellement passées par `apprenant.test`, réponse par réponse (`lot8-test-parcours.php`) | 20/20, module achevé, badge délivré, attestation accessible |
+| Certificat global | Achèvement des 27 modules **forcé** (26 n'ont pas de contenu), puis la plateforme conclut seule (`lot8-test-certificat-global.php`) | Cours de certification achevé, certificat délivré avec son code, badge de site attribué |
+| Envoi par courriel | Tâche planifiée `issue_certificates_task` exécutée, boîte Mailpit relue | Courriel reçu avec le PDF joint (806 ko) |
+| Vérification publique | Adresse du QR code ouverte dans un navigateur **non connecté** (Playwright) | « Vérifié », avec nom, cours, document et date |
+| Rendu du PDF | PDF téléchargé et converti en image | A4 paysage conforme au modèle du lot 4, QR code et code de vérification présents |
+
+Toutes les traces de ces tests ont été effacées (`--nettoyer`) : aucune note, aucun badge, aucun
+certificat délivré ne subsiste pour les comptes de test issus de ces essais.
+
+**Point relevé sans incidence** : l'adresse de vérification qui porte un `contextid` affiche bien le
+résultat, puis bascule vers la page de connexion au bout de deux secondes (appel JavaScript du
+module). Le QR code du certificat n'utilise pas cette forme : tant que le réglage « vérifier tous
+les certificats » est actif, le plugin encode l'adresse **sans** `contextid`, qui reste publique.
+
+### Corrections demandées le 13/10/2026
+
+- **Page d'accueil** : le chiffre clé « 27 modules » devient « **+27** modules » ; « Ministère de la
+  Santé Publique (et de l'Hygiène Publique) » est écrit en minuscules, « ministère de la santé
+  publique », dans les deux phrases où il apparaît (`lot5-identite-visuelle.php`). Les autres
+  mentions de « 27 modules » (liste des points, carte « Le programme », certificat « après
+  validation des 27 modules ») sont inchangées : elles décrivent la condition exacte du certificat.
+- **Certificat de fin de programme : trois signatures** au lieu d'une — Enabel à gauche, sous son
+  logo ; le ministère de la Santé publique et de l'Hygiène publique au centre ; M. Mohamed Sambel
+  Cissé à droite, sous le logo Sambel. Elles occupent une rangée entre le texte et le pied (le
+  centre du pied est pris par le sceau du fond) ; le texte central est remonté de quelques
+  millimètres. Les signataires d'Enabel et du ministère sont « à préciser ». L'attestation de
+  module garde sa signature unique. Modèle reconstruit (`lot4-certification.php
+  --recreer-modeles`) puis rechargé dans l'activité (`lot8-certificat-global.php
+  --recharger-modele`, option ajoutée) ; vérifié sur un certificat réellement délivré puis effacé.
+  Sur demande, l'**espace de signature** est ensuite agrandi à environ 20 mm au-dessus d'une ligne
+  de signature : texte central remonté (dernière ligne à 113 mm) et bloc QR code descendu de 5 mm.
+  La limite basse de la rangée reste fixée par le sceau du fond, vers 159 mm.
+  Enfin, le pied est réparti sur toute la largeur : le **sceau** reste au centre, le **QR code**
+  est poussé à droite jusqu'au bord intérieur du cadre, le **texte de vérification** (date, code,
+  consigne) à gauche, aligné sur le logo Enabel. Les ornements des coins fixent les limites. L'attestation de module garde
+  son pied d'origine (QR code à gauche, signature à droite).
+
+### Ce qui reste à faire au lot 8
+
+- **26 modules sur 27 n'ont aucun contenu** ; les 4 modules de formation de formateurs non plus.
+- Les contenus de M01 **n'ont été validés par personne** : c'est une version de travail.
+- Le format des 30 autres modules reste à choisir : cours rédigés comme M01, ou parcours guidés de
+  lecture des ressources du catalogue.
+- Les 11 tutoriels et le référentiel national du Ministère n'existent pas chez nous (questions Q9
+  et Q10, dont Q9 bloquante).
+
+---
+
 ## Modules — ce qui manque pour les mettre en ligne (état au 16/09/2026)
 
 Le catalogue de formation PFTMH fournit le **cadre** des modules (titres, thèmes, durées,
@@ -851,6 +1073,19 @@ rendent rejouables, sur un poste vierge ou sur le serveur, les réglages faits p
 | `sauvegarde.sh` / `restauration.sh` | Sauvegarde chiffrée AES-256 (base + fichiers, rétention 30 jours) et restauration complète |
 | `audit-accessibilite.js` | Audit WCAG 2.1 A/AA (axe-core) des pages principales (réutilisé au lot 11) |
 | `sauvegarder-gabarit.php` | Sauvegarde `.mbz` d'un gabarit, sans utilisateurs |
+| `lot7-creation-cours.php` | Crée les catégories de blocs et les 31 cours de modules, une section par thème, descriptions avec objectifs et compétences, champ « Compétences validées » de l'attestation (données : `modules-pftmh.json`, `objectifs-competences-pftmh.json`) |
+| `lot7-certification-cours.php` | Inscription par cohorte, note de passage 12/20, achèvement, attestation et badge de chaque module |
+| `lot7-ressources-modules.php` | Écrit la section Ressources de chaque module : liens vérifiés, inventaire §10, bibliographie (`liens-modules-pftmh.json`, `inventaire-ressources-pftmh.json`, `biblio-modules-pftmh.json`) |
+| `lot7-tutoriels-emplacements.php` | Pose les 11 emplacements réservés de tutoriels, cachés aux apprenants (`tutoriels-pftmh.json`) |
+| `lot7-visibilite-cours.php` | État de visibilité des modules ; `--selon-contenu` ouvre ceux qui ont des contenus, `--visibles` / `--caches` forcent |
+| `lot7-verifier.php`, `lot7-liens.php`, `lot7-inventaire-modules.php`, `lot7-apercu-ressources.php` | Contrôles en lecture seule : structure des cours, liens posés, inventaire, aperçu d'une section Ressources |
+| `lot7-etat-inscriptions.php`, `lot7-membres-cohorte.php`, `lot7-diag-apprenant.php`, `lot7-detail-attestation-test.php`, `etat-inscription-en-ligne.php` | Diagnostics d'inscription et de certification (lecture seule) |
+| `lot7-ajouter-compte-test-cohorte.php`, `lot7-modele-cours-test.php` | Ajoute un compte à la cohorte des apprenants ; cours de test à partir du gabarit |
+| `lot8-contenu-module.php` | Pose les contenus d'un module d'après `scripts/contenu/<CODE>/` : supports, quiz, épreuves notées, poids des épreuves (`--verifier` pour prévisualiser) |
+| `lot8-certificat-global.php` | Cours « Certification PFTMH », achèvement conditionné aux 27 modules, certificat de fin de programme et badge de site |
+| `lot8-test-parcours.php` | Fait passer les épreuves notées d'un module par un compte de test et vérifie note, achèvement, badge et attestation (`--nettoyer` efface les traces) |
+| `lot8-test-certificat-global.php` | Vérifie la chaîne du certificat global en forçant l'achèvement des 27 modules (`--nettoyer` efface les traces) |
+| `lot8-retirer-activite.php` | Supprime une activité d'un cours, en refusant si un apprenant y a travaillé |
 
 ## Notes
 
@@ -861,10 +1096,14 @@ rendent rejouables, sur un poste vierge ou sur le serveur, les réglages faits p
 - Signature des e-mails : le 15/09, le nom de support « Admin Utilisateur » (valeur de
   l'installation) est remplacé par « L'équipe Sambel Consulting ». Vérifié sur un e-mail de
   confirmation de compte reçu dans Mailpit : signature et expéditeur « L'équipe Sambel
-  Consulting (via MOOC-SAMBEL) <noreply@sambelconsulting-mooc.com> ».
+  Consulting (via MOOC-SAMBEL) <noreply@sambelconsulting-mooc.com> ». **Le 13/10**, le nom
+  d'expéditeur des messages automatiques devient « Programme PFTMH — Groupe Sambel
+  Consulting » (voir lot 8) et l'adresse `noreply@mooc-sambelconsulting.com` est bien celle
+  employée : elle est imposée par `docker/moodle/config.php` depuis `MOODLE_NOREPLY_ADDRESS`,
+  et prime sur la valeur restée en base.
 
 ---
 
-*Journal démarré le 10 septembre 2026, mis à jour le 9 octobre 2026. Une entrée est
+*Journal démarré le 10 septembre 2026, mis à jour le 13 octobre 2026. Une entrée est
 ajoutée à chaque composant installé ou réglage modifié, dans l'ordre chronologique réel
 des opérations.*

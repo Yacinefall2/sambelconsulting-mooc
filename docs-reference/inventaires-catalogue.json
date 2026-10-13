@@ -1,0 +1,146 @@
+[
+  {
+    "code": "HUM-V01",
+    "libelle": "Maintenance préventive – Moniteur multiparamétrique youtube.com/watch?v=GWv Vidéo – FR Module ECG W3G34U6w",
+    "url": "https://youtube.com/watch?v=GWv",
+    "ligne": 4108
+  },
+  {
+    "code": "HUM-V02",
+    "libelle": "Maintenance préventive – Moniteur multiparamétrique youtube.com/watch?v=6- Vidéo – FR Module SpO2 22noEJNcM",
+    "url": "https://youtube.com/watch?v=6-",
+    "ligne": 4110
+  },
+  {
+    "code": "HUM-V03",
+    "libelle": "Maintenance préventive – Moniteur multiparamétrique youtube.com/watch?v=fpi5B Vidéo – FR Module PNI NpxJ34",
+    "url": "https://youtube.com/watch?v=fpi5B",
+    "ligne": 4112
+  },
+  {
+    "code": "HUM-F01",
+    "libelle": "Fiche technique – Bistouri Bistouri électrique humatem.org/telecharger_fic Fiche PDF – FR électrique he_info/26",
+    "url": "https://humatem.org/telecharger_fic",
+    "ligne": 4114
+  },
+  {
+    "code": "HUM-F02",
+    "libelle": "Fiche technique – Autoclave Autoclave / Stérilisateur humatem.org/telecharger_fic Fiche PDF – FR vapeur he_info/28",
+    "url": "https://humatem.org/telecharger_fic",
+    "ligne": 4116
+  },
+  {
+    "code": "HUM-F03",
+    "libelle": "Fiche technique – Poupinel / Four de Pasteur humatem.org/telecharger_fic Fiche PDF – FR Stérilisateur chaleur sèche he_info/53",
+    "url": "https://humatem.org/telecharger_fic",
+    "ligne": 4118
+  },
+  {
+    "code": "HUM-F04",
+    "libelle": "Fiche technique – Centrifugeuse de laboratoire humatem.org/telecharger_fic Fiche PDF – FR Centrifugeuse he_info/73",
+    "url": "https://humatem.org/telecharger_fic",
+    "ligne": 4120
+  },
+  {
+    "code": "HUM-F05",
+    "libelle": "Fiche technique – Moniteur Moniteur multiparamétrique humatem.org/telecharger_fic Fiche PDF – FR multiparamétrique he_info/73",
+    "url": "https://humatem.org/telecharger_fic",
+    "ligne": 4122
+  },
+  {
+    "code": "HUM-G01",
+    "libelle": "Testeur alternatif de bistouri Bistouri électrique Réalisation testeur bistouri Guide PDF – FR électrique (PDF)",
+    "url": "",
+    "ligne": 4124
+  },
+  {
+    "code": "HUM-G02",
+    "libelle": "Guide 5 étapes – Matériel Gestion équipements Guide 5 étapes (PDF) Guide PDF – FR médical solidarité biomédicaux",
+    "url": "",
+    "ligne": 4126
+  },
+  {
+    "code": "HUM-C01",
+    "libelle": "Centre de ressources vidéo Tous équipements humatem.org – Tutoriels Portail – FR de maintenance vidéo",
+    "url": "https://humatem.org",
+    "ligne": 4128
+  },
+  {
+    "code": "HUM-E01",
+    "libelle": "Étude contraintes gestion Gestion biomédicale Afrique humatem.org/telecharger/52 Rapport PDF – FR équipements Afrique 4",
+    "url": "https://humatem.org/telecharger/52",
+    "ligne": 4130
+  },
+  {
+    "code": "HUM-G03",
+    "libelle": "Guide de mise en place de la Système de maintenance humatem.org/telecharger/54 Guide PDF – FR maintenance 8",
+    "url": "https://humatem.org/telecharger/54",
+    "ligne": 4132
+  },
+  {
+    "code": "T-P01",
+    "libelle": "Déballage et installation de Échographe DC-80 / Réception, déballage, installation Vidéo + l'appareil d'échographie MINDRAY mécanique, mise en service",
+    "url": "",
+    "ligne": 4255
+  },
+  {
+    "code": "T-P02",
+    "libelle": "Installation du logiciel de Échographe DC-80 / Installation et paramétrage du logiciel Vidéo + l'appareil d'échographie MINDRAY système, configuration",
+    "url": "",
+    "ligne": 4260
+  },
+  {
+    "code": "T-P03",
+    "libelle": "Introduction au compresseur Compresseur C3 / Principes physiques, composants, Vidéo + d'air médical MINDRAY installation, maintenance préventive, Livr",
+    "url": "",
+    "ligne": 4265
+  },
+  {
+    "code": "T-P04",
+    "libelle": "Ventilateur de réanimation – Ventilateur E3 / E5 / Principes de ventilation, installation, Vidéo + Prise en main et maintenance MINDRAY circuits pneum",
+    "url": "",
+    "ligne": 4270
+  },
+  {
+    "code": "T-P05",
+    "libelle": "Introduction à l'anesthésie – Station d'anesthésie / Principes de l'anesthésie, circuit gazeux, Vidéo + Appareil et maintenance MINDRAY composants, pa",
+    "url": "",
+    "ligne": 4275
+  },
+  {
+    "code": "T-P06",
+    "libelle": "Circuit pneumatique de la série Station d'anesthésie Schéma fluidique complet, composants du Vidéo + WATO WATO / MINDRAY circuit pneumatique, réglage ",
+    "url": "",
+    "ligne": 4280
+  },
+  {
+    "code": "T-P07",
+    "libelle": "Installation d'un appareil de Table de radiographie Déballage, installation mécanique, Vidéo + radiographie numérique connexion électrique, calibratio",
+    "url": "",
+    "ligne": 4285
+  },
+  {
+    "code": "T-P08",
+    "libelle": "Management de projet Table de radiographie Planification de l'installation, coordination Vidéo + d'installation – Table de numérique des intervenants,",
+    "url": "",
+    "ligne": 4290
+  },
+  {
+    "code": "T-N01",
+    "libelle": "Maintenance préventive de Aspirateur chirurgical Démontage, nettoyage circuit, contrôle 12 min l'aspirateur chirurgical (districts) des joints, calibr",
+    "url": "",
+    "ligne": 4312
+  },
+  {
+    "code": "T-N02",
+    "libelle": "Maintenance et calibrage Bistouri électrique Tests fonctionnels, calibrage de la 15 min du bistouri électrique (districts) puissance de coupe et de co",
+    "url": "",
+    "ligne": 4315
+  },
+  {
+    "code": "T-N03",
+    "libelle": "Utilisation et maintenance Automate d'hématologie Calibrations, contrôles qualité, gestion 14 min courante de l'automate (districts) des réactifs, dép",
+    "url": "",
+    "ligne": 4319
+  }
+]
