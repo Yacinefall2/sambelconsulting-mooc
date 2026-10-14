@@ -73,7 +73,17 @@ foreach ($modules as $module) {
             $instance = $i;
         }
     }
-    if (!$instance) {
+    // Les 4 modules de formation de formateurs (MFF) s'adressent à un autre public que les
+    // techniciens (décision du 17/09, journal lot 5) : la cohorte des apprenants n'y est pas
+    // inscrite, et une synchronisation posée par erreur est retirée (audit du 13/10/2026).
+    if (str_starts_with($module['code'], 'MFF')) {
+        if ($instance) {
+            if (!$verifier) {
+                $plugincohorte->delete_instance($instance);
+            }
+            $faits[] = 'apprenants retirés (module de formateurs)';
+        }
+    } else if (!$instance) {
         if (!$verifier) {
             $plugincohorte->add_instance($course, [
                 'customint1' => $cohorte->id,

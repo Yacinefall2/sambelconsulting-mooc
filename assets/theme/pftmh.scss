@@ -11,6 +11,7 @@
 $pftmh-bleu: #0978A6;        // texte, liens, boutons
 $pftmh-bleu-fonce: #08668D;  // survol (6,37:1)
 $pftmh-bleu-clair: #0C9EDA;  // bleu de la charte : surfaces, liserés, décor
+$pftmh-bleu-carte: #075A7D;  // liens sur la carte de connexion en verre dépoli (≈ 6:1 sur #E4E4E4)
 $pftmh-vert: #0E6A3A;        // vert de la charte (6,68:1)
 $pftmh-vert-fonce: #0C5A31;  // survol (8,33:1)
 $pftmh-anthracite: #121718;  // texte courant (18,1:1)
@@ -693,6 +694,25 @@ body:not(.notloggedin) {
     .login-divider {
         border-color: rgba(16, 42, 67, .15);
     }
+    // Liens de la carte : le fond réel de la carte (photo floutée sous un blanc à 68 %) est
+    // proche de #E4E4E4, sur lequel le bleu #0978A6 tombe à 3,6:1. Bleu plus sombre : ≈ 6:1
+    // (audit du 13/10/2026, WCAG 2.1 AA, critère 1.4.3).
+    .login-container a:not(.btn),
+    .login-container .langmenu .btn,
+    .login-container .dropdown-toggle {
+        color: $pftmh-bleu-carte;
+    }
+    // La carte ne doit jamais dépasser l'écran : sur la création de compte, la liste « Pays »
+    // (noms longs) l'élargissait à 480 px sur un téléphone de 375 px (audit du 13/10/2026).
+    .login-container {
+        max-width: 100%;
+        min-width: 0;
+    }
+    .login-container select,
+    .login-container .form-control,
+    .login-container .custom-select {
+        max-width: 100%;
+    }
 }
 
 // Formulaire de création de compte : astérisque discret au lieu des icônes rouges « requis »
@@ -706,7 +726,7 @@ body:not(.notloggedin) {
     }
     .form-label-addon .text-danger::after {
         content: "*";
-        color: $pftmh-bleu;
+        color: $pftmh-bleu-carte;
         font-weight: 700;
         margin-left: .15rem;
     }
@@ -722,6 +742,9 @@ body:not(.notloggedin) {
 
 // ------------------------------------------------------------------ Petits écrans
 @include media-breakpoint-down(md) {
+    .pagelayout-login .login-container {
+        padding: 1.5rem 1rem;
+    }
     .pftmh-chiffres {
         grid-template-columns: repeat(2, 1fr);
         margin: -1rem .5rem 1.5rem;

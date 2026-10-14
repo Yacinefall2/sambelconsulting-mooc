@@ -5,9 +5,9 @@
     "equipement": "Échographe DC-80 / MINDRAY",
     "contenus": "Réception, déballage, installation mécanique, mise en service initiale, vérification fonctionnelle",
     "statut": "produit",
-    "module": "M09",
-    "theme": 1,
-    "rattachement": "propose"
+    "module": "M22",
+    "theme": 2,
+    "rattachement": "a_confirmer"
   },
   {
     "code": "T-P02",
@@ -15,9 +15,9 @@
     "equipement": "Échographe DC-80 / MINDRAY",
     "contenus": "Installation et paramétrage du logiciel système, configuration des profils utilisateurs, tests de démarrage",
     "statut": "produit",
-    "module": "M15",
-    "theme": 1,
-    "rattachement": "propose"
+    "module": "M22",
+    "theme": 2,
+    "rattachement": "a_confirmer"
   },
   {
     "code": "T-P03",
@@ -25,8 +25,8 @@
     "equipement": "Compresseur C3 / MINDRAY",
     "contenus": "Principes physiques, composants, installation, maintenance préventive, pannes courantes",
     "statut": "produit",
-    "module": "M12",
-    "theme": 1,
+    "module": "M23",
+    "theme": 2,
     "rattachement": "a_confirmer"
   },
   {
@@ -35,8 +35,8 @@
     "equipement": "Ventilateur E3 / E5 / MINDRAY",
     "contenus": "Principes de ventilation, installation, circuits pneumatiques, réglages, alarmes, désinfection, maintenance",
     "statut": "produit",
-    "module": "M25",
-    "theme": 1,
+    "module": "M23",
+    "theme": 2,
     "rattachement": "a_confirmer"
   },
   {
@@ -46,8 +46,8 @@
     "contenus": "Principes de l'anesthésie, circuit gazeux, composants, paramétrage, maintenance préventive et curative",
     "statut": "produit",
     "module": "M23",
-    "theme": 1,
-    "rattachement": "propose"
+    "theme": 2,
+    "rattachement": "a_confirmer"
   },
   {
     "code": "T-P06",
@@ -57,7 +57,7 @@
     "statut": "produit",
     "module": "M23",
     "theme": 2,
-    "rattachement": "propose"
+    "rattachement": "a_confirmer"
   },
   {
     "code": "T-P07",
@@ -65,9 +65,9 @@
     "equipement": "Table de radiographie numérique",
     "contenus": "Déballage, installation mécanique, connexion électrique, calibration, tests de conformité radioprotection",
     "statut": "produit",
-    "module": "M09",
-    "theme": 2,
-    "rattachement": "propose"
+    "module": "M22",
+    "theme": 4,
+    "rattachement": "a_confirmer"
   },
   {
     "code": "T-P08",
@@ -76,7 +76,7 @@
     "contenus": "Planification de l'installation, coordination des intervenants, checklist de réception, documentation de mise en service",
     "statut": "produit",
     "module": "M21",
-    "theme": 1,
+    "theme": 3,
     "rattachement": "a_confirmer"
   },
   {
@@ -87,7 +87,7 @@
     "statut": "a_produire",
     "module": "M23",
     "theme": 3,
-    "rattachement": "propose"
+    "rattachement": "a_confirmer"
   },
   {
     "code": "T-N02",
@@ -96,8 +96,8 @@
     "contenus": "Tests fonctionnels, calibrage de la puissance de coupe et de coagulation, sécurité électrique, vérification des électrodes, traçabilité",
     "statut": "a_produire",
     "module": "M23",
-    "theme": 4,
-    "rattachement": "propose"
+    "theme": 3,
+    "rattachement": "a_confirmer"
   },
   {
     "code": "T-N03",
@@ -106,7 +106,7 @@
     "contenus": "Calibrations, contrôles qualité, gestion des réactifs, dépannage de premier niveau, nettoyage des circuits fluidiques",
     "statut": "a_produire",
     "module": "M24",
-    "theme": 1,
-    "rattachement": "propose"
+    "theme": 3,
+    "rattachement": "a_confirmer"
   }
 ]

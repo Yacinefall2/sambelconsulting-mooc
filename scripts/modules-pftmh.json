@@ -43,7 +43,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "QCM théorique (50 %) et étude de cas pratique (50 %)."
+    "evaluation": "Questionnaire à choix multiples (QCM) portant sur les connaissances théoriques du module (50 %) ; Étude de cas pratique appliquée à une situation réelle de maintenance hospitalière (50 %)."
   },
   {
     "code": "M02",
@@ -82,7 +82,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "mise en situation professionnelle (50 %) et épreuve écrite de rédaction de rapports (50 %)."
+    "evaluation": "Mise en situation professionnelle (simulation d'échange avec une équipe médicale ou soignante, 50 %) ; Épreuve écrite de synthèse portant sur la rédaction de rapports techniques (50 %)."
   },
   {
     "code": "M03",
@@ -121,7 +121,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés en atelier ou sur équipement (gestes techniques et sécurité)."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M04",
@@ -160,7 +160,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés de manipulation et de diagnostic (60 %) et QCM (40 %)."
+    "evaluation": "Travaux pratiques notés sur la manipulation et le diagnostic des composants (60 %), complétés par un questionnaire à choix multiples portant sur les connaissances théoriques (40 %)."
   },
   {
     "code": "M05",
@@ -206,7 +206,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "épreuve écrite (40 %) et TP sur circuits et mesures (60 %)."
+    "evaluation": "Épreuve écrite portant sur les lois et principes théoriques (40 %) et travaux pratiques d'application sur circuits et mesures (60 %)."
   },
   {
     "code": "M06",
@@ -252,7 +252,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP sur les installations électriques hospitalières (60 %) et étude de cas de diagnostic d'un défaut réseau (40 %)."
+    "evaluation": "Travaux pratiques notés sur les installations électriques hospitalières (60 %) et étude de cas portant sur le diagnostic d'un défaut du réseau électrique (40 %)."
   },
   {
     "code": "M07",
@@ -291,7 +291,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés en atelier ou sur équipement."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M08",
@@ -337,7 +337,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M09",
@@ -383,7 +383,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M17",
@@ -397,46 +397,40 @@
         "code": "M17-001",
         "titre": "Introduction à la gestion hospitalière",
         "duree": 6,
-        "lieu": "theorie",
-        "code_douteux": false
-      },
-      {
-        "code": "M17-001",
-        "titre": "Concepts de maintenance & planification préventive/corrective",
-        "duree": 8,
-        "lieu": "theorie",
-        "code_douteux": true
+        "lieu": "theorie"
       },
       {
         "code": "M17-002",
-        "titre": "GMAO – outils et logiciels de gestion de la maintenance",
-        "duree": 4,
-        "lieu": "theorie",
-        "code_douteux": false
+        "titre": "Concepts de maintenance & planification préventive/corrective",
+        "duree": 8,
+        "lieu": "theorie"
       },
       {
         "code": "M17-003",
-        "titre": "Protocoles de sécurité & audits de maintenance / évaluation des risques",
+        "titre": "GMAO – outils et logiciels de gestion de la maintenance",
         "duree": 4,
-        "lieu": "theorie",
-        "code_douteux": false
+        "lieu": "theorie"
       },
       {
         "code": "M17-004",
-        "titre": "Organisation du service technique, gestion des contrats & procédures d'acquisition",
+        "titre": "Protocoles de sécurité & audits de maintenance / évaluation des risques",
         "duree": 4,
-        "lieu": "theorie",
-        "code_douteux": false
+        "lieu": "theorie"
       },
       {
         "code": "M17-005",
+        "titre": "Organisation du service technique, gestion des contrats & procédures d'acquisition",
+        "duree": 4,
+        "lieu": "theorie"
+      },
+      {
+        "code": "M17-006",
         "titre": "Gestion des stocks, responsabilités du chef de service & étude de cas",
         "duree": 4,
-        "lieu": "theorie",
-        "code_douteux": false
+        "lieu": "theorie"
       }
     ],
-    "evaluation": "étude de cas notée sur la gestion d'un service de maintenance."
+    "evaluation": "Étude de cas notée portant sur une situation réelle ou simulée de gestion du service de maintenance, évaluant la capacité d'analyse et de proposition de solutions organisationnelles."
   },
   {
     "code": "M18",
@@ -475,7 +469,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "QCM (50 %) et TP sur l'interaction équipement/patient (50 %). Les TP sont prévus alors que tous les thèmes sont en phase théorique."
+    "evaluation": "Questionnaire à choix multiples sur les paramètres physiologiques (50 %) et travaux pratiques d'application sur les précautions liées à l'interaction équipement / patient (50 %)."
   },
   {
     "code": "M20",
@@ -514,7 +508,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "QCM (50 %) et étude de cas (50 %)."
+    "evaluation": "Questionnaire à choix multiples (QCM) portant sur les connaissances théoriques du module (50 %), complété par une étude de cas pratique appliquée à une situation réelle de maintenance hospitalière (50 %)."
   },
   {
     "code": "M10",
@@ -560,7 +554,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP d'installation (50 %) et exercice de dimensionnement photovoltaïque (50 %)."
+    "evaluation": "Travaux pratiques d'installation (50 %) et exercice noté de dimensionnement d'un système photovoltaïque adapté à une formation sanitaire isolée (50 %)."
   },
   {
     "code": "M11",
@@ -606,7 +600,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M12",
@@ -652,7 +646,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M13",
@@ -698,7 +692,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M14",
@@ -744,7 +738,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M15",
@@ -783,7 +777,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "projet individuel de paramétrage (60 %) et TP de test et de validation (40 %)."
+    "evaluation": "Projet individuel de paramétrage d'un équipement biomédical (60 %) et travaux pratiques notés de test et de validation de la programmation (40 %)."
   },
   {
     "code": "M16",
@@ -822,7 +816,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP de mesure et d'essai (60 %) et rapport technique noté (40 %)."
+    "evaluation": "Travaux pratiques de mesure et d'essai (60 %) et rapport technique noté présentant l'analyse et l'interprétation des résultats (40 %)."
   },
   {
     "code": "M19",
@@ -833,42 +827,42 @@
     "duree_themes": 12,
     "themes": [
       {
-        "code": "5S-001",
+        "code": "M19-001",
         "titre": "Seiri (Trier), Éliminer l'inutile de l'espace de travail",
         "duree": 2,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "5S-002",
+        "code": "M19-002",
         "titre": "Seiton (Ranger), Organiser et rendre accessibles les outils & équipements",
         "duree": 2,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "5S-003",
+        "code": "M19-003",
         "titre": "Seiso (Nettoyer), Maintenir la propreté et la sécurité de l'atelier",
         "duree": 2,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "5S-004",
+        "code": "M19-004",
         "titre": "Seiketsu (Standardiser), Formaliser les bonnes pratiques avec guides visuels",
         "duree": 2,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "5S-005",
+        "code": "M19-005",
         "titre": "Shitsuke (Discipline), Pérenniser les acquis & audit terrain 5S en structure réelle",
         "duree": 4,
         "lieu": "pratique",
         "code_douteux": false
       }
     ],
-    "evaluation": "diagnostic 5S noté d'un espace réel (60 %) et plan d'action correctif (40 %)."
+    "evaluation": "Diagnostic 5S noté d'un poste ou d'un espace de travail réel (60 %) et élaboration d'un plan d'action correctif associant les équipes concernées (40 %)."
   },
   {
     "code": "M21",
@@ -914,7 +908,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "projet sur le pilotage du cycle de vie d'un équipement (60 %) et exercice pratique sur logiciel de GMAO (40 %)."
+    "evaluation": "Projet noté portant sur le pilotage du cycle de vie d'un équipement médical (60 %) et exercice pratique de suivi sur logiciel de GMAO (40 %)."
   },
   {
     "code": "M22",
@@ -953,7 +947,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés (40 %) et maintenance simulée sur un équipement représentatif (60 %)."
+    "evaluation": "Travaux pratiques notés (40 %) et exercice de maintenance simulée sur un équipement représentatif (60 %), dans des conditions proches de la réalité clinique."
   },
   {
     "code": "M23",
@@ -992,7 +986,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés (40 %) et maintenance simulée (60 %)."
+    "evaluation": "Travaux pratiques notés (40 %) et exercice de maintenance simulée sur un équipement représentatif (60 %), dans des conditions proches de la réalité clinique."
   },
   {
     "code": "M24",
@@ -1038,7 +1032,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M25",
@@ -1084,7 +1078,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "TP notés."
+    "evaluation": "Travaux pratiques notés, réalisés en atelier ou sur équipement, évaluant la maîtrise des gestes techniques et le respect des procédures de sécurité."
   },
   {
     "code": "M26",
@@ -1123,7 +1117,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "étude documentaire notée sur les référentiels normatifs et réglementaires.",
+    "evaluation": "Étude documentaire notée portant sur la mobilisation et l'application des référentiels normatifs et réglementaires de la maintenance biomédicale.",
     "titre_catalogue": "Référenciel Technique"
   },
   {
@@ -1170,7 +1164,7 @@
         "code_douteux": false
       }
     ],
-    "evaluation": "projet individuel noté de paramétrage complet d'un logiciel de GMAO."
+    "evaluation": "Projet noté de paramétrage complet du logiciel de GMAO (création d'inventaire, plans de maintenance préventive, enregistrement d'interventions et tableaux de bord), réalisé individuellement."
   },
   {
     "code": "MFF1",
@@ -1181,42 +1175,42 @@
     "duree_themes": 30,
     "themes": [
       {
-        "code": "FF01-001",
+        "code": "MFF1-001",
         "titre": "Définition et 6 principes fondamentaux de l'andragogie – Malcolm Knowles",
         "duree": 6,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF01-002",
+        "code": "MFF1-002",
         "titre": "Styles d'apprentissage, motivation des adultes et différences pédagogie / andragogie",
         "duree": 6,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF01-003",
+        "code": "MFF1-003",
         "titre": "Techniques d'animation participative, gestion de groupe et jeux de rôle",
         "duree": 6,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF01-004",
+        "code": "MFF1-004",
         "titre": "Définition d'objectifs pédagogiques SMART et élaboration de fiches pédagogiques",
         "duree": 6,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF01-005",
+        "code": "MFF1-005",
         "titre": "Micro-enseignements, simulation de cours et feedback constructif",
         "duree": 6,
         "lieu": "pratique",
         "code_douteux": false
       }
     ],
-    "evaluation": "conception notée d'une fiche pédagogique (objectifs SMART, déroulement, critères)."
+    "evaluation": "Conception notée d'une fiche pédagogique structurée (objectifs SMART, déroulement, critères d'évaluation), appliquée à un module technique du PFTMH."
   },
   {
     "code": "MFF2",
@@ -1227,42 +1221,42 @@
     "duree_themes": 60,
     "themes": [
       {
-        "code": "FF02-001",
+        "code": "MFF2-001",
         "titre": "Moniteurs multiparamétriques – fonctionnement, maintenance préventive & corrective",
         "duree": 12,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF02-002",
+        "code": "MFF2-002",
         "titre": "Autoclaves – principes de stérilisation, entretien et dépannage",
         "duree": 12,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF02-003",
+        "code": "MFF2-003",
         "titre": "Concentrateurs d'oxygène – maintenance préventive et diagnostic des pannes fréquentes",
         "duree": 12,
         "lieu": "pratique",
         "code_douteux": false
       },
       {
-        "code": "FF02-004",
+        "code": "MFF2-004",
         "titre": "Électrocardiographes (ECG) – entretien, calibration et réparation",
         "duree": 12,
         "lieu": "pratique",
         "code_douteux": false
       },
       {
-        "code": "FF02-005",
+        "code": "MFF2-005",
         "titre": "Gestion des pièces de rechange, stocks et rapports de maintenance biomédicale",
         "duree": 12,
         "lieu": "pratique",
         "code_douteux": false
       }
     ],
-    "evaluation": "étude de cas technique (diagnostic et réparation), avec exigence de transmissibilité pédagogique. Ressources citées : HUMATEM et ECRI Institute."
+    "evaluation": "Étude de cas technique notée portant sur le diagnostic et la réparation d'un équipement biomédical prioritaire, avec exigence de transmissibilité pédagogique de la démarche."
   },
   {
     "code": "MFF3",
@@ -1273,42 +1267,42 @@
     "duree_themes": 40,
     "themes": [
       {
-        "code": "FF03-001",
+        "code": "MFF3-001",
         "titre": "Démonstration technique – méthode « voir-faire-refaire » en atelier biomédical",
         "duree": 8,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF03-002",
+        "code": "MFF3-002",
         "titre": "Apprentissage par Problèmes (APP) – conception et animation de cas de pannes simulées",
         "duree": 8,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF03-003",
+        "code": "MFF3-003",
         "titre": "Organisation et gestion des ateliers techniques de maintenance hospitalière",
         "duree": 8,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF03-004",
+        "code": "MFF3-004",
         "titre": "Simulation de cours techniques et encadrement d'ateliers pratiques",
         "duree": 8,
         "lieu": "pratique",
         "code_douteux": false
       },
       {
-        "code": "FF03-005",
+        "code": "MFF3-005",
         "titre": "Élaboration de supports pédagogiques numériques adaptés au contexte des FOSA",
         "duree": 8,
         "lieu": "pratique",
         "code_douteux": false
       }
     ],
-    "evaluation": "micro-enseignement noté devant les pairs, avec grille d'observation."
+    "evaluation": "Mise en situation pédagogique notée (micro-enseignement), au cours de laquelle le futur formateur anime une séquence technique devant ses pairs, avec grille d'observation."
   },
   {
     "code": "MFF4",
@@ -1319,41 +1313,41 @@
     "duree_themes": 20,
     "themes": [
       {
-        "code": "FF04-001",
+        "code": "MFF4-001",
         "titre": "Évaluation formative – feedback continu et ajustement pédagogique en cours de formation",
         "duree": 4,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF04-002",
+        "code": "MFF4-002",
         "titre": "Évaluation sommative – élaboration de QCM et tests pratiques de compétences",
         "duree": 4,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF04-003",
+        "code": "MFF4-003",
         "titre": "Grilles d'évaluation pratique – critères, notation et observation des gestes techniques",
         "duree": 4,
         "lieu": "theorie",
         "code_douteux": false
       },
       {
-        "code": "FF04-004",
+        "code": "MFF4-004",
         "titre": "Feedback constructif – communication des résultats et motivation des apprenants",
         "duree": 4,
         "lieu": "pratique",
         "code_douteux": false
       },
       {
-        "code": "FF04-005",
+        "code": "MFF4-005",
         "titre": "Auto-évaluation, évaluation par les pairs et amélioration continue des formations",
         "duree": 4,
         "lieu": "pratique",
         "code_douteux": false
       }
     ],
-    "evaluation": "conception notée d'une grille d'évaluation (critères, barème, feedback)."
+    "evaluation": "Conception notée d'une grille d'évaluation formative ou sommative adaptée à un module technique du PFTMH, incluant critères, barème et modalités de feedback."
   }
 ]

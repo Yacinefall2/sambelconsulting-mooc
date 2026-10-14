@@ -83,10 +83,17 @@ sed 's/^/   /' "$PREFIXE.manifeste"
 [ "$supprimees" -gt 0 ] && echo "   $supprimees fichier(s) de plus de $RETENTION_JOURS jours supprimé(s)"
 
 # --- 5. Copie hors du serveur (le VPS n'a pas de NAS : une panne emporterait tout)
+# Pas de --delete : une suppression accidentelle (ou malveillante) sur le VPS ne doit pas se
+# propager à la copie distante. La rétention de la copie distante se gère de son côté.
 if [ -n "${BACKUP_DESTINATION_DISTANTE:-}" ]; then
   echo "→ Copie vers $BACKUP_DESTINATION_DISTANTE"
-  rsync -a --delete-after "$DESTINATION"/ "$BACKUP_DESTINATION_DISTANTE"/
+  rsync -a "$DESTINATION"/ "$BACKUP_DESTINATION_DISTANTE"/
   echo "   copie terminée"
+elif [ "${MOODLE_ENV:-}" = "prod" ]; then
+  # En production, la copie hors serveur est obligatoire (audit du 13/10/2026) : la sauvegarde
+  # locale est faite, mais le script sort en erreur pour que le journal du cron le signale.
+  echo "ERREUR : BACKUP_DESTINATION_DISTANTE vide en production — aucune copie hors du serveur." >&2
+  exit 2
 else
   echo "   (BACKUP_DESTINATION_DISTANTE vide : pas de copie hors du serveur)"
 fi

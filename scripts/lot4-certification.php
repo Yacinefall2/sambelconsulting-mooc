@@ -47,6 +47,10 @@ cli_writeln('P3/P4 — Certificats : délivrance et vérification');
 reglage('customcert', 'emailstudents', 1);
 reglage('customcert', 'verifyany', 1);
 reglage('customcert', 'verifyallcertificates', 1);
+// Délivrance automatique sans limite de durée : le programme est capitalisable et sans date de fin.
+// Avec la valeur par défaut (un an), un module dont la dernière attestation date de plus d'un an
+// sortait du traitement automatique (audit du 13/10/2026).
+reglage('customcert', 'certificateexecutionperiod', 0);
 
 // ---------------------------------------------------------------------------------------------
 cli_writeln('P5 — Badges : émetteur');
@@ -229,7 +233,8 @@ $pied = fn(string $delivre) => [
 // Certificat de fin de programme : trois signatures (demande du 13/10/2026) — Enabel à gauche,
 // sous son logo ; le ministère au centre ; M. Cissé à droite, sous le logo Sambel. Le pied garde
 // la vérification à gauche et le sceau au centre ; les signatures occupent une rangée au-dessus.
-// Les signataires d'Enabel et du ministère ne sont pas encore connus.
+// Les noms des signataires d'Enabel et du ministère ne sont pas encore connus : seule leur fonction
+// est imprimée (décision du 14/10/2026).
 // Espace de signature agrandi (demande du 13/10/2026) : environ 24 mm de haut au-dessus d'une
 // ligne de signature, obtenus en remontant le texte central et en descendant le QR code de 5 mm.
 // Le bas de la rangée reste au-dessus du sceau du fond (vers 159 mm), qui fixe la limite.
@@ -257,8 +262,9 @@ $verificationcentree = [
 ];
 $piedcertificat = array_merge(
     $verificationcentree,
-    $signature(72, 'Enabel', 'Signataire à préciser'),
-    $signature(148, 'Ministère de la Santé Publique', 'et de l\'Hygiène Publique — signataire à préciser'),
+    // Fonction seule, sans nom, en attendant la réponse de Sambel (décision du 14/10/2026, Q19).
+    $signature(72, 'Le Représentant résident', 'Enabel au Niger'),
+    $signature(148, 'Le Ministre de la Santé Publique', 'et de l\'Hygiène Publique'),
     $signature(224, 'Mohamed Sambel Cissé', 'Directeur général, Groupe Sambel Consulting'),
 );
 $entete = fn(string $nomfond) => [

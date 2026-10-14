@@ -17,6 +17,10 @@
 # Le fichier .env doit contenir MOODLE_ENV=prod, MOODLE_XSENDFILE=1, MOODLE_DOMAINE,
 # MOODLE_WWWROOT en https://…, les identifiants SMTP et les mots de passe de la base.
 
+# Nom de projet fixe : les volumes s'appellent mooc-pftmh-docker_… quel que soit le dossier où le
+# dépôt est cloné (la procédure de déploiement y fait référence, étape 6).
+name: mooc-pftmh-docker
+
 x-logs: &logs
   driver: json-file
   options:
@@ -48,7 +52,8 @@ services:
     logging: *logs
     restart: unless-stopped
 
-  # Renouvellement du certificat : tentative toutes les 12 h, Nginx rechargé après.
+  # Renouvellement du certificat : tentative toutes les 12 h. Ce conteneur ne peut pas recharger
+  # Nginx : le rechargement est fait par une tâche cron de l'hôte (PROCEDURE-DEPLOIEMENT, étape 10).
   certbot:
     image: certbot/certbot:v3.0.1
     container_name: mooc_certbot

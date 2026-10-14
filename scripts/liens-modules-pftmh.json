@@ -6,7 +6,7 @@
       "note": ""
     },
     {
-      "intitule": "OMS, dispositifs médicaux : https://www.who.int/health-topics/medical-devices et",
+      "intitule": "OMS, dispositifs médicaux (technologies d'assistance et dispositifs médicaux)",
       "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices",
       "note": ""
     },
@@ -50,7 +50,7 @@
     {
       "intitule": "Canada, Compétences essentielles : communication en milieu de travail",
       "url": "https://www.canada.ca/fr/services/emplois/formation/initiatives/competences-essentielles.html",
-      "note": ""
+      "note": "adresse à vérifier"
     },
     {
       "intitule": "EHESP, Ressources pédagogiques management et communication hospitalière",
@@ -60,7 +60,7 @@
   ],
   "M03": [
     {
-      "intitule": "Schneider Electric,Norme NF C 15-100 (guide décrypté)",
+      "intitule": "Schneider Electric, Norme NF C 15-100 (guide décrypté)",
       "url": "https://www.se.com/fr/fr/work/support/local/reglementation/norme-nfc15-100/",
       "note": "adresse à vérifier"
     },
@@ -70,9 +70,9 @@
       "note": "adresse à vérifier"
     },
     {
-      "intitule": "Guide NF C 15-100 2024 (PDF Schneider / 123elec)",
+      "intitule": "Guide NF C 15-100 2024 (PDF Schneider / 123elec) — le lien renvoie une image, document à retrouver",
       "url": "https://www.123elec.com/media/wysiwyg/telechargement/document/Guide-NFC15100-2024-Schneider-Electric.pdf",
-      "note": ""
+      "note": "adresse à vérifier"
     },
     {
       "intitule": "Frank's Hospital Workshop, Electrical / DIY tutorials",
@@ -82,7 +82,7 @@
     {
       "intitule": "IEC, Bases de la normalisation électrotechnique",
       "url": "https://www.iec.ch/homepage",
-      "note": ""
+      "note": "adresse à vérifier"
     },
     {
       "intitule": "OpenClassrooms, Bases de l'électricité",
@@ -107,9 +107,9 @@
       "note": "adresse à vérifier"
     },
     {
-      "intitule": "Electronics Tutorials, composants et circuits",
+      "intitule": "Électronique et informatique, cours d'électronique — remplace « Electronics Tutorials », injoignable",
       "url": "https://www.electronique-et-informatique.fr/",
-      "note": "adresse mise à jour"
+      "note": "remplacement proposé, à confirmer"
     },
     {
       "intitule": "OpenClassrooms, Concevoir sa carte électronique",
@@ -126,7 +126,7 @@
     {
       "intitule": "Khan Academy, Électricité et magnétisme (FR)",
       "url": "https://fr.khanacademy.org/science/physics",
-      "note": ""
+      "note": "adresse à vérifier"
     },
     {
       "intitule": "MIT OpenCourseWare, Electricity and Magnetism (8.02)",
@@ -149,21 +149,21 @@
       "note": ""
     },
     {
-      "intitule": "OpenClassrooms, Comprenez les bases de l'électricité —",
+      "intitule": "OpenClassrooms, Comprenez les bases de l'électricité",
       "url": "https://openclassrooms.com/fr/courses",
       "note": ""
     }
   ],
   "M06": [
     {
-      "intitule": "OMS, Énergie et établissements de santé (WHO health facility electrification)",
-      "url": "https://www.who.int/publications/i/item/9789240053557",
+      "intitule": "OMS et partenaires, Energizing health : accès à l'électricité des formations sanitaires (2023)",
+      "url": "https://www.who.int/publications/i/item/9789240066960",
       "note": "adresse mise à jour"
     },
     {
-      "intitule": "Powering Health (USAID), électrification des centres de santé",
-      "url": "https://www.who.int/publications/i/item/9789240053557",
-      "note": "adresse mise à jour"
+      "intitule": "OMS et partenaires, Energizing health (2023) — remplace « Powering Health » (USAID), dont la page a disparu",
+      "url": "https://www.who.int/publications/i/item/9789240066960",
+      "note": "remplacement proposé, à confirmer"
     },
     {
       "intitule": "Frank's Hospital Workshop, Hospital electrical installations",
@@ -242,7 +242,7 @@
     {
       "intitule": "IEC, Sécurité des appareils électriques",
       "url": "https://www.iec.ch/homepage",
-      "note": ""
+      "note": "adresse à vérifier"
     },
     {
       "intitule": "YouTube, Tutoriels d'installation électrique (chaînes techniques)",
@@ -262,9 +262,9 @@
       "note": "adresse à vérifier"
     },
     {
-      "intitule": "Powering Health (USAID), équipements et groupes électrogènes",
-      "url": "https://www.who.int/publications/i/item/9789240053557",
-      "note": "adresse mise à jour"
+      "intitule": "OMS et partenaires, Energizing health (2023) — remplace « Powering Health » (USAID), dont la page a disparu",
+      "url": "https://www.who.int/publications/i/item/9789240066960",
+      "note": "remplacement proposé, à confirmer"
     },
     {
       "intitule": "Techniques de l'Ingénieur, Machines électriques",
@@ -274,7 +274,7 @@
     {
       "intitule": "IEC 60034, Machines électriques tournantes",
       "url": "https://www.iec.ch/homepage",
-      "note": ""
+      "note": "adresse à vérifier"
     },
     {
       "intitule": "OMS, Gestion du parc d'équipements médicaux",
@@ -304,9 +304,9 @@
       "note": ""
     },
     {
-      "intitule": "Cours-gratuit, Management hospitalier (support de cours)",
+      "intitule": "OMS Afrique, publications — remplace « Cours-gratuit, Management hospitalier »",
       "url": "https://www.afro.who.int/fr/publications",
-      "note": "adresse mise à jour"
+      "note": "remplacement proposé, à confirmer"
     },
     {
       "intitule": "Banque mondiale, Health systems & service delivery",
@@ -318,7 +318,7 @@
     {
       "intitule": "Khan Academy, Biologie humaine et physiologie",
       "url": "https://fr.khanacademy.org/science/biology",
-      "note": ""
+      "note": "adresse à vérifier"
     },
     {
       "intitule": "Elsevier-Masson, Physiologie humaine et physiopathologie",
@@ -380,14 +380,14 @@
   ],
   "M10": [
     {
-      "intitule": "IRENA, Publications énergie solaire Afrique —",
+      "intitule": "IRENA, Publications énergie solaire Afrique",
       "url": "https://www.irena.org/Publications",
       "note": ""
     },
     {
-      "intitule": "USAID Powering Health, Solar for health facilities —",
-      "url": "https://www.who.int/publications/i/item/9789240053557",
-      "note": "adresse mise à jour"
+      "intitule": "OMS et partenaires, Energizing health (2023) — remplace « Powering Health » (USAID), dont la page a disparu",
+      "url": "https://www.who.int/publications/i/item/9789240066960",
+      "note": "remplacement proposé, à confirmer"
     },
     {
       "intitule": "GIZ EnDev, Énergie durable établissements de santé",
@@ -435,11 +435,6 @@
       "intitule": "AFNOR Boutique, NF EN 13306 (terminologie maintenance)",
       "url": "https://www.boutique.afnor.org/fr-fr/norme/nf-en-13306/maintenance-terminologie-de-la-maintenance/fa185755/1713",
       "note": ""
-    },
-    {
-      "intitule": "ULB-Coopération, Maintenance des équipements médicaux (ressources)",
-      "url": "https://www.who.int/publications/i/item/9789241501538",
-      "note": "adresse mise à jour"
     }
   ],
   "M12": [
@@ -523,9 +518,9 @@
       "note": ""
     },
     {
-      "intitule": "ULB-Coopération, Procédures de maintenance (PDF)",
+      "intitule": "OMS, Système informatisé de gestion de la maintenance (2011) — remplace « ULB-Coopération, Procédures de maintenance »",
       "url": "https://www.who.int/publications/i/item/9789241501415",
-      "note": "adresse mise à jour"
+      "note": "remplacement proposé, à confirmer"
     },
     {
       "intitule": "medBox, Documents techniques biomédicaux",
@@ -572,9 +567,9 @@
   ],
   "M16": [
     {
-      "intitule": "IEC,Norme 60601-1 (appareils électromédicaux)",
+      "intitule": "IEC, Norme 60601-1 (appareils électromédicaux)",
       "url": "https://www.iec.ch/homepage",
-      "note": ""
+      "note": "adresse à vérifier"
     },
     {
       "intitule": "AAMI, Ressources techniciens biomédicaux (HTM resources)",
@@ -609,9 +604,9 @@
       "note": ""
     },
     {
-      "intitule": "Guide du formateur sur la pratique des 5S (Santé Guinée, PDF)",
+      "intitule": "JICA, guide 5S-KAIZEN (PDF) — remplace « Guide du formateur 5S (Santé Guinée) »",
       "url": "https://www.jica.go.jp/activities/issues/health/5S-KAIZEN-TQM-02/ku57pq00001pi3y4-att/mad_02_01.pdf",
-      "note": "adresse mise à jour"
+      "note": "remplacement proposé, à confirmer"
     },
     {
       "intitule": "OMS, Amélioration continue de la qualité des soins",
@@ -619,7 +614,7 @@
       "note": "adresse mise à jour"
     },
     {
-      "intitule": "Afrique)",
+      "intitule": "JICA, 5S-KAIZEN, prix CAD (études de cas Afrique)",
       "url": "https://www.jica.go.jp/english/our_work/thematic_issues/health/case_materials.html",
       "note": "adresse mise à jour"
     },
@@ -688,7 +683,7 @@
       "note": ""
     },
     {
-      "intitule": "AIEA, Radiation Protection of Patients (RPOP) —",
+      "intitule": "AIEA, Radiation Protection of Patients (RPOP)",
       "url": "https://www.iaea.org/resources/rpop",
       "note": "adresse à vérifier"
     },
@@ -798,7 +793,7 @@
     {
       "intitule": "IEC, Normes appareils biomédicaux (série 60601)",
       "url": "https://www.iec.ch/homepage",
-      "note": ""
+      "note": "adresse à vérifier"
     },
     {
       "intitule": "ISO, Norme 13485 (dispositifs médicaux)",
@@ -838,9 +833,9 @@
       "note": ""
     },
     {
-      "intitule": "UTC / TSIBH, Mise en place d'une GMAO hospitalière (étude de cas)",
+      "intitule": "UTC, travaux de master sur la GMAO (résultats de recherche) — remplace l'étude de cas UTC/TSIBH",
       "url": "https://travaux.master.utc.fr/?s=GMAO",
-      "note": "adresse mise à jour"
+      "note": "remplacement proposé, à confirmer"
     },
     {
       "intitule": "DOMMS, GMAO : définitions et bonnes pratiques",

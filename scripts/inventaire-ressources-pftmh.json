@@ -70,14 +70,15 @@
   {
     "code": "HUM-F04",
     "titre": "Fiche technique — centrifugeuse de laboratoire",
-    "url": "https://humatem.org/telecharger_fiche_info/73",
+    "url": "",
     "type": "Fiche PDF",
     "equipement": "Centrifugeuse",
     "modules": [
       "M24"
     ],
     "rattachement": "propose",
-    "remarque": "Le catalogue donne la même adresse que HUM-F05 : elle ouvre la fiche du moniteur, pas celle de la centrifugeuse. Adresse à corriger par Sambel."
+    "remarque": "Le catalogue donne la même adresse que HUM-F05 : elle ouvre la fiche du moniteur, pas celle de la centrifugeuse. Adresse à corriger par Sambel.",
+    "mention": "adresse à corriger par Sambel : le lien du catalogue ouvre la fiche du moniteur"
   },
   {
     "code": "HUM-F05",
@@ -100,7 +101,8 @@
       "M23"
     ],
     "rattachement": "propose",
-    "remarque": "Le catalogue ne donnait pas d'adresse : page des tutoriels et procedures alternatives HUMATEM."
+    "remarque": "Le catalogue ne donnait pas d'adresse : page des tutoriels et procedures alternatives HUMATEM.",
+    "mention": "lien vers le portail des tutoriels HUMATEM : le guide y est à rechercher"
   },
   {
     "code": "HUM-G02",
@@ -139,7 +141,8 @@
       "M21"
     ],
     "rattachement": "propose",
-    "remarque": "L'adresse du catalogue ne repond plus : base documentaire HUMATEM."
+    "remarque": "L'adresse du catalogue ne repond plus : base documentaire HUMATEM.",
+    "mention": "adresse mise à jour : page de la base documentaire HUMATEM"
   },
   {
     "code": "HUM-G03",
@@ -153,7 +156,8 @@
       "M17"
     ],
     "rattachement": "propose",
-    "remarque": "L'adresse du catalogue ne repond plus : cours ISTIA sur la mise en place de la maintenance preventive (FR)."
+    "remarque": "L'adresse du catalogue ne repond plus : cours ISTIA sur la mise en place de la maintenance preventive (FR).",
+    "mention": "adresse mise à jour : document du catalogue introuvable, cours ISTIA sur la maintenance préventive"
   },
   {
     "code": "OMS-V01",
@@ -166,7 +170,8 @@
       "M25"
     ],
     "rattachement": "propose",
-    "remarque": "La page existe (verifiee par recherche) mais refuse les appels automatiques : a ouvrir dans un navigateur."
+    "remarque": "La page existe (verifiee par recherche) mais refuse les appels automatiques : a ouvrir dans un navigateur.",
+    "mention": "adresse à vérifier : la page du cours est introuvable"
   },
   {
     "code": "OMS-V02",

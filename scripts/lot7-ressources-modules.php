@@ -3,7 +3,9 @@
 //
 // Verse dans chaque cours les adresses web citées par sa fiche du catalogue, après vérification :
 // 161 adresses testées une par une, dont 21 remplacées parce que la page d'origine avait disparu
-// (voir docs-reference/liens-ressources-PFTMH.md pour le détail et les motifs).
+// (voir docs-reference/liens-ressources-PFTMH.md pour le détail et les motifs). Depuis l'audit du
+// 13/10/2026 : 160 adresses (doublon retiré dans M11), et tout remplacement chez un autre éditeur
+// porte la mention « remplacement proposé, à confirmer ».
 //
 // Les adresses que les sites refusent de laisser tester automatiquement sont intégrées telles
 // quelles, avec la mention « adresse à vérifier ».
@@ -87,6 +89,10 @@ foreach ($ressources as $code => $liens) {
         } else if ($lien['note'] === 'adresse à vérifier') {
             $mention = ' <em>(adresse à vérifier)</em>';
             $avecnote++;
+        } else if ($lien['note'] === 'remplacement proposé, à confirmer') {
+            // Ressource d'un autre éditeur que celle du catalogue (audit du 13/10/2026).
+            $mention = ' <em>(remplacement proposé, à confirmer)</em>';
+            $avecnote++;
         }
         $items .= '<li><a href="' . s($lien['url']) . '" target="_blank" rel="noopener">'
             . s($lien['intitule']) . '</a>' . $mention . "</li>\n";
@@ -99,17 +105,35 @@ foreach ($ressources as $code => $liens) {
 
     // Ressources de l'inventaire (HUMATEM, OMS / OpenWHO, externes).
     if (!empty($parmodule[$code])) {
-        $resume .= "<h4>Ressources repérées par le catalogue (inventaire §10)</h4>\n<ul>\n";
+        $resume .= "<h4>Ressources repérées par le catalogue (inventaire §10)</h4>\n";
+        // Attribution des licences (plan d'action, lot 8) : HUMATEM et OMS publient sous licence
+        // Creative Commons BY-NC-SA ; la ressource est citée avec son auteur, sans usage commercial.
+        $licences = array_filter($parmodule[$code], fn($r) => preg_match('/^(HUM|OMS)-/', $r['code']));
+        if ($licences) {
+            $resume .= "<p><small>Les ressources HUMATEM et OMS sont citées sous leur licence Creative "
+                . "Commons (BY-NC-SA) : usage non commercial, attribution à leur auteur, partage dans "
+                . "les mêmes conditions.</small></p>\n";
+        }
+        $resume .= "<ul>\n";
         foreach ($parmodule[$code] as $r) {
             $mention = $r['rattachement'] === 'catalogue'
                 ? ''
                 : ' <em>(rattachement proposé, à confirmer)</em>';
+            if (!empty($r['mention'])) {
+                $mention .= ' <em>(' . s($r['mention']) . ')</em>';
+            }
+            $auteur = str_starts_with($r['code'], 'HUM-') ? ' · © HUMATEM, CC BY-NC-SA'
+                : (str_starts_with($r['code'], 'OMS-') ? ' · © OMS, CC BY-NC-SA 3.0 IGO' : '');
             $titre = s($r['code'] . ' — ' . $r['titre']);
-            $resume .= $r['url']
-                ? '<li><a href="' . s($r['url']) . '" target="_blank" rel="noopener">' . $titre
-                    . '</a> · ' . s($r['type']) . $mention . "</li>\n"
-                : '<li>' . $titre . ' · ' . s($r['type'])
+            if ($r['url']) {
+                $resume .= '<li><a href="' . s($r['url']) . '" target="_blank" rel="noopener">' . $titre
+                    . '</a> · ' . s($r['type']) . $auteur . $mention . "</li>\n";
+            } else if (!empty($r['mention'])) {
+                $resume .= '<li>' . $titre . ' · ' . s($r['type']) . $auteur . $mention . "</li>\n";
+            } else {
+                $resume .= '<li>' . $titre . ' · ' . s($r['type']) . $auteur
                     . ' <em>(document à fournir : aucune adresse publique)</em>' . $mention . "</li>\n";
+            }
         }
         $resume .= "</ul>\n";
     }

@@ -224,13 +224,26 @@ foreach ($donnees as $module) {
     $nbsections = count($module['themes']) + 2;   // thèmes + évaluation + ressources
     course_create_sections_if_missing($course, range(0, $nbsections));
 
+    // Un module qui a reçu ses contenus (lot 8) : ses sections de thème et d'évaluation sont
+    // écrites par `lot8-contenu-module.php`, sans les mentions « à intégrer ». Ce script n'y
+    // touche plus — même garde que pour les Ressources (audit du 13/10/2026).
+    $aducontenu = $DB->record_exists_sql(
+        "SELECT 1 FROM {course_modules} cm JOIN {modules} m ON m.id = cm.module
+          WHERE cm.course = ? AND m.name IN ('page', 'quiz', 'assign', 'book', 'lesson', 'resource', 'scorm')",
+        [$course->id]);
+
     $sections = [];
+    // Section 0 : présentation du module (décision du 15/09) — le résumé du cours n'est pas
+    // affiché sur la page du cours en format « thématiques ».
+    $sections[0] = ['name' => null, 'summary' => $presentation];
     foreach ($module['themes'] as $i => $theme) {
         $lieu = $theme['lieu'] === 'pratique' ? 'Pratique — atelier de Dosso' : 'Théorie — en ligne';
         $sections[$i + 1] = [
             'name' => 'Thème ' . ($i + 1) . ' — ' . $theme['titre'],
-            'summary' => '<p><strong>' . $theme['code'] . '</strong> · ' . $theme['duree'] . ' h · ' . $lieu . '</p>'
+            // Codes au format du catalogue, PFTMH-Mxx-nnn (décisions du 15/09).
+            'summary' => '<p><strong>PFTMH-' . $theme['code'] . '</strong> · ' . $theme['duree'] . ' h · ' . $lieu . '</p>'
                 . '<p><em>Contenu à intégrer : support de cours, puis quiz formatif de fin de thème.</em></p>',
+            'ne_pas_ecraser' => $aducontenu,
         ];
     }
     $sections[$nbsections - 1] = [
@@ -238,6 +251,7 @@ foreach ($donnees as $module) {
         'summary' => ($module['evaluation'] ? '<p>' . s($module['evaluation']) . '</p>' : '')
             . '<p>Note sur 20, validation à partir de <strong>12/20</strong>. '
             . '<em>Épreuve à intégrer.</em></p>',
+        'ne_pas_ecraser' => $aducontenu,
     ];
     $sections[$nbsections] = [
         'name' => 'Ressources',

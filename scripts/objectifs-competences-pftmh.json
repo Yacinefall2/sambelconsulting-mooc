@@ -386,13 +386,14 @@
   "MFF4": {
     "objectifs": [
       "Concevoir et mettre en œuvre des évaluations rigoureuses et formatives qui mesurent réellement les compétences techniques acquises par les techniciens de maintenance hospitalière",
-      "Concevoir des outils d’évaluation formative et sommative (QCM, tests pratiques, grilles d’observation) adaptés aux"
+      "Concevoir des outils d’évaluation formative et sommative (QCM, tests pratiques, grilles d’observation) adaptés aux compétences techniques en maintenance hospitalière",
+      "Appliquer des techniques de feedback constructif qui motivent les apprenants et améliorent leurs performances techniques de manière continue",
+      "Analyser les résultats d’évaluation pour identifier les lacunes collectives et améliorer en continu les dispositifs de formation PFTMH"
     ],
     "competences": [
       "Concevoir des outils d'évaluation formative et sommative adaptés aux compétences techniques visées",
       "Appliquer des techniques de feedback constructif favorisant la progression des apprenants",
-      "Analyser des résultats d'évaluation pour améliorer en continu le dispositif de formation PFTMH",
-      "mon poste 7 Satisfaction générale N° Item (acquis, renseigné par le Résultat Seuil de réussite formateur/jury) 1 Évaluation théorique ≥ 70% de bonnes réponses (QCM/questions ouvertes) 2 Évaluation pratique (TP Niveau de maîtrise ≥ 3/5 noté/mise en situation) 3 Résultat global du module Validé / Non validé / À représenter"
+      "Analyser des résultats d'évaluation pour améliorer en continu le dispositif de formation PFTMH"
     ]
   }
 }

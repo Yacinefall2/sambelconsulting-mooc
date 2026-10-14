@@ -64,7 +64,9 @@ foreach ($DB->get_records_select('enrol', "enrol IN ('manual', 'self') AND cours
     cli_writeln("  → bienvenue : cours {$instance->courseid}, inscription {$instance->enrol}");
 }
 foreach ($DB->get_records('badge') as $badge) {
-    $modele = $badge->type == BADGE_TYPE_SITE ? $textes['badge_certification'] : $textes['badge_module'];
+    $cours = $badge->courseid ? $DB->get_field('course', 'shortname', ['id' => $badge->courseid]) : '';
+    $modele = $badge->type == BADGE_TYPE_SITE ? $textes['badge_certification']
+        : (str_starts_with((string) $cours, 'MFF') ? $textes['badge_formateur'] : $textes['badge_module']);
     if ($badge->messagesubject === $modele['objet'] && $badge->message === $modele['message']) {
         cli_writeln("  = badge « {$badge->name} »");
         continue;

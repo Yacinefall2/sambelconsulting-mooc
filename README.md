@@ -146,12 +146,12 @@ Les e-mails envoyés par Moodle apparaissent sur http://localhost:8025.
 Administration du site › Cours › Restaurer un cours, puis importer
 `gabarits/gabarit-addie-v1-final-2026-09-15.mbz`.
 
-### 10. Appliquer les réglages des lots 2 et 3 par script
+### 10. Appliquer les réglages des lots 2 à 8 par script, dans cet ordre
 
 ```bash
 docker exec mooc_php php /var/www/scripts/lot2-permissions-roles.php --dry-run   # prévisualiser
 docker exec mooc_php php /var/www/scripts/lot2-permissions-roles.php             # permissions des rôles
-docker exec mooc_php php /var/www/scripts/lot2-auto-inscription.php              # création de compte avec activation par e-mail
+docker exec mooc_php php /var/www/scripts/lot2-auto-inscription.php              # création de compte en ligne fermée (comptes des admis)
 docker exec mooc_php php /var/www/scripts/lot2-nom-support.php                   # signature des e-mails : « L'équipe Sambel Consulting »
 docker exec mooc_php php /var/www/scripts/reglages-niger.php                     # fuseau Africa/Niamey et pays par défaut Niger
 docker exec mooc_php php /var/www/scripts/lot2-champ-categorie-professionnelle.php  # options = public cible du catalogue PFTMH
@@ -167,6 +167,15 @@ docker exec mooc_php php /var/www/scripts/lot5-messages.php                     
 docker exec mooc_php php /var/www/scripts/lot5-inscription.php                      # catégorie professionnelle à l'inscription
 docker exec mooc_php php /var/www/scripts/lot6-cache-redis.php                      # caches Moodle dans Redis
 docker exec mooc_php php /var/www/scripts/lot6-mobile.php                           # application mobile et hors ligne
+docker exec mooc_php php /var/www/scripts/lot6-securite.php                         # verrouillage après 10 échecs de connexion
+docker exec mooc_php php /var/www/scripts/lot2-cohorte-apprenants.php               # cohorte « Tous les Apprenants » (si absente)
+docker exec mooc_php php /var/www/scripts/lot7-creation-cours.php                   # 31 cours, sections par thème
+docker exec mooc_php php /var/www/scripts/lot7-certification-cours.php              # inscription par cohorte, validation, attestation, badge
+docker exec mooc_php php /var/www/scripts/lot7-ressources-modules.php               # ressources du catalogue (section « Ressources »)
+docker exec mooc_php php /var/www/scripts/lot7-tutoriels-emplacements.php           # emplacements réservés des 11 tutoriels
+docker exec mooc_php php /var/www/scripts/lot8-contenu-module.php M01               # contenus d'un module (un appel par module rédigé)
+docker exec mooc_php php /var/www/scripts/lot8-certificat-global.php                # certificat de fin de programme (27 modules)
+docker exec mooc_php php /var/www/scripts/lot7-visibilite-cours.php --selon-contenu # n'ouvre que les modules qui ont du contenu
 bash scripts/sauvegarde.sh          # (hôte) sauvegarde chiffrée : base + fichiers, rétention 30 jours
 bash scripts/restauration.sh sauvegardes/pftmh-<horodatage>   # (hôte) restauration complète
 ```
@@ -180,7 +189,7 @@ méthodes d'inscription) sont décrits dans [JOURNAL-INSTALLATION.md](JOURNAL-IN
 |---|---|
 | `scripts/lot2-permissions-roles.php` | Retire gestion des comptes, inscriptions et droits d'accès aux rôles autres qu'Administrateur (cahier des charges §8.1) |
 | `scripts/lot2-verifier-permissions.php` | Affiche la matrice des permissions par rôle |
-| `scripts/lot2-auto-inscription.php` | Active la création de compte par l'apprenant, avec activation par e-mail |
+| `scripts/lot2-auto-inscription.php` | Ferme la création de compte en ligne : comptes créés par l'équipe à partir de la liste des admis (décision du 14/10/2026) ; `--ouvrir` la rouvre |
 | `scripts/lot2-nom-support.php` | Nom affiché en signature et comme expéditeur des e-mails (`--name=...`) |
 | `scripts/reglages-niger.php` | Réglages régionaux : fuseau Africa/Niamey (comptes alignés dessus) et pays par défaut Niger |
 | `scripts/lot2-champ-categorie-professionnelle.php` | Options du champ « Catégorie professionnelle » reprises du public cible du catalogue PFTMH |
@@ -194,7 +203,18 @@ méthodes d'inscription) sont décrits dans [JOURNAL-INSTALLATION.md](JOURNAL-IN
 | `scripts/lot5-inscription.php` | Catégorie professionnelle obligatoire à l'inscription ; demandes de création de cours désactivées |
 | `scripts/lot6-cache-redis.php` | Caches applicatifs de Moodle dans Redis (à rejouer après restauration) |
 | `scripts/lot6-mobile.php` | Application mobile : services web et téléchargement hors ligne |
-| `scripts/lot6-supprimer-donnees-test.php` | Données de test : liste, puis suppression avec `--confirmer` |
+| `scripts/lot6-securite.php` | Verrouillage du compte après 10 échecs ; signale un administrateur nommé « admin » (et l'absence de reCAPTCHA si l'inscription est rouverte) |
+| `scripts/lot6-supprimer-donnees-test.php` | Données de test (comptes, cours, badges, traces, inscription du gabarit) : liste, puis suppression avec `--confirmer` |
+| `scripts/lot2-cohorte-apprenants.php` | Crée la cohorte « Tous les Apprenants » sur une installation vierge |
+| `scripts/lot7-creation-cours.php` | 31 cours du catalogue : description, objectifs, compétences, sections par thème (`--verifier`) |
+| `scripts/lot7-certification-cours.php` | Par cours : inscription par cohorte, critères de validation, attestation, badge (`--verifier`) |
+| `scripts/lot7-ressources-modules.php` | Section « Ressources » : liens vérifiés, inventaire §10, bibliographie (`--verifier`) |
+| `scripts/lot7-tutoriels-emplacements.php` | Étiquettes cachées réservant la place des 11 tutoriels (rattachements à confirmer) |
+| `scripts/lot7-visibilite-cours.php` | Visibilité des modules : `--selon-contenu` n'ouvre que les modules remplis |
+| `scripts/lot8-contenu-module.php` | Contenus d'un module depuis `scripts/contenu/<code>/` : pages, quiz, évaluation sommative (`--verifier`, `--reconstruire`) |
+| `scripts/lot8-certificat-global.php` | Cours de certification, certificat global et badge « Certification PFTMH » |
+| `scripts/lot8-test-parcours.php`, `scripts/lot8-test-certificat-global.php` | Tests de la certification d'un module et du certificat global, avec `--nettoyer` |
+| `scripts/lot8-retirer-activite.php` | Retire une activité, sauf si un apprenant y a déjà travaillé |
 | `scripts/sauvegarde.sh`, `scripts/restauration.sh` | Sauvegarde chiffrée AES-256 et restauration complète (testée : 2 min 25 s) |
 | `scripts/audit-accessibilite.js` | Audit WCAG 2.1 A/AA (axe-core) des pages principales |
 | `scripts/lot2-comptes-test-roles.php` | Crée un compte de test par rôle : `apprenant.test`, `tuteur.test`, `formateur.test`, `gestionnaire.test` (`--password=...`) |

@@ -271,7 +271,7 @@ ou import CSV par lot, activation par e-mail ».
 | Réglage | Valeur |
 |---|---|
 | Méthode d'authentification | « Auto-inscription par courriel » (`auth_email`) — déjà activée |
-| Création de compte (`registerauth`) | `email` — appliqué par `scripts/lot2-auto-inscription.php` (tracé dans le journal de configuration Moodle) |
+| Création de compte (`registerauth`) | `email` — appliqué par `scripts/lot2-auto-inscription.php` (tracé dans le journal de configuration Moodle). *Fermée le 14/10/2026 : voir « Accès réservé aux admis » au lot 8.* |
 | reCAPTCHA | Non activé |
 
 Test de bout en bout (15/09, 10:46) : création du compte `inscription.test` (non confirmé)
@@ -498,7 +498,7 @@ attendant la charte graphique du prestataire design.
 
 | # | Réglage | Valeur |
 |---|---|---|
-| T1 | Couleur principale du thème Boost | Bleu Sambel foncé **#0B5E8C** (le bleu du logo #179BD7 n'atteint pas le contraste AA sur blanc) ; vert Sambel **#0F6B3C** en accent (`$success`) |
+| T1 | Couleur principale du thème Boost | Bleu Sambel foncé **#0B5E8C** (le bleu du logo #179BD7 n'atteint pas le contraste AA sur blanc) ; vert Sambel **#0F6B3C** en accent (`$success`) — *remplacés le 25/09/2026 par la charte Sambel (section « Charte graphique » plus bas)* |
 | T1 | Habillage (SCSS versionné) | Fond de page gris très clair, liseré vert sous la barre du haut, blocs arrondis avec ombre légère, liens soulignés dans le texte (WCAG 1.4.1) |
 | T2 | Logos | Barre du haut : logo Sambel seul ; page de connexion et page d'accueil : logos Sambel et Enabel côte à côte (`assets/logos/logos-sambel-enabel.png`) ; icône d'onglet : symbole « S » de Sambel (`favicon-sambel.png`) |
 | A1 | Page d'accueil **publique** | Bandeau dégradé bleu-vert (logos, sigle PFTMH, titre, MS/HP, Enabel, boutons « Créer un compte » / « Se connecter »), 4 chiffres clés, objectif, 3 cartes (public visé, programme, certification) — textes du catalogue ; cours rangés par catégorie (`frontpage` = liste combinée ; connecté : « Mes cours » d'abord) ; en-tête de page en double masqué |
@@ -566,7 +566,8 @@ Test complet le 21/09/2026 (inscription, e-mail, confirmation, connexion) : comp
 cohorte et inscrit au cours synchronisé. Démonstration (22/09/2026) : synchronisation « Tous les
 Apprenants » ajoutée au cours de test `TEST-LOT3`, où le compte de test `aminata.test` (créé par le
 formulaire d'inscription) voit le cours sur son tableau de bord. **Au lot 7** : synchronisation de la cohorte « Tous les
-Apprenants » sur les 27 modules (pas sur les MFF) ; comme elle n'envoie pas le message « Bienvenue
+Apprenants » sur les 27 modules (pas sur les MFF — une synchronisation posée par erreur sur les
+4 MFF a été retirée le 13/10/2026, après l'audit) ; comme elle n'envoie pas le message « Bienvenue
 dans un module », les apprenants reçoivent seulement le message de création de compte.
 
 ### Reporté au lot 7
@@ -779,7 +780,7 @@ pédagogiques relèvent du lot 8**.
 | Notes de passage 12/20 et achèvement par la note | 31 | idem |
 | Attestations de réussite (modèle de site du lot 4, masquées sous 60 %) | **31** | idem |
 | Badges de module (achèvement du cours) | **31** | idem |
-| Adresses web vérifiées, versées dans la section Ressources | **161** | `lot7-ressources-modules.php` |
+| Adresses web vérifiées, versées dans la section Ressources | **161** (160 après l'audit du 13/10) | `lot7-ressources-modules.php` |
 | Ressources de l'inventaire §10 (HUMATEM, OMS/OpenWHO, externes) | 25 | idem |
 | Références bibliographiques sans adresse (ouvrages, normes, textes) | 181 | idem |
 | Emplacements réservés de tutoriels, **cachés aux apprenants** | 11 | `lot7-tutoriels-emplacements.php` |
@@ -790,9 +791,25 @@ contenu » (décision du 13/10).
 ### Liens du catalogue : 161 adresses vérifiées une par une
 
 Chaque adresse citée par une fiche a été testée (`docs-reference/liens-ressources-PFTMH.md`) :
-**127 accessibles**, **22 remplacées** par la ressource équivalente du même éditeur avec le motif
-du remplacement, **12 à ouvrir à la main** (les sites refusent la vérification automatique ; elles
-portent la mention « adresse à vérifier » dans la plateforme).
+**127 accessibles**, **21 remplacées** avec le motif du remplacement, **12 à ouvrir à la main**
+(les sites refusent la vérification automatique ; elles portent la mention « adresse à vérifier »
+dans la plateforme).
+
+**Repris après l'audit du 13/10/2026** — l'audit a montré que plusieurs « remplacements par le
+même éditeur » pointaient en fait vers un autre éditeur, et qu'une adresse OMS menait à une
+publication sans rapport. État actuel de `scripts/liens-modules-pftmh.json` : **160 adresses**
+(un doublon retiré dans M11) :
+
+| Mention affichée dans la plateforme | Nombre | Sens |
+|---|---|---|
+| aucune | 119 | adresse du catalogue, accessible |
+| « adresse mise à jour » | 12 | même document, chez le même éditeur, à une nouvelle adresse |
+| « remplacement proposé, à confirmer » | 8 | document d'un autre éditeur (M04, M06, M09, M10, M14, M17, M19, M27) : à valider par Sambel |
+| « adresse à vérifier » | 21 | site qui refuse la vérification automatique, ou fichier qui n'est pas le bon |
+
+Les ressources HUMATEM et OMS portent désormais leur licence (« © HUMATEM, CC BY-NC-SA »,
+« © OMS, CC BY-NC-SA 3.0 IGO »), et cinq ressources de l'inventaire une mention qui dit ce qui
+cloche (HUM-F04 sans adresse : le lien du catalogue ouvrait une autre fiche).
 
 ### Coquilles du catalogue corrigées côté plateforme
 
@@ -876,8 +893,11 @@ où chaque élément est posé.
 |---|---|---|
 | Présentation | Pré-test diagnostique, 10 questions | non noté, tentatives illimitées |
 | Thèmes 1 à 5 | Un support de cours et un quiz formatif par thème | non notés |
-| Évaluation | QCM sommatif, 20 questions | **/10**, une tentative, ordre aléatoire |
-| Évaluation | Étude de cas, énoncé + 10 questions | **/10**, une tentative |
+| Évaluation | QCM sommatif, 20 questions | **/10**, nouvelle tentative 12 h après un échec, 1 h 30, ordre aléatoire |
+| Évaluation | Étude de cas, situation + 10 questions | **/10**, mêmes règles ; la situation reste en tête de page |
+
+Réglages des deux épreuves détaillés plus bas (« Évaluations sommatives : décisions du 13/10 ») ;
+la première version, à une seule tentative, a été remplacée le jour même.
 
 **14 activités** dans le cours (13 créées ici, plus l'attestation du lot 7) et **77 questions**
 dans la banque du cours. Le thème 4, pratique, est un guide de la séance de l'atelier de Dosso :
@@ -937,8 +957,11 @@ personnalisation de la langue française.
 | Vérification publique | Adresse du QR code ouverte dans un navigateur **non connecté** (Playwright) | « Vérifié », avec nom, cours, document et date |
 | Rendu du PDF | PDF téléchargé et converti en image | A4 paysage conforme au modèle du lot 4, QR code et code de vérification présents |
 
-Toutes les traces de ces tests ont été effacées (`--nettoyer`) : aucune note, aucun badge, aucun
-certificat délivré ne subsiste pour les comptes de test issus de ces essais.
+Les traces de ces tests ont été effacées (`--nettoyer`) : aucune note, aucun badge, aucun
+certificat issu de ces essais ne subsiste dans les modules M01 à M27 ni dans le cours de
+certification. Restent, volontairement, les deux badges et les deux attestations délivrés à
+`apprenant.test` dans les cours de test du lot 4 (`TEST-LOT3`, `TEST-CERTIF`) : ils partent avec
+`lot6-supprimer-donnees-test.php`.
 
 **Point relevé sans incidence** : l'adresse de vérification qui porte un `contextid` affiche bien le
 résultat, puis bascule vers la page de connexion au bout de deux secondes (appel JavaScript du
@@ -1024,10 +1047,125 @@ retombe à 6,96/20, sous le seuil.
 Ce qui avait été délivré à tort avant la correction — achèvement de M01, attestation, badge —
 **n'est pas retiré automatiquement** par Moodle.
 
+### Audit complet du 13/10/2026 et corrections
+
+Audit demandé par l'utilisatrice, mené par huit relecteurs indépendants, chacun sur un domaine :
+contenu de M01 (exactitude technique), questions et évaluations, données issues du catalogue,
+ressources et liens, certification, sécurité, déploiement et sauvegardes, interface et
+accessibilité. Chaque constat a été revérifié avant correction.
+
+**Contenus de M01** (`scripts/contenu/M01/`, puis `lot8-contenu-module.php M01 --reconstruire`) :
+
+- thème 4 : prophylaxie post-exposition « au plus tard 72 heures » (OMS) ; lavage à l'eau et au
+  savon après un accident d'exposition au sang, sans eau de Javel ; nouvelle partie sur la
+  réanimation cardio-pulmonaire, avec sa grille d'observation ; séquence de la séance de Dosso
+  recalée (15/30/45/45/40/35/30 min) ; mise en garde haute tension ; brûlure mesurée en
+  « moitié de la paume » ;
+- thème 5 : les articles des textes nigériens ne sont plus cités de mémoire — encadré « À
+  compléter par le formateur » ; délais CNSS « à préciser » ; Convention C155 citée par ses
+  articles 4, 13 et 19 ; hiérarchie des mesures rattachée à ILO-OSH 2001 (§3.10.1) ; normes
+  CEI 62353 et CEI 60364-7-710 ;
+- thème 2 : durée du contact et trajet du courant, seuil 30 mA en moins de 0,3 s, classes
+  d'isolation I/II et parties appliquées B/BF/CF, durées de l'hygiène des mains, nouvelle partie
+  « nettoyer, désinfecter, stériliser » avec la décontamination au chlore à 0,5 % ;
+- thème 3 : gants « de classe adaptée », hygiène des mains après le retrait des gants ;
+- questions (77) : réponses corrigées (dont T4-04, 72 h), sept distracteurs absurdes remplacés,
+  pénalités des QCM à réponses multiples homogénéisées (somme −100 %).
+
+M01 reconstruit (13 activités, 77 questions), puis chaîne de certification rejouée sur
+`apprenant.test` — 20/20, module achevé, badge, attestation — et nettoyée.
+
+**Données du catalogue** : objectifs et compétences de MFF4 et bibliographie de MFF4 (texte
+tronqué), deux références ajoutées à MFF2, codes de thèmes de M17, M19 et des MFF, modalités
+d'évaluation reprises mot pour mot des fiches ; pourcentages contrôlés, inchangés.
+
+**Ressources** : voir « Liens du catalogue » au lot 7 (160 adresses, mentions, licences).
+**Tutoriels** : les 11 emplacements ont été déplacés pour suivre la question Q11 envoyée à Sambel
+(M21, M22, M23, M24), tous marqués « rattachement à confirmer » ; les anciennes étiquettes ont été
+supprimées.
+
+**Plateforme** :
+
+| Correction | Où | Vérifié |
+|---|---|---|
+| Synchronisation de cohorte retirée des 4 MFF | `lot7-certification-cours.php` | oui : 0 inscrit |
+| Verrouillage du compte après 10 échecs de connexion | `lot6-securite.php` (nouveau) | oui |
+| Erreurs PHP non affichées aux visiteurs, envoyées au journal | `docker/php/php.ini` | **non** : prend effet à la prochaine construction de l'image |
+| Page de connexion et formulaires lisibles sur téléphone (320 à 412 px), contraste des liens | `assets/theme/pftmh.scss` | oui, captures Playwright |
+| Message de confirmation de compte : plus de promesse de modules qui ne sont pas ouverts | `textes-messages-pftmh.php` | texte en place ; envoi d'un message non retesté |
+| Message de badge propre aux modules de formateurs | idem, `lot5-messages.php` | non (aucun MFF n'est ouvert) |
+| Nettoyage avant ouverture : badge de site de test, traces des comptes de test, inscription du gabarit par la cohorte | `lot6-supprimer-donnees-test.php` | liste seulement ; `--confirmer` non exécuté |
+| Cohorte « Tous les Apprenants » créée sur une installation vierge | `lot2-cohorte-apprenants.php` (nouveau) | oui (cohorte existante détectée) |
+| Copie de sauvegarde hors serveur obligatoire en production, sans suppression en miroir | `scripts/sauvegarde.sh` | syntaxe seulement |
+| Nom de projet Docker fixe ; commentaire du renouvellement HTTPS corrigé | `docker-compose.prod.yml` | oui (`docker compose config`) |
+| Mot de passe des comptes de test retiré du dépôt | `audit-accessibilite.js` (variable `MDP_TEST`) | non relancé |
+| Procédure de déploiement : maintenance, remplacement de `localhost:8080` dans la base, cron de sauvegarde et rechargement de Nginx, XSendfile, compte « admin » | `PROCEDURE-DEPLOIEMENT.md` | à dérouler au lot 9 |
+
+**Laissé en suspens, faute de décision** : signataires d'Enabel et du ministère ; questionnaires de
+satisfaction ; cohortes par session ou par district ; notation des travaux pratiques ; sens exact
+de « +27 » ; volume des contenus de M01 et équilibrage des QCM (longueur des réponses, banque plus
+large) ; articles des textes nigériens, à fournir par le formateur.
+
+### Accès réservé aux admis (décision du 14/10/2026)
+
+Le catalogue (p. 11) fixe des conditions d'admission : CAP, BAP ou BTS, ou validation des acquis
+(OPM et TPM avec trois ans d'expérience) ; accord préalable du directeur de l'établissement ;
+sélection par le comité du ministère de la Formation professionnelle et technique. Ces contrôles se
+font hors de la plateforme. Jusqu'ici, n'importe qui pouvait créer un compte et suivre les modules.
+
+Décision : **on suit le catalogue**. La création de compte en ligne est fermée ; l'équipe crée les
+comptes des admis par import CSV, avec la cohorte « Tous les Apprenants » (procédure : étape
+11 bis de `PROCEDURE-DEPLOIEMENT.md`). Les caractéristiques MOOC admettent cette voie (« inscription
+manuelle, auto-inscription ou import CSV par lot »).
+
+| Élément | Changement |
+|---|---|
+| `registerauth` | `email` → vide (`lot2-auto-inscription.php`, `--ouvrir` pour revenir en arrière) |
+| Page de connexion | Consigne « accès réservé aux candidats retenus… identifiants envoyés par e-mail » (`auth_instructions`) |
+| Page d'accueil | Bouton « Créer un compte » retiré ; reste « Se connecter » et la même consigne (`lot5-identite-visuelle.php`) |
+| `/login/signup.php` | Renvoi vers la page de connexion au lieu du message anglais de Moodle (`docker/nginx/moodle-commun.conf`) |
+| Plugin `local_pftmh` | Laissé en place, mais inactif : il ne traite que les comptes créés en ligne |
+
+Testé avec Playwright sur un admis fictif (`admis.test`) importé par CSV. Résultats : e-mail
+d'identifiants reçu dans Mailpit, changement du mot de passe imposé, profil à compléter
+(catégorie professionnelle obligatoire), puis M01 et le cours de certification visibles. Le
+compte a ensuite été supprimé.
+
+**Effet de bord connu** : le conteneur Nginx monte `moodle-commun.conf` comme fichier seul ; une
+modification faite depuis Windows n'est vue qu'après `docker compose up -d --force-recreate nginx`.
+
+### Décisions du 14/10/2026, prises une par une
+
+| Sujet | Décision | Appliqué |
+|---|---|---|
+| Questionnaire de satisfaction | En fin de chaque module, anonyme, copié du modèle « Satisfaction à chaud » du catalogue (§13.2) ; sans effet sur l'achèvement ni sur l'attestation | M01 : posé dans la section Évaluation par `lot8-contenu-module.php` (étape « 3 ter »), donc posé automatiquement dans chaque module rempli |
+| Travaux pratiques notés | Un **devoir sans remise** par TP, noté sur 20 par le formateur avec une grille de critères ; poids selon la fiche (ex. 60 % TP / 40 % QCM) | Règle à appliquer avec le contenu de chaque module concerné ; M01 n'a pas de TP noté |
+| Signataires du certificat global | Fonction seule, sans nom, jusqu'à la réponse de Sambel (Q19) : « Le Représentant résident — Enabel au Niger », « Le Ministre de la Santé Publique — et de l'Hygiène Publique » | `lot4-certification.php --recreer-modeles`, puis `lot8-certificat-global.php --recharger-modele` ; aperçu PDF contrôlé |
+| « +27 » sur la page d'accueil | Conservé | — |
+| QCM sommatif de M01 | Banque élargie, tirage au hasard, bonnes réponses non repérables à leur longueur | Voir ci-dessous |
+| Volume de M01 | Laissé au formateur : les supports (10 à 15 min de lecture par thème, pour 2 à 6 h prévues) sont une base qu'il complète | Signalé ci-dessous, dans « Ce qui reste à faire » |
+
+**QCM sommatif de M01 — banque et tirage.** 41 questions (20 d'origine et 21 nouvelles, toutes
+tirées des supports de M01), rangées en une sous-catégorie par thème. Chaque tentative tire 20
+questions **proportionnellement aux heures de la fiche** : 6 dans le thème 1 (6 h), 4 dans chacun
+des thèmes 2 à 4 (4 h), 2 dans le thème 5 (2 h). Un thème ne peut donc pas disparaître du tirage.
+Dans 9 questions à une réponse, la bonne réponse était nettement la plus longue : les réponses ont
+été réécrites à longueur comparable (contrôle automatique : aucune bonne réponse ne dépasse les
+autres de plus de 15 %). Parmi les nouvelles questions à plusieurs réponses, certaines ont deux
+réponses fausses : on ne peut plus deviner qu'il y en a toujours exactement une. Clé `tirage` de
+`structure.json` ; questions marquées par thème dans `questions.json`.
+
+Vérifié avec Playwright sur `apprenant.test` : deux tentatives successives proposent 20 questions
+chacune, dont 12 différentes ; consigne de l'épreuve et questionnaire de satisfaction capturés.
+Tentatives effacées ensuite (`lot8-test-parcours.php --nettoyer`). **Non testé** : l'envoi d'une
+réponse au questionnaire de satisfaction et la lecture des résultats par l'équipe.
+
 ### Ce qui reste à faire au lot 8
 
 - **26 modules sur 27 n'ont aucun contenu** ; les 4 modules de formation de formateurs non plus.
-- Les contenus de M01 **n'ont été validés par personne** : c'est une version de travail.
+- Les contenus de M01 **n'ont été validés par personne** : c'est une version de travail. Le
+  formateur devra aussi les **compléter pour atteindre la durée de la fiche** (16 h de théorie ; les
+  supports actuels représentent 10 à 15 minutes de lecture par thème) — décision du 14/10/2026.
 - Le format des 30 autres modules reste à choisir : cours rédigés comme M01, ou parcours guidés de
   lecture des ressources du catalogue.
 - Les 11 tutoriels et le référentiel national du Ministère n'existent pas chez nous (questions Q9
@@ -1111,7 +1249,7 @@ rendent rejouables, sur un poste vierge ou sur le serveur, les réglages faits p
 | `lot2-permissions-roles.php` | Applique la règle des permissions du lot 2 (`--dry-run` pour prévisualiser) |
 | `lot2-verifier-permissions.php` | Affiche la matrice des permissions par rôle (lecture seule) |
 | `lot2-comptes-test-roles.php` | Crée les 4 comptes de test par rôle (`--password=...`) |
-| `lot2-auto-inscription.php` | Active la création de compte par l'apprenant avec activation par e-mail |
+| `lot2-auto-inscription.php` | Ferme la création de compte en ligne (décision du 14/10/2026) ; `--ouvrir` la rouvre |
 | `lot2-nom-support.php` | Nom de support utilisé en signature des e-mails (`--name=...`) |
 | `reglages-niger.php` | Fuseau du site Africa/Niamey, comptes alignés sur le fuseau du site, pays par défaut Niger |
 | `lot2-champ-categorie-professionnelle.php` | Options du champ « Catégorie professionnelle » = public cible du catalogue PFTMH |

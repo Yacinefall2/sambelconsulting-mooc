@@ -7,7 +7,8 @@
 //   T2  logos : logo Sambel dans la barre du haut ; logos Sambel et Enabel côte à côte sur la
 //       page de connexion ; icône d'onglet = symbole « S » du logo Sambel
 //   A1  page d'accueil publique : logos, présentation du programme (textes du catalogue PFTMH),
-//       boutons « Créer un compte » / « Se connecter », emplacement caché pour les témoignages
+//       bouton « Se connecter » (plus de « Créer un compte » : comptes créés par l'équipe à
+//       partir de la liste des admis, décision du 14/10/2026), emplacement caché pour les témoignages
 //
 // Images versionnées dans assets/logos/. Chaque changement de réglage est tracé dans le journal
 // de configuration. Idempotent : un fichier modifié dans assets/ remplace l'ancien.
@@ -196,7 +197,8 @@ $presentation = <<<'HTML'
 <span>Sant&eacute; et s&eacute;curit&eacute;</span>
 </div>
 </div>
-<div class="pftmh-actions"><a class="btn btn-light btn-lg" href="/login/signup.php">Cr&eacute;er un compte</a><a class="btn btn-outline-light btn-lg" href="/login/index.php">Se connecter</a></div>
+<div class="pftmh-actions"><a class="btn btn-light btn-lg" href="/login/index.php">Se connecter</a></div>
+<p class="pftmh-note">Acc&egrave;s r&eacute;serv&eacute; aux candidats retenus par le comit&eacute; de s&eacute;lection : vos identifiants vous sont envoy&eacute;s par e-mail.</p>
 </div>
 <div class="pftmh-mosaique">
 <figure><img src="@@PLUGINFILE@@/accueil-1-techniciens.jpg" alt="Deux techniciens en intervention sur un &eacute;quipement biom&eacute;dical"></figure>

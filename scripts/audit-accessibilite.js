@@ -2,9 +2,10 @@
 //
 // Usage (depuis mooc-pftmh-docker/, plateforme démarrée, comptes de test présents) :
 //   docker run --rm --network host --user root --entrypoint sh -v "$PWD/scripts:/work" \
-//     zenika/alpine-chrome:with-puppeteer -c 'cd /usr/src/app && npm i --silent axe-core@4 \
+//     -e MDP_TEST="<mot de passe des comptes de test>" zenika/alpine-chrome:with-puppeteer -c 'cd /usr/src/app && npm i --silent axe-core@4 \
 //     && cp /work/audit-accessibilite.js . && node audit-accessibilite.js'
 // Résultat détaillé : scripts/resultats.json (non versionné).
+// Le mot de passe des comptes de test est lu dans MDP_TEST : il n'est pas écrit dans le dépôt.
 //
 // Limite : un outil automatique ne couvre qu'une partie des critères WCAG ; l'audit formel du
 // lot 11 ajoute les vérifications manuelles (clavier, lecteur d'écran, sous-titres…).
@@ -12,6 +13,11 @@ const puppeteer = require('puppeteer');
 const fs = require('fs');
 const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = 'http://localhost:8080';
+const MDP_TEST = process.env.MDP_TEST;
+if (!MDP_TEST) {
+  console.error('Variable MDP_TEST absente : mot de passe des comptes de test.');
+  process.exit(1);
+}
 
 async function audit(page, nom, url) {
   await page.goto(BASE + url, {waitUntil: 'networkidle0', timeout: 90000});
@@ -28,7 +34,7 @@ async function audit(page, nom, url) {
 async function connexion(page, user) {
   await page.goto(BASE + '/login/index.php', {waitUntil: 'networkidle0'});
   await page.type('#username', user);
-  await page.type('#password', 'Test2026!');
+  await page.type('#password', MDP_TEST);
   await Promise.all([page.waitForNavigation({waitUntil: 'networkidle0'}), page.click('#loginbtn')]);
 }
 

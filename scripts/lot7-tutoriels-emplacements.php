@@ -9,8 +9,9 @@
 //     (vidéo, livret, quiz) ne nous ont pas été remis — question Q9, bloquante.
 //   3 tutoriels « districts » (T-N01 à T-N03) : à produire en 2026 — question Q10.
 //
-// Le rattachement à un module vient du catalogue quand il le donne ; sinon il est proposé, et
-// marqué « à confirmer » pour trois d'entre eux (T-P03, T-P04, T-P08 — question Q11).
+// Le catalogue ne rattache aucun tutoriel à un module : les 11 rattachements sont des propositions,
+// alignées sur la question Q11 envoyée à Sambel, et tous marqués « à confirmer » (audit du
+// 13/10/2026 ; les premiers emplacements, posés ailleurs, ont été retirés).
 //
 // Idempotent : un emplacement déjà posé n'est pas recréé.
 //

@@ -32,6 +32,19 @@ TXT,
 TXT,
     ],
 
+    // Modules de formation de formateurs (MFF1 à MFF4) : hors des 27 modules du certificat de fin
+    // de programme (décision du 17/09), donc sans la phrase sur le certificat (audit du 13/10).
+    'badge_formateur' => [
+        'objet' => 'Félicitations, vous avez validé un module de formation de formateurs du PFTMH !',
+        'message' => <<<'TXT'
+<p>Bonjour %username%,</p>
+<p>Félicitations ! Vous avez validé le module « %badgename% » de la formation de formateurs du Programme de Formation des Techniciens de Maintenance Hospitalière.</p>
+<p>Votre badge numérique vous a été délivré. Il est vérifiable en ligne et vous pouvez le partager sur LinkedIn : %badgelink%</p>
+<p>Votre attestation de réussite (PDF) vous parvient dans un message séparé.</p>
+<p>L'équipe Sambel Consulting</p>
+TXT,
+    ],
+
     'badge_certification' => [
         'objet' => 'Félicitations, vous avez terminé le programme PFTMH !',
         'message' => <<<'TXT'
@@ -56,7 +69,7 @@ Pour activer votre compte, cliquez sur le lien ci-dessous :
 
 <a href="{$a->link}">Confirmer mon compte</a>
 
-Une fois votre compte activé, l\'équipe du programme vous inscrit aux modules de votre session. Ils apparaîtront alors sur votre tableau de bord.
+Dès votre première connexion, les modules du programme ouverts aux apprenants apparaissent sur votre tableau de bord.
 
 Chaque module validé avec une note d\'au moins 12/20 vous donne une attestation de réussite et un badge ; la validation des 27 modules vous donne le certificat de fin de programme.
 

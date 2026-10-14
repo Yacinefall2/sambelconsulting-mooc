@@ -43,6 +43,10 @@ sudo ufw --force enable
 `PermitRootLogin no`, puis `sudo systemctl restart ssh`. Vérifier qu'une **deuxième session SSH
 fonctionne** avant de fermer la première.
 
+Facultatif : changer le port SSH (`Port 2222` par exemple) réduit le bruit des tentatives
+automatiques. Dans ce cas, ouvrir ce port dans le pare-feu (`sudo ufw allow 2222/tcp`) **avant**
+de redémarrer SSH, puis fermer le 22 (`sudo ufw delete allow OpenSSH`).
+
 ## 2. Installer Docker
 
 ```bash
@@ -86,9 +90,19 @@ MOODLE_SMTP_SECURE=tls
 MOODLE_SMTP_USER=<identifiant SES>
 MOODLE_SMTP_PASS=<mot de passe SES>
 MOODLE_NOREPLY_ADDRESS=noreply@mooc-sambelconsulting.com
+MOODLE_XSENDFILE=1
+IMAGE_TAG=<date du déploiement, par exemple 2026-11-15>
 BACKUP_PASSPHRASE=<phrase secrète longue, conservée hors du serveur>
-BACKUP_DESTINATION_DISTANTE=<dossier de copie hors VPS, ou vide>
+BACKUP_DESTINATION_DISTANTE=<copie hors VPS, obligatoire : utilisateur@serveur:/chemin>
 ```
+
+- `MOODLE_XSENDFILE=1` : les fichiers (vidéos, PDF) sont servis directement par Nginx, sans
+  occuper PHP. **À vérifier après le démarrage** : ouvrir un PDF d'un module et une attestation.
+- `IMAGE_TAG` : une étiquette par déploiement permet de revenir aux images précédentes (étape 12).
+- `BACKUP_DESTINATION_DISTANTE` : en production, la sauvegarde sort en erreur si elle est vide.
+
+Le projet Docker s'appelle `mooc-pftmh-docker` quel que soit le dossier du clone (fixé dans
+`docker-compose.prod.yml`) : les noms de volumes de l'étape 6 restent valables.
 
 ```bash
 chmod 600 .env   # lisible seulement par son propriétaire
@@ -120,7 +134,8 @@ docker run --rm -v mooc-pftmh-docker_letsencrypt:/etc/letsencrypt \
 docker stop certbot-temp
 ```
 
-Le renouvellement est ensuite automatique (service `certbot` de la pile, toutes les 12 h).
+Le renouvellement est ensuite automatique (service `certbot` de la pile, toutes les 12 h). Nginx
+doit être rechargé pour prendre le nouveau certificat : c'est la tâche cron de l'étape 10.
 
 ## 7. Démarrer la plateforme
 
@@ -133,7 +148,8 @@ docker compose -f docker-compose.prod.yml ps   # 6 services « Up »
 
 **Cas normal : reprise de la plateforme construite en local.**
 
-Sur le poste de développement :
+Sur le poste de développement, **après avoir effacé les traces de test** (étape 9, « Après les
+tests ») — sinon elles partent en production avec la sauvegarde :
 
 ```bash
 bash scripts/sauvegarde.sh
@@ -147,17 +163,31 @@ COMPOSE="docker compose -f docker-compose.prod.yml" \
   bash scripts/restauration.sh sauvegardes/pftmh-<horodatage>
 ```
 
-Puis mettre l'adresse du site à jour dans la base (elle vient de `localhost:8080`) :
+Mettre tout de suite le site en **maintenance** : il ne doit pas être ouvert avant les
+vérifications de l'étape 9.
 
 ```bash
 docker compose -f docker-compose.prod.yml exec php \
-  php /var/www/moodle/admin/cli/cfg.php --name=wwwroot --set=https://mooc-sambelconsulting.com
+  php /var/www/moodle/admin/cli/maintenance.php --enable
+```
+
+L'adresse du site vient de `MOODLE_WWWROOT` (fichier `.env`), pas de la base. En revanche, la base
+contient des liens écrits en dur vers `http://localhost:8080` (page d'accueil, badges…) : on les
+remplace, puis on régénère la page d'accueil.
+
+```bash
+docker compose -f docker-compose.prod.yml exec php \
+  php /var/www/moodle/admin/tool/replace/cli/replace.php --non-interactive \
+  --search=http://localhost:8080 --replace=https://mooc-sambelconsulting.com
+docker compose -f docker-compose.prod.yml exec php \
+  php /var/www/scripts/lot5-identite-visuelle.php
 docker compose -f docker-compose.prod.yml exec php \
   php /var/www/moodle/admin/cli/purge_caches.php
 ```
 
 **Cas d'une installation vierge** (sans reprise) : `admin/cli/install_database.php`, puis
-rejouer dans l'ordre les scripts des lots 2 à 6 (voir README).
+rejouer dans l'ordre les scripts des lots 2 à 8, dans l'ordre donné par le README. La cohorte
+« Tous les Apprenants » est créée par `lot2-cohorte-apprenants.php`, à lancer avant le lot 7.
 
 ## 9. Vérifications avant ouverture
 
@@ -167,7 +197,11 @@ rejouer dans l'ordre les scripts des lots 2 à 6 (voir README).
 | Redirection | `http://mooc-sambelconsulting.com` | Redirigé vers HTTPS |
 | Certificat | https://www.ssllabs.com/ssltest/ | Note A ou A+ |
 | Connexion | Compte administrateur | Tableau de bord |
-| **E-mail réel** | Créer un compte de test avec une **vraie adresse** | Message reçu, **hors spam** |
+| **E-mail réel** | Importer (étape 11 bis) un compte de test avec une **vraie adresse** et un identifiant en `.test` (ex. `verif.test`), pour qu'il soit supprimé à l'étape 11 | Message avec identifiants reçu, **hors spam** |
+| Fichiers servis par Nginx | Ouvrir un PDF d'un module et télécharger une attestation | Le fichier s'ouvre (sinon remettre `MOODLE_XSENDFILE=` vide) |
+| Sécurité du compte | `php /var/www/scripts/lot6-securite.php` | Verrouillage après 10 échecs ; **aucun administrateur nommé « admin »** |
+| Adresses de contact | Administration → Serveur → Support ; profil de l'administrateur | Adresse de support du programme, pas une adresse personnelle |
+| Création de compte fermée | Ouvrir `/login/signup.php` | Renvoi vers la page de connexion (reCAPTCHA inutile tant que l'inscription en ligne reste fermée) |
 | Attestation | Ouvrir une attestation, scanner son QR code | Page « Vérifié » |
 | Application mobile | Appli Moodle → saisir l'adresse du site | Connexion et cours visibles |
 | Santé du site | Administration → Rapports → Vérifications de sécurité | Aucun problème grave |
@@ -206,17 +240,35 @@ docker compose -f docker-compose.prod.yml exec php \
 
 La suppression des comptes de test eux-mêmes est traitée à l'étape 11.
 
+### Ouverture
+
+Une fois toutes les vérifications faites et les données de test supprimées (étape 11) :
+
+```bash
+docker compose -f docker-compose.prod.yml exec php \
+  php /var/www/moodle/admin/cli/maintenance.php --disable
+```
+
 ## 10. Sauvegardes automatiques
 
-Sauvegarde toutes les nuits à 3 h, avec journal :
+Sauvegarde toutes les nuits à 3 h, avec journal, et rechargement de Nginx chaque nuit pour qu'il
+prenne le certificat HTTPS renouvelé :
 
 ```bash
 crontab -e
 ```
 
 ```
-0 3 * * * cd /home/<utilisateur>/sambelconsulting-mooc/mooc-pftmh-docker && bash scripts/sauvegarde.sh >> /var/log/pftmh-sauvegarde.log 2>&1
+0 3 * * * cd /home/<utilisateur>/sambelconsulting-mooc/mooc-pftmh-docker && COMPOSE="docker compose -f docker-compose.prod.yml" bash scripts/sauvegarde.sh >> /home/<utilisateur>/pftmh-sauvegarde.log 2>&1
+30 4 * * * docker exec mooc_nginx nginx -s reload
 ```
+
+- `COMPOSE=…` est indispensable : sans lui, le script vise la pile de développement.
+- Le journal est dans le dossier personnel : l'utilisateur n'a pas le droit d'écrire dans
+  `/var/log`.
+- La copie hors du serveur (`BACKUP_DESTINATION_DISTANTE`) passe par `rsync` : la clé SSH de
+  l'utilisateur doit être acceptée par le serveur distant, sans mot de passe. Le lendemain,
+  vérifier dans le journal la ligne « copie terminée ».
 
 **Vérifier une fois par mois** que la restauration fonctionne, sur une copie, et **conserver la
 phrase secrète hors du serveur** : sans elle, les sauvegardes sont illisibles.
@@ -232,15 +284,50 @@ docker compose -f docker-compose.prod.yml exec php \
   php /var/www/scripts/lot6-supprimer-donnees-test.php --confirmer
 ```
 
-Sont supprimés : les comptes de test et les 30 apprenants fictifs, les cours `TEST-LOT3` et
-`TEST-CERTIF` avec leurs badges et attestations, et les cohortes de test.
+Sont supprimés : les comptes de test (identifiant en `.test`) et les 30 apprenants fictifs, avec
+leurs traces dans les vrais modules (tentatives, achèvements, badges, attestations) ; les cours
+`TEST-LOT3` et `TEST-CERTIF` avec leurs badges et attestations ; le badge de site de test ; les
+cohortes de test ; l'inscription du gabarit par la cohorte « Tous les Apprenants » (sinon chaque
+apprenant serait inscrit au cours modèle).
+
+## 11 bis. Inscrire les admis
+
+Décision du 14/10/2026, conforme au catalogue (p. 11) : seuls les candidats retenus par le comité
+de sélection ont un compte. La création de compte en ligne est **fermée** ; l'équipe importe la
+liste des admis à chaque session.
+
+1. Préparer un fichier CSV (UTF-8, séparateur virgule) à partir de la liste du comité :
+
+   ```
+   username,firstname,lastname,email,profile_field_categorieprofessionnelle,cohort1
+   imoussa,Issa,Moussa,issa.moussa@exemple.ne,<catégorie exacte de la liste>,tous-apprenants
+   ```
+
+   `cohort1=tous-apprenants` ouvre les modules. Une cohorte de session (colonne `cohort2`) pourra
+   s'ajouter quand les sessions seront définies. Si la catégorie professionnelle est absente,
+   l'admis la choisit lui-même à sa première connexion.
+2. Administration › Utilisateurs › **Importer des utilisateurs**, ou en ligne de commande :
+
+   ```bash
+   docker compose -f docker-compose.prod.yml exec php \
+     php /var/www/moodle/admin/tool/uploaduser/cli/uploaduser.php \
+     --file=/var/www/sauvegardes/admis-session-1.csv --delimiter_name=comma --uupasswordnew=1
+   ```
+
+3. Chaque admis reçoit par e-mail son identifiant et un mot de passe provisoire (envoyé par le
+   cron dans la minute), qu'il doit changer à la première connexion.
+
+Testé en local le 14/10/2026 avec un compte fictif : e-mail reçu, changement du mot de passe
+imposé, profil à compléter, M01 et le cours de certification visibles. L'adresse
+`/login/signup.php` renvoie vers la page de connexion (Nginx).
 
 ## 12. Mettre à jour la plateforme
 
 Toute modification (nouveau plugin, nouvelle version de Moodle, correctif) suit le même chemin :
 
 ```bash
-bash scripts/sauvegarde.sh                                   # 1. sauvegarder d'abord
+COMPOSE="docker compose -f docker-compose.prod.yml" \
+  bash scripts/sauvegarde.sh                                 # 1. sauvegarder d'abord
 git pull                                                      # 2. récupérer le code
 docker compose -f docker-compose.prod.yml build               # 3. reconstruire les images
 docker compose -f docker-compose.prod.yml up -d               # 4. redémarrer

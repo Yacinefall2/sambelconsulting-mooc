@@ -174,7 +174,9 @@ $statistiques = '<p>Indicateurs du programme, exportables en CSV ou Excel depuis
     . $lien('/reportbuilder/view.php?id=' . $rapports['cohortes'], 'Réussite par cohorte')
     . $lien('/reportbuilder/view.php?id=' . $rapports['badges'], 'Badges et certifications délivrés')
     . $lien('/reportbuilder/view.php?id=' . $rapports['suivi'], 'Suivi des apprenants par module')
-    . '</ul><p>Satisfaction : dans chaque module, activité « Satisfaction » → Analyse. '
+    . '</ul><p>Satisfaction : le questionnaire « Satisfaction à chaud » (modèle du cours caché '
+    . '« Modèles de la plateforme ») sera posé dans chaque module avec ses contenus ; ses résultats se '
+    . 'lisent ensuite dans l\'activité, onglet « Analyse ». '
     . 'Tous les rapports : <a href="' . $CFG->wwwroot . '/reportbuilder/index.php">Rapports personnalisés</a>.</p>';
 
 $statsid = bloc($page, 'html', 'content', -10,
